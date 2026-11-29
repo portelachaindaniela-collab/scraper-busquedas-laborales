@@ -1,5 +1,5 @@
 {
-  "inicio": "2026-11-28T18:43:38.432734",
+  "inicio": "2026-11-29T19:03:40.510754",
   "ventana_horas": 48,
   "terminos": [
     "community manager",
@@ -21,25 +21,24 @@
   "portales": {
     "bumeran": {
       "estado": "ok",
-      "encontrados": 3,
+      "encontrados": 5,
       "errores": []
     },
     "computrabajo": {
       "estado": "ok",
-      "encontrados": 43,
+      "encontrados": 47,
       "errores": []
     },
     "weremoto": {
       "estado": "ok",
-      "encontrados": 1185,
+      "encontrados": 1170,
       "errores": []
     },
     "linkedin": {
       "estado": "parcial",
-      "encontrados": 105,
+      "encontrados": 115,
       "errores": [
-        "analista de marketing digital: HTTP 429",
-        "comunicación digital: HTTP 429"
+        "periodismo digital: HTTP 429"
       ]
     },
     "indeed": {
@@ -64,8 +63,8 @@
       ]
     }
   },
-  "fin": "2026-11-28T18:50:48.439415",
-  "nuevos_totales": 27,
-  "publicados": 20,
-  "descartados": 7
+  "fin": "2026-11-29T19:10:00.690304",
+  "nuevos_totales": 20,
+  "publicados": 19,
+  "descartados": 1
 }
