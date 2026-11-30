@@ -1,5 +1,5 @@
 {
- "inicio": "2026-11-30T17:29:03",
+ "inicio": "2026-11-30T21:01:02",
  "ventana_horas": 48,
  "terminos": [
   "marketing",
@@ -20,26 +20,26 @@
  "portales": {
   "bumeran": {
    "estado": "ok",
-   "encontrados": 4,
+   "encontrados": 11,
    "errores": [],
    "apertura": {
-    "abiertos": 4,
+    "abiertos": 7,
     "fallidos": 0
    }
   },
   "zonajobs": {
    "estado": "ok",
-   "encontrados": 4,
+   "encontrados": 11,
    "errores": []
   },
   "computrabajo": {
    "estado": "ok",
-   "encontrados": 256,
+   "encontrados": 250,
    "errores": []
   },
   "getonbrd": {
    "estado": "ok",
-   "encontrados": 3,
+   "encontrados": 6,
    "errores": []
   },
   "weremoto": {
@@ -48,30 +48,31 @@
    "errores": []
   },
   "linkedin": {
-   "estado": "parcial",
-   "encontrados": 110,
+   "estado": "ok",
+   "encontrados": 130,
    "errores": [
-    "producción: LinkedIn bloqueó (HTTP 429)"
+    "abrir: LinkedIn bloqueó (HTTP 429)"
    ],
    "bloqueado": true,
    "apertura": {
-    "para_abrir": 52,
-    "abiertos": 0,
+    "para_abrir": 90,
+    "abiertos": 15,
     "fallidos": 0,
-    "quedan_pendientes": 52
+    "quedan_pendientes": 75
    }
   }
  },
  "duplicados": {
   "ya_evaluados": 0,
-  "repetidos_en_la_corrida": 1014
+  "repetidos_en_la_corrida": 1040
  },
- "evaluados": 232,
- "van": 78,
- "no_van": 154,
+ "evaluados": 249,
+ "van": 89,
+ "no_van": 160,
  "planilla": {
-  "estado": "error",
-  "detalle": "SHEETS_WEBAPP_URL tiene que empezar con https://"
+  "estado": "ok",
+  "filas_agregadas": 249
  },
- "fin": "2026-11-30T17:36:51"
+ "fin": "2026-11-30T21:11:06",
+ "detalle_web": "ok (249 avisos)"
 }

@@ -10,8 +10,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-30T15:31:16",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T16:03:27",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Responsable de Marketing / Tigre Prov. Bs As",
@@ -24,8 +24,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-30T12:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T13:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Trade marketing lead",
@@ -38,8 +38,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-30T08:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T09:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Ref. 21596: Atención al Cliente, Responsable de Comunicación Y Redes Sociales / Villa Crespo CABA",
@@ -52,8 +52,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:31:16",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:03:27",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Analista de Marketing (San Martín)",
@@ -66,36 +66,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
-  "puesto": "Responsable de Marketing",
-  "empresa": "Chaxxel",
-  "zona": "Belgrano, Capital Federal",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-responsable-de-marketing-en-belgrano-7B985C687315362261373E686DCF3405",
-  "veredicto": "VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 0,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
-  "puesto": "Creativa/o Estratégica/o Marketing Digital",
-  "empresa": "IH CONSULTORA",
-  "zona": "Boedo, Capital Federal",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-creativao-estrategicao-marketing-digital-industria-textil-zona-caba-en-boedo-B947DF0890A5817761373E686DCF3405",
-  "veredicto": "VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 0,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Estamos buscando Gerente de Marketing y Comunicación",
@@ -108,8 +80,36 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Creativa/o Estratégica/o Marketing Digital",
+  "empresa": "IH CONSULTORA",
+  "zona": "Boedo, Capital Federal",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-creativao-estrategicao-marketing-digital-industria-textil-zona-caba-en-boedo-B947DF0890A5817761373E686DCF3405",
+  "veredicto": "VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 0,
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Responsable de Marketing",
+  "empresa": "Chaxxel",
+  "zona": "Belgrano, Capital Federal",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-responsable-de-marketing-en-belgrano-7B985C687315362261373E686DCF3405",
+  "veredicto": "VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 0,
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Supervisor de Trade Marketing (AMBA e Interior)",
@@ -122,8 +122,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Gerente Marketing Financiero",
@@ -136,8 +136,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Asistente de Marketing (CABA)",
@@ -150,8 +150,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Community Event Manager con italiano",
@@ -164,22 +164,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-28T17:32:59",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
-  "puesto": "Gerente de Marketing Digital",
-  "empresa": "IH CONSULTORA",
-  "zona": "Parque Patricios, Capital Federal",
-  "modalidad": "Híbrido",
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-gerente-de-marketing-digital-industria-indumentaria-zona-parque-patricios-caba-en-parque-patricios-5A113D051CD6056A61373E686DCF3405",
-  "veredicto": "VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 0,
-  "fecha": "2026-11-28T17:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "1357cc Jefe de marketing / textil / consumo masivo / presencial / caba",
@@ -192,8 +178,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-28T17:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Gerente Marketing",
@@ -202,6 +188,20 @@
   "modalidad": null,
   "portal": "Computrabajo",
   "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-gerente-marketing-en-villa-crespo-B95F808C8CFF80BE61373E686DCF3405",
+  "veredicto": "VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 0,
+  "fecha": "2026-11-28T21:01:15",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Gerente de Marketing Digital",
+  "empresa": "IH CONSULTORA",
+  "zona": "Parque Patricios, Capital Federal",
+  "modalidad": "Híbrido",
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-gerente-de-marketing-digital-industria-indumentaria-zona-parque-patricios-caba-en-parque-patricios-5A113D051CD6056A61373E686DCF3405",
   "veredicto": "VA",
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
@@ -220,8 +220,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 1,
-  "fecha": "2026-11-30T14:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T14:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Asistente ejecutivo de operaciones y administración para empresa de ecommerce",
@@ -234,8 +234,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 2,
-  "fecha": "2026-11-30T16:32:20",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T17:04:33",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Administrativo Jr. de Marketing",
@@ -248,8 +248,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 3,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Administrativo/a de Marketing",
@@ -262,8 +262,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 3,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Recepcionista Eventual – Bilingüe",
@@ -276,8 +276,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 3,
-  "fecha": "2026-11-28T17:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Digital Marketing Coordinator",
@@ -291,7 +291,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Performance Marketing & Creator Success Lead",
@@ -305,7 +305,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Content Marketing Associate (Concepción, Chile - Remote Role Possible)",
@@ -319,7 +319,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Content Marketing Associate (Iquique, Chile - Remote Role Possible)",
@@ -333,7 +333,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Content Marketing Associate (Puerto Montt, Chile - Remote Role Possible)",
@@ -347,7 +347,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Digital Marketing & Lead Generation Specialist",
@@ -361,7 +361,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Demand Generation Manager",
@@ -375,7 +375,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Head of Growth",
@@ -389,7 +389,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Marketing y Media Specialist Completamente Remoto Español-Ingles",
@@ -403,7 +403,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Content Creator – Paid Social Ads",
@@ -417,7 +417,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Content Marketing Associate (Temuco, Chile - Remote Role Possible)",
@@ -431,7 +431,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Real Estate Marketing Specialist",
@@ -445,7 +445,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Senior Creative Strategist",
@@ -459,7 +459,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Marketing Assistant",
@@ -473,7 +473,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Growth Marketing Manager",
@@ -487,7 +487,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Asistente de Marketing (Remoto)",
@@ -501,7 +501,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Content Writer",
@@ -515,7 +515,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Growth Marketing Manager, Meta Ads",
@@ -529,7 +529,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Communications Lead",
@@ -543,7 +543,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Senior Digital Marketing Manager",
@@ -557,7 +557,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Marketing and Content Coordinator",
@@ -571,7 +571,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Creator Partnerships Coordinator",
@@ -585,7 +585,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Travel Marketing Advisor (Flexible Schedule)",
@@ -599,7 +599,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Digital Marketing Strategist",
@@ -613,7 +613,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Remote Travel Concierge & Digital Marketing Assistant",
@@ -627,7 +627,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Senior/Lead Product Marketing Manager",
@@ -641,7 +641,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "SMS/Email Marketing Manager",
@@ -655,7 +655,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Performance Marketing Specialist",
@@ -669,7 +669,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Lifecycle & Retention Marketing Manager",
@@ -683,7 +683,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Senior Paid Social Specialist",
@@ -697,7 +697,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Growth & Acquisition Marketing Manager",
@@ -711,7 +711,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Copywriter Sr. Estratégico",
@@ -725,7 +725,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Redactor/a de Marketing Digital",
@@ -738,8 +738,8 @@
   "prioridad": 2,
   "zona_tipo": "Remoto",
   "orden_area": 0,
-  "fecha": "2026-11-30T08:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T08:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Asistente de Comunicación para Importante Agencia de Marketing y Publicidad",
@@ -752,8 +752,8 @@
   "prioridad": 2,
   "zona_tipo": "Remoto",
   "orden_area": 0,
-  "fecha": "2026-11-28T17:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Paid Search Senior Manager",
@@ -767,7 +767,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 1,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Amazon Catalog & Marketplace Operations Specialist",
@@ -781,7 +781,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 1,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Paid Media Specialist",
@@ -795,7 +795,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 1,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Email Marketing Specialist",
@@ -809,7 +809,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 1,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Paid Media Specialist (Part-time)",
@@ -823,7 +823,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 1,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Marketing Operations Manager (fixed term)",
@@ -837,7 +837,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 2,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "encargado/a de márketing",
@@ -851,7 +851,35 @@
   "zona_tipo": "Resto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Encargado/a de Marketing",
+  "empresa": "Al Campo",
+  "zona": "La Calera, Córdoba",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-encargadoa-de-marketing-liderazgo-y-gestion-del-area-en-la-calera-4FC729E29C31294C61373E686DCF3405",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-11-30T19:01:15",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Asistente De Comunicación Y Marketing",
+  "empresa": "SportClub",
+  "zona": "Martín Fierro, Buenos Aires",
+  "modalidad": "Híbrido",
+  "portal": "Bumeran",
+  "link": "https://www.bumeran.com.ar/empleos/asistente-de-comunicacion-y-marketing-sportclub-1118683122.html",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-11-30T16:02:42",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Gerente de Performance Marketing",
@@ -864,22 +892,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-30T15:29:07",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
-  "puesto": "Analista de Marketing para Importante Tienda de Muebles",
-  "empresa": "In.Corporate",
-  "zona": "Córdoba, Córdoba",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-marketing-para-importante-tienda-de-muebles-en-cordoba-B7B098BE8D764C3861373E686DCF3405",
-  "veredicto": "VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 0,
-  "fecha": "2026-11-30T14:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T16:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Visual Merchandising Supervisor – Permanente",
@@ -892,8 +906,22 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-30T13:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T14:05:12",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Analista de Marketing para Importante Tienda de Muebles",
+  "empresa": "In.Corporate",
+  "zona": "Córdoba, Córdoba",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-marketing-para-importante-tienda-de-muebles-en-cordoba-B7B098BE8D764C3861373E686DCF3405",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-11-30T14:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Líder de Marketing y Estrategia publicitaria",
@@ -906,8 +934,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-30T13:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T14:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Analista de Marketing y seguimiento de leads",
@@ -920,8 +948,106 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-30T13:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T14:01:15",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Field Marketing Assistant (North America)",
+  "empresa": "Onclusive",
+  "zona": "Provincia de Buenos Aires, Argentina",
+  "modalidad": "Híbrido",
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/field-marketing-assistant-north-america-at-onclusive-4496397817",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Marketing Fintech Sr Analyst",
+  "empresa": "PedidosYa",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/marketing-fintech-sr-analyst-at-pedidosya-4496223240",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "AEO Marketing Specialist",
+  "empresa": "Virtustant",
+  "zona": "Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/aeo-marketing-specialist-at-virtustant-4494547783",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Copywriter, Performance Marketing",
+  "empresa": "Xometry",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/copywriter-performance-marketing-at-xometry-4467597189",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Digital Marketing Graduate Associate",
+  "empresa": "Brainlabs",
+  "zona": "Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/digital-marketing-graduate-associate-at-brainlabs-4484386920",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Content Manager",
+  "empresa": "WPP Production",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/content-manager-at-wpp-production-4483145162",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Middle Content Strategist LATAM 🇦🇷🚀 (B2B SaaS)",
+  "empresa": "PeopleForce",
+  "zona": "Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/middle-content-strategist-latam-%F0%9F%87%A6%F0%9F%87%B7%F0%9F%9A%80-b2b-saas-at-peopleforce-4496386345",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Gerente de marketing",
@@ -934,8 +1060,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Analista de Marketing",
@@ -948,8 +1074,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Responsable de Marketing",
@@ -962,8 +1088,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Lider estrategia de comunicación",
@@ -976,8 +1102,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-28T17:31:16",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:03:27",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Partime de marketing",
@@ -990,8 +1116,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-28T17:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Asistente de Marketing",
@@ -1004,8 +1130,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-28T17:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Responsable de Marketing",
@@ -1018,8 +1144,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-28T17:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Lider en Marketing",
@@ -1046,8 +1172,36 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 1,
-  "fecha": "2026-11-30T01:32:36",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T01:04:50",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Sr Associate, Paid Social",
+  "empresa": "dentsu",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/sr-associate-paid-social-at-dentsu-4483800975",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 1,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Pursuit & Proposal Writer",
+  "empresa": "Accenture Argentina",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/pursuit-proposal-writer-at-accenture-argentina-4481651282",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 1,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Analista de datos",
@@ -1060,8 +1214,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 2,
-  "fecha": "2026-11-30T11:32:36",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T12:04:50",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Ref. 21509: Análista de los Datos / General Las Heras Bs As / Presencial",
@@ -1074,8 +1228,22 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 2,
-  "fecha": "2026-11-30T00:32:36",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T01:04:50",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Analista de Insights de Datos - Paid Media & Reportes",
+  "empresa": "Universia Argentina",
+  "zona": "Buenos Aires y alrededores",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/analista-de-insights-de-datos-paid-media-reportes-at-universia-argentina-4495285711",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 2,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Jefe de Operaciones",
@@ -1088,8 +1256,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 2,
-  "fecha": "2026-11-29T11:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Administrativo/a de Marketing",
@@ -1102,8 +1270,22 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 3,
-  "fecha": "2026-11-30T08:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T08:01:15",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Responsable de Marketing y Comercial (Senior)",
+  "empresa": "Niño Gordo",
+  "zona": "Palermo, Capital Federal",
+  "modalidad": "Híbrido",
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-responsable-de-marketing-y-comercial-senior-en-palermo-78022A86176BC19F61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 0,
+  "fecha": "2026-11-30T19:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Ref. 21631 Responsable de Marketing para Imp. Centro Comercial / Tigre Prov. Bs As",
@@ -1116,8 +1298,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-30T13:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T13:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Ejecutivo/a Comercial y Marketing",
@@ -1130,8 +1312,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-30T12:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T12:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Franquero",
@@ -1145,7 +1327,7 @@
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
   "fecha": "2026-11-30T10:40:14",
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Diseñador/a Gráfico/a con orientación a Marketing Digital",
@@ -1158,8 +1340,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-30T08:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T09:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Ref. 21477: Senior Account Executive / Híbrido San Telmo CABA",
@@ -1172,8 +1354,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-30T01:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T01:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Jefe/a de Marketing / Permanente /",
@@ -1186,8 +1368,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-29T23:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T00:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Especialista en Comunicación de marca/Community Manager",
@@ -1200,8 +1382,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:31:16",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:03:27",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Analista de Marketing comercial",
@@ -1214,8 +1396,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Encargado/a de Barra",
@@ -1228,8 +1410,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-28T17:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Creador/a de Contenido y Community Manager",
@@ -1242,8 +1424,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-28T17:30:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:03:09",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Especialista de Growth Marketing",
@@ -1256,8 +1438,22 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-11-28T17:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:01:15",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Operario/a de producción industria plastica zona Pilar",
+  "empresa": "Grupo Gestión",
+  "zona": "Pilar, Buenos Aires",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-industria-plastica-zona-pilar-en-pilar-9EE3769F4883C33D61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 1,
+  "fecha": "2026-11-30T20:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operarios con experiencia en producción y/o logística",
@@ -1270,8 +1466,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 1,
-  "fecha": "2026-11-30T17:12:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T18:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operarias de producción/ estuchado",
@@ -1284,8 +1480,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 1,
-  "fecha": "2026-11-30T14:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Vendedor/a Institucional para importante Cámara Empresaria",
@@ -1298,8 +1494,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 1,
-  "fecha": "2026-11-30T14:31:34",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T15:03:45",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operador Técnico de equipos de producción continua automatizados",
@@ -1313,7 +1509,7 @@
   "zona_tipo": "CABA / zona norte",
   "orden_area": 1,
   "fecha": "2026-11-30T12:11:27",
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Gerente de Cafetería de Especialidad con Escuela de Baristas (Recoleta)",
@@ -1326,8 +1522,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 1,
-  "fecha": "2026-11-30T08:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T08:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Ejecutivo Comercial Rubro Hotelería",
@@ -1340,8 +1536,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 1,
-  "fecha": "2026-11-30T07:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T07:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "553BE Operarios de Producción Continua, Industria Alimenticia , Experiencia Excluyente en Planta",
@@ -1354,8 +1550,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 1,
-  "fecha": "2026-11-29T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "553BE Operarios  de Producción con BPM y Manipulación de alimentos / industria Alimenticia / CABA",
@@ -1368,8 +1564,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 1,
-  "fecha": "2026-11-29T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operarios/as de produccion alimenticia zona Almagro",
@@ -1382,8 +1578,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 1,
-  "fecha": "2026-11-29T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Infrastructure DevOps Automation Lead",
@@ -1396,8 +1592,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 1,
-  "fecha": "2026-11-28T17:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Ejecutivo comercial con experiencia en Oil, gas y minería",
@@ -1410,22 +1606,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 1,
-  "fecha": "2026-11-28T17:32:59",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
-  "puesto": "Técnicas Operarias de Producción/ calidad y lógistica",
-  "empresa": "AVS People Solutions",
-  "zona": "Villa Lugano, Capital Federal",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-tecnicas-operarias de produccion-calidad-y-logistica-en-villa-lugano-6DF88805FE49D20661373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 2,
-  "fecha": "2026-11-30T16:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Jefe de Producción",
@@ -1438,8 +1620,22 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 2,
-  "fecha": "2026-11-30T15:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T16:06:17",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Técnicas Operarias de Producción/ calidad y lógistica",
+  "empresa": "AVS People Solutions",
+  "zona": "Villa Lugano, Capital Federal",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-tecnicas-operarias de produccion-calidad-y-logistica-en-villa-lugano-6DF88805FE49D20661373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 2,
+  "fecha": "2026-11-30T16:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Ref. 21646: Analista de Datos / Monserrat CABA",
@@ -1452,8 +1648,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 2,
-  "fecha": "2026-11-30T15:32:36",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T16:04:50",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Jefe de cocina para importante Hotel 4 estrellas en San Telmo, CABA",
@@ -1466,8 +1662,22 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 2,
-  "fecha": "2026-11-30T12:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T12:05:12",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Analista Ecommerce- Permanente",
+  "empresa": "ManpowerGroup Argentina",
+  "zona": "Vicente López, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/analista-ecommerce-permanente-at-manpowergroup-argentina-4496396363",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 2,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Bartender/ Jefe de barra",
@@ -1480,8 +1690,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 2,
-  "fecha": "2026-11-29T11:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Gerente Operativo importante Cadena Hotelera",
@@ -1494,8 +1704,22 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 2,
-  "fecha": "2026-11-28T17:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:05:12",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Analista de Marketing Performance y Data",
+  "empresa": "Konecta",
+  "zona": "San Nicolás, Capital Federal",
+  "modalidad": "Híbrido",
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-marketing-performance-y-data-en-san-nicolas-7254A7DEF9EFA30B61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 2,
+  "fecha": "2026-11-28T21:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Ref. 21646: Analista de Datos",
@@ -1509,20 +1733,6 @@
   "zona_tipo": "CABA / zona norte",
   "orden_area": 2,
   "fecha": "2026-11-28T17:32:36",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
-  "puesto": "Analista de Marketing Performance y Data",
-  "empresa": "Konecta",
-  "zona": "San Nicolás, Capital Federal",
-  "modalidad": "Híbrido",
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-marketing-performance-y-data-en-san-nicolas-7254A7DEF9EFA30B61373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 2,
-  "fecha": "2026-11-28T17:29:07",
   "evaluado": "2026-11-30T17:29:03"
  },
  {
@@ -1554,6 +1764,34 @@
   "evaluado": "2026-11-30T17:29:03"
  },
  {
+  "puesto": "Operario de producción",
+  "empresa": "Suministra SRL",
+  "zona": "Pilar, Buenos Aires",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-pilar-del-viso-tortuguitas-en-pilar-78A8432087F1B63261373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 4,
+  "fecha": "2026-11-30T18:06:17",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Operador de prensa/balancín para empresa metalúrigca",
+  "empresa": "Pullmen RRHH",
+  "zona": "San Martín, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operador-de-prensabalancin-para-empresa-metalurigca-villa-granaderos-en-san-martin-864D40329EFA313461373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 4,
+  "fecha": "2026-11-30T18:03:56",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
   "puesto": "Operario de Producción con exp en Soldadora MIG MAG",
   "empresa": "Grupo Gestión",
   "zona": "San Martín, Buenos Aires-GBA",
@@ -1564,8 +1802,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 4,
-  "fecha": "2026-11-30T14:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Jefe Panadero para Producción",
@@ -1578,8 +1816,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 4,
-  "fecha": "2026-11-30T13:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T13:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario/a de producción para Fraccionado. CABA",
@@ -1592,8 +1830,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 4,
-  "fecha": "2026-11-30T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T11:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "operario de producción",
@@ -1606,8 +1844,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 4,
-  "fecha": "2026-11-30T07:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T08:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operarios/as de Producción/deposito zona Munro",
@@ -1620,8 +1858,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 4,
-  "fecha": "2026-11-29T23:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T00:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Asistente de Producción y Logística / Part Time / Contrato Efectivo / Vicente Lopez (GBA)",
@@ -1634,8 +1872,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 4,
-  "fecha": "2026-11-29T21:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T22:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Supervisor/a de producción CABA",
@@ -1648,8 +1886,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 4,
-  "fecha": "2026-11-29T21:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T22:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario de Producción CABA",
@@ -1662,8 +1900,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 4,
-  "fecha": "2026-11-29T21:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operador de Producción alimenticio (Solidos)",
@@ -1676,8 +1914,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 4,
-  "fecha": "2026-11-29T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operarios/as de producción Laboratorio Zona Garin",
@@ -1690,8 +1928,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 4,
-  "fecha": "2026-11-29T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operarios de producción para Frigorífico",
@@ -1704,8 +1942,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 4,
-  "fecha": "2026-11-29T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario de Producción",
@@ -1718,8 +1956,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 4,
-  "fecha": "2026-11-29T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operarios producción con carnet de manipulación alimentos",
@@ -1746,8 +1984,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 4,
-  "fecha": "2026-11-28T17:31:44",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:03:56",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Digital Marketing Account Manager - Local SEO & Client Success",
@@ -1761,7 +1999,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Founding Creative Marketing Lead | $2.5K - $3K USD Base monthly | Exciting Multicultural E-learning Company",
@@ -1775,7 +2013,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Digital Marketing Account Manager",
@@ -1789,7 +2027,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Email Marketing Account Manager Remote",
@@ -1803,7 +2041,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Email & CRM Marketing Specialist",
@@ -1817,7 +2055,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Lead Generation & Growth Marketing Specialist",
@@ -1831,7 +2069,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Social Media & Content Marketing Specialist",
@@ -1845,7 +2083,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Performance Marketing Manager - Google Ads, Meta Ads & Paid Acquisition",
@@ -1859,7 +2097,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Director of Client Strategy",
@@ -1873,7 +2111,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Channel Marketing Manager",
@@ -1887,7 +2125,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Influencer and Social Media Lead",
@@ -1901,7 +2139,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Senior Marketing Coordinator",
@@ -1915,7 +2153,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Performance Marketing Manager",
@@ -1929,7 +2167,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Demand Generation Manager - B2B Pipeline, HubSpot & Lead Generation",
@@ -1943,7 +2181,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Senior Paid Social Media Buyer",
@@ -1957,7 +2195,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Remote Senior Marketing Manager (Instagram, Email & SMS, Shopify, DTC Ads) - Full-Time",
@@ -1971,7 +2209,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Remote Marketing Manager (Instagram, Email & SMS, AI) - Full-Time",
@@ -1985,7 +2223,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Marketing Account Manager",
@@ -1999,7 +2237,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Junior Social Media Virtual Assistant",
@@ -2013,7 +2251,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Account Executive, Influencer Marketing & Event Management",
@@ -2027,7 +2265,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Jr. Social Media & Marketing Assistant",
@@ -2041,7 +2279,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Director of B2B Marketing",
@@ -2055,7 +2293,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Social Media & Marketing Associate",
@@ -2069,7 +2307,21 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Especialista en Marketing Digital y Contenidos",
+  "empresa": "Nexo Labs SpA",
+  "zona": "Remoto",
+  "modalidad": "Remoto",
+  "portal": "Get on Board",
+  "link": "https://www.getonbrd.com/jobs/especialista-en-marketing-digital-y-contenidos-nexo-labs-spa-remote",
+  "veredicto": "NO VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 0,
+  "fecha": "2026-11-30T20:15:50",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Community Manager",
@@ -2111,7 +2363,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": "2026-11-30T15:51:58",
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Principal CRM Consultant",
@@ -2125,7 +2377,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 2,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Demand Generation Lead",
@@ -2139,7 +2391,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 2,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Cold Email Operations Manager",
@@ -2153,7 +2405,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 2,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Senior Google Ads Manager",
@@ -2167,7 +2419,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 2,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Business Development Representative",
@@ -2181,7 +2433,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 2,
   "fecha": "2026-11-30T17:09:15",
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "agente de ventas educativo",
@@ -2194,8 +2446,8 @@
   "prioridad": 2,
   "zona_tipo": "Remoto",
   "orden_area": 2,
-  "fecha": "2026-11-28T17:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Account Executive, Public Relations",
@@ -2209,7 +2461,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 4,
   "fecha": null,
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Responsable de eventos y marketing",
@@ -2222,8 +2474,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-30T15:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T16:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Analista de Marketing Digital",
@@ -2236,8 +2488,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-30T10:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T10:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Coordinador/a de Marketing y Desarrollo Comercial",
@@ -2250,8 +2502,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-30T08:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T09:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Auxiliar de Marketing y Comunicación",
@@ -2264,8 +2516,50 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-30T08:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T08:01:15",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "CM – Editor & Filmmaker",
+  "empresa": "Sushi Burger Argentina",
+  "zona": "Buenos Aires y alrededores",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/cm-%E2%80%93-editor-filmmaker-at-sushi-burger-argentina-4494562696",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Social & Community Manager (B2B)",
+  "empresa": "Xometry",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/social-community-manager-b2b-at-xometry-4467598138",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Multimedia Designer",
+  "empresa": "Numana SEO",
+  "zona": "Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/multimedia-designer-at-numana-seo-4496222195",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Ejecutivo de Ventas con conocimientos de inglés",
@@ -2278,8 +2572,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Supervisor Soporte e Infraestructura",
@@ -2292,8 +2586,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Analista de RRHH Ssr – Capacitación, Desarrollo y Comunicación Interna",
@@ -2306,8 +2600,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:31:16",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:03:27",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Asesor de Trade Marketing de Tecnología / Zona Oeste",
@@ -2320,8 +2614,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Gerente Comercial y Marketing",
@@ -2334,8 +2628,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Encargada de salon de fiestas",
@@ -2348,8 +2642,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-28T17:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Community Manager and Social Media Content",
@@ -2362,8 +2656,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-28T17:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Creador Contenido Idioma Alemán y técnico",
@@ -2376,8 +2670,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-28T17:30:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:03:09",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Responsable Comercial y Marketing",
@@ -2390,8 +2684,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-28T17:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "encargado/a de márketing",
@@ -2404,8 +2698,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-11-28T17:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Vendedor/a y Creador/a de Contenido",
@@ -2422,6 +2716,48 @@
   "evaluado": "2026-11-30T17:07:41"
  },
  {
+  "puesto": "Coordinador/a Comercial / Real Estate / Vaca Muerta",
+  "empresa": "Estudio Sanchez Salas y Asoc. S.R.L.",
+  "zona": "Neuquen, Neuquén",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-coordinadora-comercial-real-estate-vaca-muerta-en-neuquen-8AB03C4288D8811461373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 1,
+  "fecha": "2026-11-30T20:05:12",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "REF 1048: Ejecutivo Comercial para Operador Mayorista de Turismo",
+  "empresa": "Lectus - Soluciones en RRHH",
+  "zona": "Córdoba, Córdoba",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ref-1048-ejecutivo-comercial-para-operador-mayorista-de-turismo-en-cordoba-6A8A387515C0154361373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 1,
+  "fecha": "2026-11-30T19:05:12",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "REF 1040: Ejecutivo de Ventas de Asistencia al Viajero",
+  "empresa": "Lectus - Soluciones en RRHH",
+  "zona": "Córdoba, Córdoba",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ref-1040-ejecutivo-de-ventas-de-asistencia-al-viajero-en-cordoba-E3FD9E25CCA6B58861373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 1,
+  "fecha": "2026-11-30T19:05:12",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
   "puesto": "Operarios de producción con experiencia en Industria alimenticia",
   "empresa": "Estudio Orbe",
   "zona": "La Reja, Buenos Aires-GBA",
@@ -2432,8 +2768,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 1,
-  "fecha": "2026-11-30T17:15:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T18:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario/a de producción – Industria Metalmecánica",
@@ -2446,8 +2782,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 1,
-  "fecha": "2026-11-30T14:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T14:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Ref. 21593 Jefe de produccion /  Esteban Echeverria Prov. Bs As",
@@ -2464,18 +2800,18 @@
   "evaluado": "2026-11-30T17:29:03"
  },
  {
-  "puesto": "Ref. 21537  Sub Jefe de Mantenimiento / Virrey del Pino Prov. Bs As",
+  "puesto": "Ref. 21593 Jefe de produccion /  Esteban Echeverria Prov. Bs As",
   "empresa": "ADN - Recursos Humanos",
-  "zona": "Virrey del Pino, Buenos Aires-GBA",
+  "zona": "9 de Abril, Buenos Aires-GBA",
   "modalidad": null,
   "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ref-21537-sub-jefe-de-mantenimiento-virrey-del-pino-prov-bs-as-virrey-del-pino-bs-as-en-virrey-del-pino-9A008068C7AFC14A61373E686DCF3405",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ref-21593-jefe-de-produccion--esteban-echeverria-prov-bs-as-esteban-echevarria-bs-as-en-9-de-abril-DE28B9BFAE88BFF961373E686DCF3405",
   "veredicto": "NO VA",
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 1,
-  "fecha": "2026-11-30T13:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T13:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Jefe de Producción Ind. Alimenticia",
@@ -2488,8 +2824,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 1,
-  "fecha": "2026-11-30T12:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T13:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Jefe de Producción Ind. Alimenticia / Esteban Echeverria Prov. Bs As",
@@ -2502,8 +2838,22 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 1,
-  "fecha": "2026-11-30T12:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T13:06:17",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Ref. 21537  Sub Jefe de Mantenimiento / Virrey del Pino Prov. Bs As",
+  "empresa": "ADN - Recursos Humanos",
+  "zona": "Virrey del Pino, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ref-21537-sub-jefe-de-mantenimiento-virrey-del-pino-prov-bs-as-virrey-del-pino-bs-as-en-virrey-del-pino-9A008068C7AFC14A61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 1,
+  "fecha": "2026-11-30T13:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Técnicos  con experiencia en  producción industrias metalúrgicas.",
@@ -2516,8 +2866,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 1,
-  "fecha": "2026-11-30T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T11:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Gerente comercial",
@@ -2530,22 +2880,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 1,
-  "fecha": "2026-11-30T08:32:59",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
-  "puesto": "Gerente Comercial",
-  "empresa": "Cozzi, Marro & Asociados",
-  "zona": "Córdoba, Córdoba",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-gerente-comercial-materiales-y-revestimientos-de-alta-gama-en-cordoba-273B0527E9939B5161373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 1,
-  "fecha": "2026-11-30T07:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T09:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Gerente Comercial  (Mar del Plata)",
@@ -2558,8 +2894,22 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 1,
-  "fecha": "2026-11-30T07:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T07:05:12",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Gerente Comercial",
+  "empresa": "Cozzi, Marro & Asociados",
+  "zona": "Córdoba, Córdoba",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-gerente-comercial-materiales-y-revestimientos-de-alta-gama-en-cordoba-273B0527E9939B5161373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 1,
+  "fecha": "2026-11-30T07:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Ejecutivo comercial de Motos de Alta Gama",
@@ -2572,8 +2922,22 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 1,
-  "fecha": "2026-11-30T00:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T00:05:12",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Email & Direct Mail Marketing Specialist",
+  "empresa": "Stayd Collective",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/email-direct-mail-marketing-specialist-at-stayd-collective-4495680983",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 1,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operarios de producción en Granadero Baigorria",
@@ -2586,8 +2950,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 1,
-  "fecha": "2026-11-29T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Auxiliar de producción",
@@ -2600,36 +2964,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 1,
-  "fecha": "2026-11-28T17:34:05",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
-  "puesto": "REF 1040: Ejecutivo de Ventas de Asistencia al Viajero",
-  "empresa": "Lectus - Soluciones en RRHH",
-  "zona": "Córdoba, Córdoba",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ref-1040-ejecutivo-de-ventas-de-asistencia-al-viajero-en-cordoba-E3FD9E25CCA6B58861373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 1,
-  "fecha": "2026-11-28T17:32:59",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
-  "puesto": "REF 1048: Ejecutivo Comercial para Operador Mayorista de Turismo",
-  "empresa": "Lectus - Soluciones en RRHH",
-  "zona": "Córdoba, Córdoba",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ref-1048-ejecutivo-comercial-para-operador-mayorista-de-turismo-en-cordoba-6A8A387515C0154361373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 1,
-  "fecha": "2026-11-28T17:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Comercial Regional de Hacienda",
@@ -2642,8 +2978,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 1,
-  "fecha": "2026-11-28T17:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Ingeniero Jefe de Mantenimiento Mecánico / Virrey del Pino, PBA Ref: 21537",
@@ -2712,8 +3048,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 2,
-  "fecha": "2026-11-30T17:16:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T18:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Responsable De Planificación Y Control De La Producción (PCP) Y Logística Interna",
@@ -2726,8 +3062,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 2,
-  "fecha": "2026-11-30T13:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T14:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario/a de Producción y Envasado (Eventual por Temporada)",
@@ -2740,8 +3076,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 2,
-  "fecha": "2026-11-29T22:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T22:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Analista de Datos Maestros / Catalogador de Artículos SAP B1",
@@ -2754,8 +3090,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 2,
-  "fecha": "2026-11-29T11:32:36",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:04:50",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Analista de Marketing Comercial",
@@ -2768,22 +3104,134 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 2,
-  "fecha": "2026-11-29T11:29:07",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
-  "puesto": "Operario de producción c/ exp. en rubro plástico",
-  "empresa": "Pullmen RRHH",
-  "zona": "El Tala, Buenos Aires-GBA",
+  "puesto": "Administrativo de Produccion-Baradero",
+  "empresa": "BAYTON",
+  "zona": "Baradero, Buenos Aires",
+  "modalidad": "Presencial",
+  "portal": "Bumeran",
+  "link": "https://www.bumeran.com.ar/empleos/administrativo-de-produccion-baradero-bayton-1118683175.html",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 3,
+  "fecha": "2026-11-30T16:29:38",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Operario/a de producción Eventual REQ20268453",
+  "empresa": "ManpowerGroup",
+  "zona": "San Miguel de Tucumán, Tucumán",
   "modalidad": null,
   "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-c-exp-en-rubro-plastico-zona-el-talar-en-el-tala-0B6A02C1C2E76B2561373E686DCF3405",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-eventual-req20268453-en-san-miguel-de-tucuman-FCDA977ACC743E1861373E686DCF3405",
   "veredicto": "NO VA",
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-30T16:54:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T20:45:17",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Operarios de Producción",
+  "empresa": "Bayton",
+  "zona": "Bragado, Buenos Aires",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarios-de-produccion-bragado-en-bragado-8D4EEB7A47AC121D61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T20:06:17",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Operarios/as de producción alimenticio",
+  "empresa": "Bayton",
+  "zona": "Santos Lugares, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operariosas-de-produccion-alimenticio-zona-oeste-en-santos-lugares-944E17823E531BA461373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T19:06:17",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Operario de producción / Rubro Plástico",
+  "empresa": "ManpowerGroup",
+  "zona": "Bernal Este, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-rubro-plastico-eventual-zona-bernal-en-bernal-este-B465E03D775230F861373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T19:06:17",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Operario/a de producción Eventual",
+  "empresa": "ManpowerGroup",
+  "zona": "Puero Tirol, Chaco",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-eventual-en-puero-tirol-C1FC82B0D8E3D2A961373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T19:06:17",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Operario para producción con titulo técnico",
+  "empresa": "Grupo Servicemen",
+  "zona": "Ituzaingó, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-para-produccion-con-titulo-tecnico-tmanana-en-ituzaingo-2012338F26D0D47761373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T19:06:17",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Operario/a de Producción",
+  "empresa": "FAMMA",
+  "zona": "Córdoba, Córdoba",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-para-importante-grupo-autopartista-en-cordoba-EB23497C6B3BF1F461373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T18:06:17",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Técnicos electromecánicos para producción",
+  "empresa": "Dos Argentina",
+  "zona": "Gral. Pacheco, Buenos Aires",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-tecnicos-electromecanicos-para-produccion-en-gral-pacheco-E9AF27A18C89B89061373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T17:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario de Embotellado y Producción",
@@ -2796,8 +3244,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-30T16:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T17:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario/a de Producción Eventual",
@@ -2810,8 +3258,22 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-30T16:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T17:06:17",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Operario de producción c/ exp. en rubro plástico",
+  "empresa": "Pullmen RRHH",
+  "zona": "El Tala, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-c-exp-en-rubro-plastico-zona-el-talar-en-el-tala-0B6A02C1C2E76B2561373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T17:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Ejecutivo de Ventas B2B SAN JUAN",
@@ -2824,8 +3286,22 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-30T15:32:59",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T16:05:12",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Operario de Mantenimiento / Producción",
+  "empresa": "ARRIVE RRHH",
+  "zona": "Villa Lynch, Buenos Aires",
+  "modalidad": "Presencial",
+  "portal": "Bumeran",
+  "link": "https://www.bumeran.com.ar/empleos/operario-de-mantenimiento-produccion-arrive-rrhh-1118682997.html",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T15:06:49",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operadores/as de producción",
@@ -2838,8 +3314,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-30T14:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T14:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operarios/as de producción",
@@ -2852,8 +3328,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-30T14:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T14:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Jefe/a de Producción",
@@ -2866,8 +3342,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-30T13:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T14:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Supervisor de Produccion Metalurgico",
@@ -2880,8 +3356,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-30T13:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T14:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario de Producción",
@@ -2894,50 +3370,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-30T13:34:05",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
-  "puesto": "Operario/a de produccion",
-  "empresa": "Randstad Argentina",
-  "zona": "Dock Sud, Buenos Aires-GBA",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-en-dock-sud-C260854074CDC8C261373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-11-30T13:34:05",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
-  "puesto": "Ref. 21490 Jefe de Producción Obra / Burzaco Prov. Bs As",
-  "empresa": "ADN - Recursos Humanos",
-  "zona": "Burzaco, Buenos Aires-GBA",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ref-21490-jefe-de-produccion-obra-burzaco-prov-bs-as-burzaco-bs-as-en-burzaco-082F5D3EC38099AD61373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-11-30T13:34:05",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
-  "puesto": "Operario/a de producción (Gral Rodríguez)",
-  "empresa": "Adecco Argentina S.A.",
-  "zona": "Gral. Rodríguez, Buenos Aires",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-gral-rodriguez-en-gral-rodriguez-C2074DB2589C791961373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-11-30T13:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T14:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Encargado de Sector Balancines y Prensas",
@@ -2950,8 +3384,50 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-30T13:31:44",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T14:03:56",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Operario/a de produccion",
+  "empresa": "Randstad Argentina",
+  "zona": "Dock Sud, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-en-dock-sud-C260854074CDC8C261373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T13:06:17",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Ref. 21490 Jefe de Producción Obra / Burzaco Prov. Bs As",
+  "empresa": "ADN - Recursos Humanos",
+  "zona": "Burzaco, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ref-21490-jefe-de-produccion-obra-burzaco-prov-bs-as-burzaco-bs-as-en-burzaco-082F5D3EC38099AD61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T13:06:17",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Operario/a de producción (Gral Rodríguez)",
+  "empresa": "Adecco Argentina S.A.",
+  "zona": "Gral. Rodríguez, Buenos Aires",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-gral-rodriguez-en-gral-rodriguez-C2074DB2589C791961373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T13:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario de producción",
@@ -2964,8 +3440,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-30T12:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T12:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operarios/as de produccion",
@@ -2978,8 +3454,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-30T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T11:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Técnico Mecánico para Compras y Activación de la Producción",
@@ -2992,8 +3468,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-30T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T11:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Jefe/a de Producción – Turno Tarde",
@@ -3007,7 +3483,35 @@
   "zona_tipo": "Resto",
   "orden_area": 4,
   "fecha": "2026-11-30T10:12:11",
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Técnicos Electromecánicos / Mecánicos para Operario de Producción de envases plásticos",
+  "empresa": "Importante empresa del sector",
+  "zona": "Ciudadela, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-tecnicos-electromecanicos-mecanicos-para-operario-de-produccion-de-envases-plasticos-con-o-sin-experiencia-en-ciudadela-426ABC4240CB32A261373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T08:06:17",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Operario de producción Córdoba (Eventual)",
+  "empresa": "GI Group",
+  "zona": "Ballesteros, Córdoba",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-cordoba-eventual-en-ballesteros-2143DCE43E69027D61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T08:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operarios/as para Producción Gastronómica",
@@ -3021,35 +3525,7 @@
   "zona_tipo": "Resto",
   "orden_area": 4,
   "fecha": "2026-11-30T07:41:28",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
-  "puesto": "Técnicos Electromecánicos / Mecánicos para Operario de Producción de envases plásticos",
-  "empresa": "Importante empresa del sector",
-  "zona": "Ciudadela, Buenos Aires-GBA",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-tecnicos-electromecanicos-mecanicos-para-operario-de-produccion-de-envases-plasticos-con-o-sin-experiencia-en-ciudadela-426ABC4240CB32A261373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-11-30T07:34:05",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
-  "puesto": "Operario de producción Córdoba (Eventual)",
-  "empresa": "GI Group",
-  "zona": "Ballesteros, Córdoba",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-cordoba-eventual-en-ballesteros-2143DCE43E69027D61373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-11-30T07:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario de producción para frigorífico avicola",
@@ -3062,8 +3538,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-30T00:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T00:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operarios/as de Logística y Producción – General Pacheco",
@@ -3076,8 +3552,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-30T00:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T00:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operarios/as de producción, sector elaboración",
@@ -3090,8 +3566,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-29T23:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-30T00:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario de Produccion Eventual  Ciudadela (req2026 3389)",
@@ -3104,22 +3580,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-29T22:34:05",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
-  "puesto": "Subencargado de local de ropa de deporte. Zona Neuquén",
-  "empresa": "Suministra SRL",
-  "zona": "Neuquen, Neuquén",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-subencargado-de-local-de-ropa-de-deporte-zona-neuquen-en-neuquen-5630342958CCABA761373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-11-29T11:35:45",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T22:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario/a de Producción",
@@ -3132,8 +3594,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-29T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Maquinista de línea de producción",
@@ -3146,8 +3608,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-29T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Jefe/a de producción",
@@ -3160,8 +3622,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-29T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario de producción y tareas generales",
@@ -3174,8 +3636,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-29T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario Produccion Z/ El Talar",
@@ -3188,8 +3650,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-29T11:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-29T15:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Supervisor de Produccion",
@@ -3304,6 +3766,20 @@
   "evaluado": "2026-11-30T17:07:41"
  },
  {
+  "puesto": "Subencargado de local de ropa de deporte. Zona Neuquén",
+  "empresa": "Suministra SRL",
+  "zona": "Neuquen, Neuquén",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-subencargado-de-local-de-ropa-de-deporte-zona-neuquen-en-neuquen-5630342958CCABA761373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-28T21:08:00",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
   "puesto": "Responsable de Produccion",
   "empresa": "BARBERO MARIA TERESA",
   "zona": "Córdoba, Córdoba",
@@ -3314,8 +3790,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-11-28T17:34:05",
-  "evaluado": "2026-11-30T17:29:03"
+  "fecha": "2026-11-28T21:06:17",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario de Producción. Prensa y horno. Ezeiza GBA Sur",
