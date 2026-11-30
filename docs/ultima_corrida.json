@@ -1,5 +1,5 @@
 {
- "inicio": "2026-11-30T17:07:41",
+ "inicio": "2026-11-30T17:29:03",
  "ventana_horas": 48,
  "terminos": [
   "marketing",
@@ -34,7 +34,7 @@
   },
   "computrabajo": {
    "estado": "ok",
-   "encontrados": 257,
+   "encontrados": 256,
    "errores": []
   },
   "getonbrd": {
@@ -44,34 +44,34 @@
   },
   "weremoto": {
    "estado": "ok",
-   "encontrados": 962,
+   "encontrados": 936,
    "errores": []
   },
   "linkedin": {
    "estado": "parcial",
-   "encontrados": 30,
+   "encontrados": 110,
    "errores": [
-    "comunicación: LinkedIn bloqueó (HTTP 429)"
+    "producción: LinkedIn bloqueó (HTTP 429)"
    ],
    "bloqueado": true,
    "apertura": {
-    "para_abrir": 19,
+    "para_abrir": 52,
     "abiertos": 0,
     "fallidos": 0,
-    "quedan_pendientes": 19
+    "quedan_pendientes": 52
    }
   }
  },
  "duplicados": {
   "ya_evaluados": 0,
-  "repetidos_en_la_corrida": 973
+  "repetidos_en_la_corrida": 1014
  },
- "evaluados": 234,
+ "evaluados": 232,
  "van": 78,
- "no_van": 156,
+ "no_van": 154,
  "planilla": {
   "estado": "error",
   "detalle": "SHEETS_WEBAPP_URL tiene que empezar con https://"
  },
- "fin": "2026-11-30T17:15:02"
+ "fin": "2026-11-30T17:36:51"
 }
