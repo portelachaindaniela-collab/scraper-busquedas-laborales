@@ -33,6 +33,9 @@ class Evaluacion:
     requisitos: Optional[str]
     en_ingles: bool
     revisado_por: str = "reglas"
+    # huecos con su etiqueta: [{"texto": ..., "tipo": "requisito" | "se valora" | "lo usa el puesto" | "nota"}]
+    huecos_detalle: list = dataclasses.field(default_factory=list)
+    alertas: list = dataclasses.field(default_factory=list)
 
     @property
     def semaforo(self) -> str:
@@ -196,7 +199,7 @@ class Evaluador:
         en_ingles = _es_ingles(aviso.titulo + " " + (aviso.descripcion or ""))
         zona_tipo, prioridad = self._zona(aviso, todo)
         cv, area = self._cv(titulo, todo, en_ingles)
-        sueldo = aviso.salario or _sueldo(lineas)
+        sueldo = limpiar_sueldo(aviso.salario or _sueldo(lineas))
 
         def no_va(motivo: str) -> Evaluacion:
             return Evaluacion(NO_VA, motivo, [], None, zona_tipo, prioridad, area, sueldo, resp, req, en_ingles)
@@ -267,7 +270,9 @@ class Evaluador:
         motivo = f"{_AREA_TXT.get(area, area)}: encaja con {exp}." if exp else f"{_AREA_TXT.get(area, area)}."
         if not huecos:
             motivo += " Cumplís todos los requisitos que pide."
-        return Evaluacion(VA, motivo, huecos, cv, zona_tipo, prioridad, area, sueldo, resp, req, en_ingles)
+        ev = Evaluacion(VA, motivo, huecos, cv, zona_tipo, prioridad, area, sueldo, resp, req, en_ingles)
+        ev.huecos_detalle = h.detalle()
+        return ev
 
     def _linea(self, l: str, n: str, exc: bool, tipo: str, h: "_Huecos") -> Optional[str]:
         """Revisa una línea. Devuelve motivo de NO VA o agrega huecos."""
@@ -314,7 +319,8 @@ class Evaluador:
                     nivel = (i, nombre)
             if nivel is None or nivel[0] > self.nivel_ingles:
                 txt = nivel[1].replace("_", " ") if nivel else "nivel no especificado"
-                h.add(f"Inglés {txt} (tenés intermedio)", "otro")
+                # etiqueta según dónde aparece (requisito / se valora); nunca descarta ni cuenta para el tope
+                h.add(f"Inglés {txt} (tenés intermedio)", "req" if tipo == "tarea" else tipo)
 
         if tipo == "tarea":
             # Fuera de requisitos sólo se anotan herramientas que se usan en el puesto.
@@ -353,9 +359,9 @@ class Evaluador:
         # Otros requisitos duros que no se pueden chequear
         if exc and (m := self.otros_duros.search(n)):
             if m.group(0).startswith(("resid", "vivir", "domicilio")):
-                h.add(f"Revisar excluyente: pide vivir en la zona («{corto}»); podrías mudarte", "otro")
+                h.add(f"Revisar excluyente: pide vivir en la zona («{corto}»); podrías mudarte", "req_info")
             else:
-                h.add(f"Revisar excluyente: «{corto}»", "otro")
+                h.add(f"Revisar excluyente: «{corto}»", "req_info")
         return None
 
     def _es_cm(self, titulo: str) -> bool:
@@ -396,7 +402,8 @@ class _Huecos:
     req (requisito obligatorio) > valora (deseable / se valorará / plus) > tarea (lo usa el puesto) ; otro.
     Si el mismo hueco aparece con varios tipos, queda el más fuerte."""
 
-    _FUERZA = {"req": 3, "valora": 2, "tarea": 1, "otro": 0}
+    # req_info: requisito que se muestra como tal pero no cuenta para el tope (excluyentes a revisar)
+    _FUERZA = {"req": 3, "req_info": 3, "valora": 2, "tarea": 1, "otro": 0}
     _ETIQUETA = {"valora": " (se valora)", "tarea": " (lo usa el puesto)"}
 
     def __init__(self) -> None:
@@ -410,9 +417,12 @@ class _Huecos:
         return any(k.startswith("Inglés") for k in self.d)
 
     def requeridos(self) -> list[str]:
-        return [k for k, t in self.d.items() if t == "req"]
+        # el inglés nunca descarta: no cuenta para el tope
+        return [k for k, t in self.d.items() if t == "req" and not k.startswith("Inglés")]
 
-    def lista(self) -> list[str]:
+    _NOMBRE = {"req": "requisito", "req_info": "requisito", "valora": "se valora", "tarea": "lo usa el puesto", "otro": "nota"}
+
+    def _orden(self) -> list[str]:
         # Inglés: un solo hueco (el nivel más alto que pida)
         ingles = [k for k in self.d if k.startswith("Inglés")]
         quitar = set()
@@ -420,8 +430,13 @@ class _Huecos:
             mejor = next((k for k in ingles if "avanzado" in k), None) or next(
                 (k for k in ingles if "alto" in k), None) or next((k for k in ingles if "en inglés" in k), ingles[0])
             quitar = set(ingles) - {mejor}
-        orden = sorted((k for k in self.d if k not in quitar), key=lambda k: -self._FUERZA[self.d[k]])
-        return [k + self._ETIQUETA.get(self.d[k], "") for k in orden]
+        return sorted((k for k in self.d if k not in quitar), key=lambda k: -self._FUERZA[self.d[k]])
+
+    def lista(self) -> list[str]:
+        return [k + self._ETIQUETA.get(self.d[k], "") for k in self._orden()]
+
+    def detalle(self) -> list[dict]:
+        return [{"texto": k, "tipo": self._NOMBRE[self.d[k]]} for k in self._orden()]
 
 
 _AREA_TXT = {
@@ -459,6 +474,26 @@ def _es_ingles(texto: str) -> bool:
 
 _RE_PLATA = re.compile(r"(?:\$|ars|usd|u\$s|us\$)\s?\d[\d.,]*(?:\s*(?:mil|k))?(?:\s*(?:a|-|–)\s*(?:\$|usd)?\s?\d[\d.,]*(?:\s*(?:mil|k))?)?", re.I)
 _RE_SUELDO_CTX = re.compile(r"sueldo|salario|remuneraci|bruto|neto|paga|honorarios|compensaci|salary", re.I)
+
+
+def limpiar_sueldo(s: Optional[str]) -> Optional[str]:
+    """Descarta montos de relleno que cargan algunas empresas: "$1–$2", "$ 1.111.111", "$ 9.999.999"."""
+    if not s:
+        return None
+    nums = [n.replace(".", "").replace(",", "") for n in re.findall(r"\d[\d.,]*", s)]
+    nums = [n for n in nums if n.isdigit()]
+    def relleno(n: str) -> bool:   # "1111111", "1111109", "9999999" (pero no "1000000" ni "800000")
+        if int(n) < 1000:
+            return True
+        nz = n.replace("0", "")
+        return len(nz) >= 4 and max(nz.count(c) for c in set(nz)) >= len(nz) - 1
+    if nums and all(relleno(n) for n in nums):
+        return None
+    en_dolares = re.search(r"usd|u\$s|us\$|dolar|eur", s, re.I)
+    if nums and not en_dolares and all(int(n) < 50_000 for n in nums):
+        return None   # "$ 2.000" por mes no es un sueldo real en pesos
+
+    return s
 
 
 def _sueldo(lineas: list[tuple[str, str, bool]]) -> Optional[str]:

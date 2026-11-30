@@ -5,8 +5,10 @@ portales de empleo, **abre cada aviso completo y lo evalúa como lo haría una p
 lee responsabilidades y requisitos, y da un veredicto **VA / NO VA**. Para los que van
 sugiere qué CV usar y qué requisitos no cumplís (huecos).
 
-- La **web pública** (GitHub Pages) muestra sólo el veredicto y el link de cada aviso.
-- El **detalle** (motivo, huecos, CV) va a una **hoja privada de Google Sheets**.
+- La **web** (GitHub Pages) muestra el veredicto y el link de cada aviso. El **análisis
+  completo** (semáforo, motivo, huecos, CV, sueldo y alertas) se publica **cifrado** y
+  la web lo descifra en el navegador con una contraseña.
+- El mismo detalle va también a una **hoja privada de Google Sheets**.
 - Tus datos personales (perfil, herramientas, años de experiencia) **no se suben al
   repo**: viven en un secret de GitHub.
 
@@ -58,7 +60,28 @@ Semáforo de la planilla: **VERDE** (va y cumple todo), **AMARILLO** (va con hue
 | `PERFIL_YML` | el contenido completo de tu `config/perfil.yml` | sí (sin él la corrida se frena) |
 | `SHEETS_WEBAPP_URL` | URL de la aplicación web de Apps Script de tu planilla (termina en `/exec`) | no: sin ella no se escribe la planilla |
 | `SHEETS_WEBAPP_TOKEN` | clave larga inventada por vos; la misma va en la propiedad `RADAR_TOKEN` del script | no: sin ella no se escribe la planilla |
+| `RADAR_WEB_PASSWORD` | contraseña para ver el análisis en la web (se usa para cifrarlo) | no: sin ella la web muestra sólo lo básico |
 | `ANTHROPIC_API_KEY` | segunda opinión con Claude Haiku (pago, ~US$0,06 por corrida) | no: además está apagado en el perfil (`ia.activada: false`) |
+
+### Web con análisis cifrado
+
+`docs/detalle.json` tiene, por cada aviso, semáforo, motivo, huecos (con su etiqueta:
+requisito / se valora / lo usa el puesto), CV, sueldo y alertas. Se cifra con
+**AES-256-GCM** y una clave derivada de `RADAR_WEB_PASSWORD` con **PBKDF2-SHA256**
+(600.000 iteraciones). La web pide la contraseña y descifra en el navegador
+(Web Crypto); puede recordarla en ese dispositivo. Sin contraseña se ve sólo la lista básica.
+
+Alertas a la vista (no cambian el veredicto): sueldo bajo (debajo de
+`alertas.sueldo_minimo_mensual_ars` del perfil), contrato temporario o a plazo fijo,
+fines de semana, presencial lejos y comisiones. Las frases están en `config/reglas.yml`.
+
+Para ver la web completa sin tocar el repo:
+
+```bash
+python -m scraper.main --prueba
+RADAR_WEB_PASSWORD=una-clave python -m scraper.web_prueba salida/evaluaciones.json /tmp/web
+python -m http.server 8000 --directory /tmp/web
+```
 
 ### Planilla de Google (sin cuenta de servicio)
 

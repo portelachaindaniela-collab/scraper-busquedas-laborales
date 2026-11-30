@@ -5,6 +5,8 @@ Se suben al repo (públicos, SIN motivos/huecos/CV):
   data/pendientes.json     avisos de LinkedIn listados pero todavía sin abrir
   docs/avisos.json         lo que muestra la web: puesto, empresa, zona, veredicto y link
   docs/ultima_corrida.json log de la corrida
+  docs/detalle.json        motivo, huecos, CV, alertas, semáforo y sueldo de cada aviso,
+                           CIFRADO con la contraseña RADAR_WEB_PASSWORD (ver scraper/cifrado.py)
 
 NO se suben (salida/ está en .gitignore):
   salida/radar.csv         mismas columnas que la planilla, con motivo, huecos y CV
@@ -66,7 +68,8 @@ def guardar_pendientes(pendientes: list[dict]) -> None:
 
 
 # ── web pública ──
-def guardar_web(nuevos: list[dict], corrida: dict) -> None:
+def guardar_web(nuevos: list[dict], corrida: dict) -> set[str]:
+    """Escribe la lista pública. Devuelve los links que quedan publicados."""
     corte = _corte(RETENCION_WEB_DIAS)
     previos = [a for a in _leer(DOCS / "avisos.json", []) if "veredicto" in a]
     links = {a["link"] for a in nuevos}
@@ -75,6 +78,34 @@ def guardar_web(nuevos: list[dict], corrida: dict) -> None:
                               _neg(a.get("fecha") or a.get("evaluado") or "")))
     _escribir(DOCS / "avisos.json", todos)
     _escribir(DOCS / "ultima_corrida.json", corrida)
+    return {a["link"] for a in todos}
+
+
+def guardar_corrida(corrida: dict) -> None:
+    _escribir(DOCS / "ultima_corrida.json", corrida)
+
+
+def guardar_detalle(nuevos: dict[str, dict], vigentes: set[str], contrasena: str) -> str:
+    """Suma el detalle nuevo al publicado (descifrándolo), deja sólo los links vigentes y lo cifra.
+
+    Devuelve un texto corto para el log. Sin contraseña no escribe nada."""
+    from . import cifrado  # import tardío: la dependencia sólo hace falta si hay contraseña
+
+    if not contrasena:
+        return "sin contraseña (secret RADAR_WEB_PASSWORD): no se publica el detalle"
+    previo: dict = {}
+    estado = "ok"
+    sobre = _leer(DOCS / "detalle.json", None)
+    if sobre:
+        try:
+            previo = cifrado.descifrar(sobre, contrasena)
+        except cifrado.ContrasenaIncorrecta:
+            estado = "la contraseña cambió: se rehízo el detalle sólo con esta corrida"
+        except (KeyError, ValueError):
+            estado = "detalle anterior ilegible: se rehízo"
+    detalle = {k: v for k, v in {**previo, **nuevos}.items() if k in vigentes}
+    _escribir(DOCS / "detalle.json", cifrado.cifrar(detalle, contrasena))
+    return f"{estado} ({len(detalle)} avisos)"
 
 
 def _neg(s: str) -> str:

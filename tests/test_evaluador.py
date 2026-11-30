@@ -109,3 +109,34 @@ def test_cv_segun_el_aviso(ev):
 
 def test_partir_lineas():
     assert partir_lineas("Requisitos:\nExcel avanzado. Inglés intermedio.") == ["Requisitos:", "Excel avanzado.", "Inglés intermedio."]
+
+
+def test_alertas(ev):
+    from scraper.alertas import Alertas
+    perfil = yaml.safe_load((config.CONFIG_DIR / "perfil.ejemplo.yml").read_text(encoding="utf-8"))
+    al = Alertas(config.reglas(), perfil)
+    a = _a("Asistente de Marketing",
+           "<p>Contrato eventual por 3 meses. Trabajo sábados y domingos. Comisiones por objetivos.</p>",
+           ubicacion="Rosario, Santa Fe")
+    a.salario = "$400.000 bruto por mes"
+    e = ev.evaluar(a)
+    txt = " | ".join(al.calcular(a, e))
+    for clave in ("Sueldo bajo", "Temporario", "Fines de semana", "Presencial lejos", "Comisiones"):
+        assert clave in txt, txt
+    limpio = _a("Asistente de Marketing", "<p>Campañas en Meta Ads.</p>")
+    assert al.calcular(limpio, ev.evaluar(limpio)) == []
+
+
+def test_huecos_con_etiqueta(ev):
+    e = ev.evaluar(_a("Analista de Marketing",
+                      "<p>Requisitos:</p><ul><li>Power BI</li></ul><p>Se valorará:</p><ul><li>Figma</li></ul>"))
+    assert {"texto": "Power BI", "tipo": "requisito"} in e.huecos_detalle
+    assert {"texto": "Figma", "tipo": "se valora"} in e.huecos_detalle
+
+
+def test_sueldos_de_relleno():
+    from scraper.evaluador import limpiar_sueldo as l
+    for basura in ("$ 1.111.111", "$ 1.111.109", "$1–$2", "$ 2.000"):
+        assert l(basura) is None, basura
+    for real in ("$ 1.000.000", "$ 800.000", "$500.000–$650.000 bruto por mes", "USD 1500 / mes"):
+        assert l(real) == real

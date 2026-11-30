@@ -3,131 +3,185 @@
 <head>
 <meta charset="utf-8">
 <title>Radar Laboral</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
   :root {
-    --bg: #f6f7f9;
-    --surface: #ffffff;
-    --surface-2: #eef1f5;
-    --border: #e2e6ec;
-    --ink: #1b1f24;
-    --ink-soft: #5b636e;
-    --ink-faint: #8b93a0;
-    --accent: #2f6f8f;
-    --ok: #3f8f5f;
-    --warn: #b0791f;
-    --err: #c4452f;
-    --focus: #2f6f8f;
+    --bg: #f6f7f9; --surface: #ffffff; --surface-2: #eef1f5; --border: #e2e6ec;
+    --ink: #1b1f24; --ink-soft: #5b636e; --ink-faint: #8b93a0;
+    --accent: #2f6f8f; --ok: #2f7f4f; --ok-bg: #e6f3eb; --warn: #9a6512; --warn-bg: #fbf0dc;
+    --err: #b63e2a; --err-bg: #fbe9e5; --black: #2a2f36; --focus: #2f6f8f;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #0f1216; --surface: #171b21; --surface-2: #1e242c; --border: #2b323c;
       --ink: #e7eaee; --ink-soft: #a3acb8; --ink-faint: #6f7987;
-      --accent: #6fb3cf; --ok: #5cc27f; --warn: #d5a04a; --err: #e2765f; --focus: #6fb3cf;
+      --accent: #6fb3cf; --ok: #5cc27f; --ok-bg: #16281e; --warn: #e0ad55; --warn-bg: #2c2414;
+      --err: #e2765f; --err-bg: #2e1a16; --black: #8b93a0; --focus: #6fb3cf;
     }
   }
   :root[data-theme="dark"] {
     --bg: #0f1216; --surface: #171b21; --surface-2: #1e242c; --border: #2b323c;
     --ink: #e7eaee; --ink-soft: #a3acb8; --ink-faint: #6f7987;
-    --accent: #6fb3cf; --ok: #5cc27f; --warn: #d5a04a; --err: #e2765f; --focus: #6fb3cf;
+    --accent: #6fb3cf; --ok: #5cc27f; --ok-bg: #16281e; --warn: #e0ad55; --warn-bg: #2c2414;
+    --err: #e2765f; --err-bg: #2e1a16; --black: #8b93a0; --focus: #6fb3cf;
   }
 
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+    font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 26px 16px 60px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 22px 16px 64px; }
+  a { color: var(--accent); }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-  header { margin-bottom: 14px; }
+  header { margin-bottom: 12px; }
   h1 {
     font-family: "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
-    font-weight: 700; font-size: clamp(24px, 4vw, 34px);
-    letter-spacing: -0.02em; line-height: 1.05; margin: 0 0 6px; text-wrap: balance;
+    font-weight: 700; font-size: clamp(26px, 6vw, 34px); letter-spacing: -0.02em; line-height: 1.05; margin: 0 0 6px;
   }
-  .resumen {
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums;
-  }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  .resumen { font-size: 12.5px; color: var(--ink-soft); }
   .estado { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
   .chip {
-    font-family: "IBM Plex Mono", monospace; font-size: 11px;
-    padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--ink-soft);
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; padding: 2px 8px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-soft);
     display: inline-flex; align-items: center; gap: 5px;
   }
   .chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-faint); }
-  .chip.ok::before { background: var(--ok); }
-  .chip.parcial::before { background: var(--warn); }
-  .chip.error::before { background: var(--err); }
+  .chip.ok::before { background: var(--ok); } .chip.parcial::before { background: var(--warn); } .chip.error::before { background: var(--err); }
 
+  /* ── candado ── */
+  .candado {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px; margin: 14px 0 4px;
+  }
+  .candado form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .candado label.t { font-weight: 600; font-size: 14px; width: 100%; }
+  .candado input[type="password"] {
+    flex: 1 1 180px; min-width: 0; padding: 11px 12px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--bg); font-size: 16px; /* 16px: iOS no hace zoom */
+  }
+  .btn {
+    padding: 11px 16px; border-radius: 9px; border: 0; background: var(--accent); color: #fff;
+    font-weight: 600; cursor: pointer; min-height: 44px;
+  }
+  .btn[disabled] { opacity: .6; cursor: wait; }
+  .btn.sec { background: transparent; color: var(--accent); border: 1px solid var(--border); padding: 7px 12px; min-height: 36px; font-weight: 500; }
+  .recordar { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-soft); width: 100%; }
+  .recordar input { width: 18px; height: 18px; }
+  .msg { font-size: 13px; width: 100%; margin: 2px 0 0; }
+  .msg.err { color: var(--err); }
+  .abierto { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13.5px; color: var(--ink-soft); }
+  .abierto b { color: var(--ok); }
+
+  /* ── controles ── */
   .controles {
-    position: sticky; top: 0; z-index: 5;
-    display: flex; flex-wrap: wrap; gap: 8px;
-    padding: 10px 0; margin-bottom: 6px;
-    background: linear-gradient(var(--bg) 80%, transparent);
+    position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 10px 0; background: linear-gradient(var(--bg) 85%, transparent);
   }
-  input[type="search"], select {
-    font: inherit; font-size: 13.5px; color: var(--ink);
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 8px; padding: 8px 10px;
+  .controles input[type="search"], .controles select {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px; font-size: 16px; min-height: 42px;
   }
-  input[type="search"] { flex: 1 1 200px; min-width: 0; }
-  input[type="search"]::placeholder { color: var(--ink-faint); }
-  select { flex: 0 0 auto; cursor: pointer; }
-  input:focus-visible, select:focus-visible, a:focus-visible, button:focus-visible {
-    outline: 2px solid var(--focus); outline-offset: 2px;
-  }
+  .controles input[type="search"] { flex: 1 1 100%; min-width: 0; }
+  .controles select { flex: 1 1 0; min-width: 0; }
+  @media (min-width: 640px) { .controles input[type="search"] { flex: 1 1 260px; } .controles select { flex: 0 0 auto; } }
 
-  .zona { margin: 18px 0 6px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px;
-          letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+  /* ── lista ── */
+  .zona { margin: 20px 0 8px; font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
   .zona .n { color: var(--ink-faint); }
-  .lista { display: grid; grid-template-columns: 1fr; gap: 8px; align-items: start; }
-  @media (min-width: 640px) { .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 8px; } }
-  @media (min-width: 960px) { .lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .aviso { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ok);
-           border-radius: 9px; padding: 8px 11px; min-width: 0; }
-  .aviso h2 { font-size: 13.5px; font-weight: 600; line-height: 1.25; margin: 0 0 2px; text-wrap: balance;
-              overflow-wrap: anywhere; }
-  .aviso h2 a { color: var(--accent); text-decoration: none; }
-  .aviso h2 a:hover { text-decoration: underline; }
-  .meta { font-size: 11.5px; color: var(--ink-soft); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
-  .meta .sep { color: var(--ink-faint); }
-  .meta time { font-family: "IBM Plex Mono", monospace; font-size: 11px; white-space: nowrap; }
-  .badges { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; }
-  .badge { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.02em;
-           padding: 1px 7px; border-radius: 5px; background: var(--surface-2); color: var(--ink-soft); }
-  .badge.va { color: var(--ok); font-weight: 500; }
-  .vacio { color: var(--ink-faint); padding: 20px 0; }
+  .lista { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; }
+  @media (min-width: 760px) { .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1080px) { .lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-  details.novan { margin-top: 28px; border-top: 1px solid var(--border); padding-top: 12px; }
-  details.novan summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); }
-  details.novan ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
-  details.novan li { font-size: 12.5px; color: var(--ink-soft); overflow-wrap: anywhere; }
-  details.novan li a { color: var(--ink-soft); }
+  .aviso {
+    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--ok);
+    border-radius: 12px; padding: 12px 13px; min-width: 0; display: flex; flex-direction: column; gap: 7px;
+  }
+  .aviso.AMARILLO { border-left-color: var(--warn); }
+  .arriba { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .semaforo, .cv, .badge {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .03em;
+    padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .semaforo { font-weight: 600; background: var(--ok-bg); color: var(--ok); }
+  .semaforo.AMARILLO { background: var(--warn-bg); color: var(--warn); }
+  .semaforo.NEGRO { background: var(--surface-2); color: var(--black); }
+  .cv { background: var(--surface-2); color: var(--ink); }
+  .badge { background: var(--surface-2); color: var(--ink-soft); }
+  .aviso h2 { font-size: 16px; font-weight: 600; line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
+  .aviso h2 a { color: var(--ink); text-decoration: none; }
+  .aviso h2 a:hover { color: var(--accent); text-decoration: underline; }
+  .meta { font-size: 13px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 2px 6px; }
+  .meta .sep { color: var(--ink-faint); }
+  .sueldo { font-size: 13.5px; } .sueldo b { font-weight: 600; }
+  .alertas { display: flex; flex-wrap: wrap; gap: 5px; }
+  .alerta { font-size: 12px; padding: 3px 8px; border-radius: 7px; background: var(--err-bg); color: var(--err); overflow-wrap: anywhere; }
+  .motivo { font-size: 13.5px; margin: 0; color: var(--ink); }
+  .huecos { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .huecos li { font-size: 13px; display: flex; gap: 6px; align-items: baseline; overflow-wrap: anywhere; }
+  .tag { flex: none; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; padding: 1px 6px; border-radius: 5px; background: var(--surface-2); color: var(--ink-soft); }
+  .tag.requisito { background: var(--warn-bg); color: var(--warn); }
+  .sinhuecos { font-size: 13px; color: var(--ok); margin: 0; }
+  .abrir {
+    display: block; text-align: center; padding: 10px; border-radius: 9px; border: 1px solid var(--border);
+    text-decoration: none; font-weight: 600; font-size: 14px; margin-top: 2px;
+  }
+  .abrir:hover { background: var(--surface-2); }
+  .vacio { color: var(--ink-faint); padding: 18px 0; }
+
+  details.novan { margin-top: 30px; border-top: 1px solid var(--border); padding-top: 12px; }
+  details.novan summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); padding: 8px 0; min-height: 44px; }
+  details.novan ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
+  details.novan li { padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; overflow-wrap: anywhere; }
+  details.novan li a { color: var(--ink); }
+  details.novan .por { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
   details.novan .portal { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--ink-faint); }
 
-  .nota { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border);
-          font-size: 11.5px; color: var(--ink-faint); line-height: 1.6; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  .nota { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-faint); line-height: 1.6; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>Radar Laboral</h1>
-    <div class="resumen" id="resumen">Cargando…</div>
+    <div class="resumen mono" id="resumen">Cargando…</div>
     <div class="estado" id="estado"></div>
   </header>
 
+  <section class="candado" id="candado" hidden>
+    <form id="form-pass" autocomplete="on">
+      <label class="t" for="pass">Ver el análisis completo</label>
+      <input type="text" name="username" value="radar" autocomplete="username" hidden>
+      <input type="password" id="pass" name="password" autocomplete="current-password" placeholder="Contraseña" required>
+      <button class="btn" id="btn-pass" type="submit">Ver análisis</button>
+      <label class="recordar"><input type="checkbox" id="recordar" checked> Recordar en este dispositivo</label>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="abierto" id="abierto" hidden>
+      <span><b>Análisis visible.</b> <span id="recordado"></span></span>
+      <button class="btn sec" id="olvidar" type="button">Bloquear y olvidar</button>
+    </div>
+  </section>
+
   <div class="controles">
-    <input type="search" id="q" placeholder="Filtrar por texto (puesto, empresa, zona)…" aria-label="Filtrar por texto">
-    <select id="portal" aria-label="Filtrar por portal"><option value="">Todos los portales</option></select>
+    <input type="search" id="q" placeholder="Buscar puesto, empresa o zona…" aria-label="Buscar">
+    <select id="portal" aria-label="Portal"><option value="">Todos los portales</option></select>
+    <select id="semaforo" aria-label="Semáforo" hidden>
+      <option value="">Verde y amarillo</option>
+      <option value="VERDE">Sólo verde</option>
+      <option value="AMARILLO">Sólo amarillo</option>
+    </select>
   </div>
 
   <div id="van"></div>
@@ -138,89 +192,156 @@
   </details>
 
   <p class="nota">Cada aviso se lee completo y se evalúa con reglas: <b>VA</b> o <b>NO VA</b>.
-  El motivo, los huecos y el CV sugerido no se publican: están en la planilla privada.
-  Orden: CABA y zona norte, después remoto, después el resto.</p>
+  El análisis (semáforo, motivo, huecos, CV, sueldo y alertas) se publica cifrado y se descifra
+  en este navegador con la contraseña. Orden: CABA y zona norte, después remoto, después el resto.</p>
 </div>
 
 <script>
-  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const CLAVE_LS = "radar.pass";
+  const ZONAS = { 1: "CABA / zona norte", 2: "Remoto", 3: "Resto" };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmtRel = iso => {
     if (!iso) return "";
-    const d = new Date(iso);
-    if (isNaN(d)) return "";
+    const d = new Date(iso); if (isNaN(d)) return "";
     const h = (Date.now() - d) / 36e5;
-    if (h < 1) return "hace <1 h";
-    if (h < 24) return "hace " + Math.round(h) + " h";
-    const dias = Math.round(h / 24);
-    return dias <= 1 ? "ayer" : "hace " + dias + " d";
+    if (h < 1) return "hace <1 h"; if (h < 24) return "hace " + Math.round(h) + " h";
+    const dias = Math.round(h / 24); return dias <= 1 ? "ayer" : "hace " + dias + " d";
   };
-  const ZONAS = { 1: "CABA / zona norte", 2: "Remoto", 3: "Resto" };
-  let avisos = [];
+  const ls = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+  };
 
+  let avisos = [], sobre = null, detalle = null;
+
+  // ── descifrado: PBKDF2-SHA256 -> AES-256-GCM (mismo esquema que scraper/cifrado.py) ──
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function descifrar(sobre, pass) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+    const clave = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: b64(sobre.salt), iterations: sobre.iteraciones, hash: "SHA-256" },
+      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const plano = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(sobre.iv) }, clave, b64(sobre.datos));
+    return JSON.parse(new TextDecoder().decode(plano));
+  }
+
+  async function abrir(pass, recordar) {
+    const btn = $("btn-pass"), msg = $("msg");
+    btn.disabled = true; msg.className = "msg"; msg.textContent = "Descifrando…";
+    try {
+      detalle = await descifrar(sobre, pass);
+    } catch (e) {
+      detalle = null; btn.disabled = false;
+      msg.className = "msg err"; msg.textContent = "Contraseña incorrecta.";
+      ls.del(CLAVE_LS);
+      return false;
+    }
+    btn.disabled = false; msg.textContent = "";
+    const guardada = recordar && ls.set(CLAVE_LS, pass);
+    if (!recordar) ls.del(CLAVE_LS);
+    $("recordado").textContent = guardada ? "La contraseña queda guardada en este dispositivo." : "No se guardó la contraseña.";
+    $("form-pass").hidden = true; $("abierto").hidden = false; $("semaforo").hidden = false;
+    $("pass").value = "";
+    pintar();
+    return true;
+  }
+
+  function bloquear() {
+    ls.del(CLAVE_LS); detalle = null;
+    $("form-pass").hidden = false; $("abierto").hidden = true; $("semaforo").hidden = true; $("semaforo").value = "";
+    pintar();
+  }
+
+  // ── pintado ──
   function pintarCabecera(run) {
     const van = avisos.filter(a => a.veredicto === "VA").length;
     const cuando = run && run.fin
-      ? new Date(run.fin).toLocaleString("es-AR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
-      : null;
-    document.getElementById("resumen").textContent = [
-      van + " van", (avisos.length - van) + " no van",
-      cuando ? "última corrida " + cuando : null,
-    ].filter(Boolean).join("  ·  ");
-    document.getElementById("estado").innerHTML = Object.entries((run && run.portales) || {}).map(([nombre, info]) => {
+      ? new Date(run.fin).toLocaleString("es-AR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : null;
+    $("resumen").textContent = [van + " van", (avisos.length - van) + " no van", cuando ? "última corrida " + cuando : null]
+      .filter(Boolean).join("  ·  ");
+    $("estado").innerHTML = Object.entries((run && run.portales) || {}).map(([nombre, info]) => {
       const cls = info.bloqueado ? "error" : info.estado === "ok" ? "ok" : info.estado === "parcial" ? "parcial" : "error";
-      const err = (info.errores || []).join(" | ");
       const txt = info.bloqueado ? "bloqueado" : info.estado;
-      return '<span class="chip ' + cls + '"' + (err ? ' title="' + esc(err) + '"' : "") +
-             '>' + esc(nombre) + " · " + esc(txt) + " (" + (info.encontrados ?? 0) + ")</span>";
+      return '<span class="chip ' + cls + '">' + esc(nombre) + " · " + esc(txt) + " (" + (info.encontrados ?? 0) + ")</span>";
     }).join("");
   }
 
-  function coincide(a, q, portal) {
+  const det = a => (detalle && detalle[a.link]) || null;
+
+  function coincide(a, q, portal, sem) {
     if (portal && a.portal !== portal) return false;
+    if (sem && (!det(a) || det(a).semaforo !== sem)) return false;
     return !q || (a.puesto + " " + (a.empresa || "") + " " + (a.zona || "")).toLowerCase().includes(q);
   }
 
   function tarjeta(a) {
-    const lugar = [a.zona, a.modalidad].filter(Boolean).join(" · ");
-    return '<article class="aviso">' +
-      '<h2><a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.puesto) + '</a></h2>' +
-      '<div class="meta"><span>' + esc(a.empresa || "Confidencial") + '</span>' +
-        (lugar ? '<span class="sep">·</span><span>' + esc(lugar) + '</span>' : "") +
-        (fmtRel(a.fecha) ? '<span class="sep">·</span><time datetime="' + esc(a.fecha) + '">' + fmtRel(a.fecha) + '</time>' : "") +
-      '</div>' +
-      '<div class="badges"><span class="badge va">VA</span><span class="badge">' + esc(a.portal) + '</span></div>' +
-    '</article>';
+    const d = det(a);
+    const lugar = [a.zona, a.modalidad].filter(Boolean);
+    const meta = [esc(a.empresa || "Confidencial")].concat(lugar.map(esc));
+    const cuando = fmtRel(a.fecha);
+    let h = '<article class="aviso ' + (d ? esc(d.semaforo) : "") + '">';
+    h += '<div class="arriba">' +
+      (d ? '<span class="semaforo ' + esc(d.semaforo) + '">VA · ' + esc(d.semaforo) + '</span>' : '<span class="semaforo">VA</span>') +
+      (d && d.cv ? '<span class="cv">CV ' + esc(d.cv) + '</span>' : "") +
+      '<span class="badge">' + esc(a.portal) + '</span>' +
+      (cuando ? '<span class="badge">' + cuando + '</span>' : "") + '</div>';
+    h += '<h2><a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.puesto) + '</a></h2>';
+    h += '<div class="meta">' + meta.join('<span class="sep">·</span>') + '</div>';
+    if (d) {
+      if (d.sueldo) h += '<div class="sueldo">Sueldo: <b>' + esc(d.sueldo) + '</b></div>';
+      if (d.alertas && d.alertas.length)
+        h += '<div class="alertas">' + d.alertas.map(x => '<span class="alerta">⚠ ' + esc(x) + '</span>').join("") + '</div>';
+      h += '<p class="motivo">' + esc(d.motivo) + '</p>';
+      if (d.huecos && d.huecos.length)
+        h += '<ul class="huecos">' + d.huecos.map(x =>
+          '<li><span class="tag ' + (x.tipo === "requisito" ? "requisito" : "") + '">' + esc(x.tipo) + '</span><span>' + esc(x.texto) + '</span></li>').join("") + '</ul>';
+      else h += '<p class="sinhuecos">Sin huecos: cumplís lo que pide.</p>';
+    }
+    h += '<a class="abrir" href="' + esc(a.link) + '" target="_blank" rel="noopener">Abrir aviso en ' + esc(a.portal) + '</a>';
+    return h + '</article>';
   }
 
   function pintar() {
-    const q = document.getElementById("q").value.toLowerCase().trim();
-    const portal = document.getElementById("portal").value;
-    const van = avisos.filter(a => a.veredicto === "VA" && coincide(a, q, portal));
-    const novan = avisos.filter(a => a.veredicto !== "VA" && coincide(a, q, portal));
-
+    const q = $("q").value.toLowerCase().trim(), portal = $("portal").value, sem = $("semaforo").value;
+    const van = avisos.filter(a => a.veredicto === "VA" && coincide(a, q, portal, sem));
+    const novan = avisos.filter(a => a.veredicto !== "VA" && coincide(a, q, portal, ""));
     const grupos = [1, 2, 3].map(z => [z, van.filter(a => a.prioridad === z)]).filter(([, l]) => l.length);
-    document.getElementById("van").innerHTML = grupos.length
+    $("van").innerHTML = grupos.length
       ? grupos.map(([z, l]) => '<h3 class="zona">' + ZONAS[z] + ' <span class="n">· ' + l.length + '</span></h3>' +
                                '<div class="lista">' + l.map(tarjeta).join("") + '</div>').join("")
       : '<p class="vacio">No hay avisos que vayan con este filtro.</p>';
-
-    document.getElementById("novan-titulo").textContent = "No van (" + novan.length + ")";
-    document.getElementById("novan").innerHTML = novan.map(a =>
-      '<li><a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.puesto) + '</a> — ' +
-      esc(a.empresa || "Confidencial") + ' <span class="portal">' + esc(a.portal) + '</span></li>').join("");
+    $("novan-titulo").textContent = "No van (" + novan.length + ")";
+    $("novan").innerHTML = novan.map(a => {
+      const d = det(a);
+      return '<li><a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.puesto) + '</a> — ' +
+        esc(a.empresa || "Confidencial") + ' <span class="portal">' + esc(a.portal) + '</span>' +
+        (d ? '<span class="por">' + esc(d.motivo) + '</span>' : "") + '</li>';
+    }).join("");
   }
 
+  // ── arranque ──
   Promise.all([
     fetch("avisos.json", { cache: "no-store" }).then(r => r.ok ? r.json() : []).catch(() => []),
     fetch("ultima_corrida.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
-  ]).then(([lista, run]) => {
+    fetch("detalle.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+  ]).then(async ([lista, run, sob]) => {
     avisos = (lista || []).filter(a => a.veredicto);
-    const sel = document.getElementById("portal");
+    sobre = sob && sob.datos ? sob : null;
+    const sel = $("portal");
     [...new Set(avisos.map(a => a.portal))].sort().forEach(p => sel.insertAdjacentHTML("beforeend", '<option>' + esc(p) + '</option>'));
     pintarCabecera(run);
     pintar();
-    document.getElementById("q").addEventListener("input", pintar);
-    sel.addEventListener("change", pintar);
+    ["q", "portal", "semaforo"].forEach(id => $(id).addEventListener(id === "q" ? "input" : "change", pintar));
+
+    if (sobre && window.crypto && crypto.subtle) {
+      $("candado").hidden = false;
+      $("form-pass").addEventListener("submit", ev => { ev.preventDefault(); abrir($("pass").value, $("recordar").checked); });
+      $("olvidar").addEventListener("click", bloquear);
+      const guardada = ls.get(CLAVE_LS);
+      if (guardada) abrir(guardada, true);
+    }
   });
 </script>
 </body>

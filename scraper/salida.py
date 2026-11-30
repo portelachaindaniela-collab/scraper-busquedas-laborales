@@ -73,3 +73,16 @@ def registro_web(aviso: Aviso, ev: Evaluacion, orden_area: dict, ahora: dt.datet
         "fecha": aviso.fecha_publicacion,
         "evaluado": ahora.isoformat(timespec="seconds"),
     }
+
+
+def registro_detalle(aviso: Aviso, ev: Evaluacion) -> dict:
+    """Lo privado (se publica cifrado): semáforo, motivo, huecos con etiqueta, CV, sueldo y alertas."""
+    return {
+        "semaforo": ev.semaforo,
+        # la web ya muestra "Sin huecos": se saca la frase repetida
+        "motivo": ev.motivo.replace(" Cumplís todos los requisitos que pide.", ""),
+        "huecos": ev.huecos_detalle if ev.veredicto == VA else [],
+        "cv": ev.cv if ev.veredicto == VA else None,
+        "sueldo": ev.sueldo,
+        "alertas": ev.alertas,
+    }

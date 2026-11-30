@@ -27,6 +27,11 @@ formacion:
   # Carreras de otro campo.
   areas_ajenas: '\b(ingenier\w*|sistemas|informatica|computacion|computer\s+science|matematic\w*|fisica|quimic\w*|estadistic\w*|actuari\w*|ciencias\s+economicas|economia|economista|contador\w*|contab\w*|administracion\s+de\s+empresas|finanzas|diseno\s+grafico|diseno|disenador\w*|arquitectura|derecho|abogac\w*|psicolog\w*|medicina|enfermeria|stem|data\s+science|ciencia\s+de\s+datos|recursos\s+humanos|rrhh|relaciones\s+del\s+trabajo|nutricion|educacion\s+fisica|profesorado)\b'
 
+# Alertas de la web. "Sueldo bajo" se marca si el sueldo mensual en pesos (bruto, el
+# máximo del rango) está por debajo de este número. Sólo es una alerta: no descarta.
+alertas:
+  sueldo_minimo_mensual_ars: 1000000
+
 idioma_ingles: intermedio    # basico | intermedio | intermedio_alto | avanzado
 
 # Herramientas que NO tenés (o no dominás). Si son excluyentes: NO VA. Si no: hueco.

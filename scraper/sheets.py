@@ -35,8 +35,8 @@ def configurado() -> bool:
 
 def escribir(filas: list[list[str]]) -> int:
     """Manda las filas a la aplicación web. Devuelve cuántas agregó (las repetidas se saltean)."""
-    url = os.environ.get("SHEETS_WEBAPP_URL", "").strip()
-    token = os.environ.get("SHEETS_WEBAPP_TOKEN", "").strip()
+    url = normalizar_url(os.environ.get("SHEETS_WEBAPP_URL", ""))
+    token = os.environ.get("SHEETS_WEBAPP_TOKEN", "").strip().strip('"\'`')
     if not (url and token):
         raise SheetsNoConfigurado("faltan los secrets SHEETS_WEBAPP_URL y/o SHEETS_WEBAPP_TOKEN")
     if not url.startswith("https://"):
@@ -49,6 +49,20 @@ def escribir(filas: list[list[str]]) -> int:
             raise SheetsError(f"la aplicación web respondió: {resp.get('error') or resp}")
         agregadas += int(resp.get("agregadas") or 0)
     return agregadas
+
+
+def normalizar_url(valor: str) -> str:
+    """Tolera lo que se suele pegar de más en el secret: espacios, comillas, "URL:",
+    o sólo el ID de implementación (AKfy...) en lugar de la URL completa."""
+    v = valor.strip().strip('"\'`<> ')
+    if ":" in v and not v.lower().startswith("http"):
+        v = v.split(":", 1)[1].strip().strip('"\'`<> ')      # "URL: https://..."
+    i = v.find("https://")
+    if i > 0:
+        v = v[i:]
+    if v and "/" not in v and v.startswith("AKfy"):
+        v = f"https://script.google.com/macros/s/{v}/exec"   # pegaron el ID de implementación
+    return v.split()[0] if v else v
 
 
 def _post(url: str, cuerpo: dict) -> dict:

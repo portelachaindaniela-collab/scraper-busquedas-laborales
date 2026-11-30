@@ -28,6 +28,7 @@ jobs:
           PERFIL_YML: ${{ secrets.PERFIL_YML }}                                  # obligatorio
           SHEETS_WEBAPP_URL: ${{ secrets.SHEETS_WEBAPP_URL }}       # opcional: planilla (si falta, no se escribe)
           SHEETS_WEBAPP_TOKEN: ${{ secrets.SHEETS_WEBAPP_TOKEN }}   # opcional: planilla
+          RADAR_WEB_PASSWORD: ${{ secrets.RADAR_WEB_PASSWORD }}     # opcional: detalle cifrado en la web
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}                    # opcional: Haiku (apagado en el perfil)
         run: python -u -m scraper.main
       - name: Guardar resultados

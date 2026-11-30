@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import os
 import random
 import re
 import time
@@ -42,7 +43,8 @@ from .portales.getonbrd import GetOnBoard
 from .portales.indeed import Indeed
 from .portales.linkedin import LinkedIn
 from .portales.weremoto import Weremoto
-from .salida import ENCABEZADO, fila_planilla, registro_web
+from .alertas import Alertas
+from .salida import ENCABEZADO, fila_planilla, registro_detalle, registro_web
 
 
 def _construir_portales(bq: dict, solo: set[str] | None) -> dict:
@@ -231,6 +233,9 @@ def main(argv: list[str] | None = None) -> None:
         ia_log: dict = {}
         evaluador_ia.revisar(pares, perfil, ia_log)
         corrida["ia"] = ia_log
+    alertas = Alertas(reglas, perfil)
+    for a, e in pares:
+        e.alertas = alertas.calcular(a, e)
     orden = perfil.get("orden_area") or {}
     pares.sort(key=lambda p: (p[1].veredicto != VA, p[1].prioridad, orden.get(p[1].area, 9),
                               -(_ts(p[0].fecha_publicacion))))
@@ -274,7 +279,13 @@ def main(argv: list[str] | None = None) -> None:
     ])
 
     corrida["fin"] = dt.datetime.now().isoformat(timespec="seconds")
-    store.guardar_web([registro_web(a, e, orden, ahora) for a, e in pares], corrida)
+    vigentes = store.guardar_web([registro_web(a, e, orden, ahora) for a, e in pares], corrida)
+    # Detalle privado, cifrado con RADAR_WEB_PASSWORD (la web lo descifra en el navegador).
+    estado = store.guardar_detalle({a.url: registro_detalle(a, e) for a, e in pares}, vigentes,
+                                   os.environ.get("RADAR_WEB_PASSWORD", ""))
+    corrida["detalle_web"] = estado
+    store.guardar_corrida(corrida)
+    print(f"Detalle de la web: {estado}")
 
     print("\nResumen por portal:")
     for nombre, info in corrida["portales"].items():
