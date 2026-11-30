@@ -1,6 +1,18 @@
-"""Lectura/escritura de los JSON: vistos, avisos publicados, descartados y log."""
+"""Lectura/escritura de archivos.
+
+Se suben al repo (públicos, SIN motivos/huecos/CV):
+  data/historial.json      link -> {fecha, clave, portal}: avisos ya evaluados (no se repiten)
+  data/pendientes.json     avisos de LinkedIn listados pero todavía sin abrir
+  docs/avisos.json         lo que muestra la web: puesto, empresa, zona, veredicto y link
+  docs/ultima_corrida.json log de la corrida
+
+NO se suben (salida/ está en .gitignore):
+  salida/radar.csv         mismas columnas que la planilla, con motivo, huecos y CV
+  salida/evaluaciones.json detalle completo de la última corrida
+"""
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import json
 import pathlib
@@ -8,9 +20,11 @@ import pathlib
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 DATA = RAIZ / "data"
 DOCS = RAIZ / "docs"
+SALIDA = RAIZ / "salida"
 
-RETENCION_VISTOS_DIAS = 60      # cuánto recordamos un aviso para no repetirlo
-RETENCION_PUBLICADOS_DIAS = 14  # cuánto queda un aviso en la lista de la web
+RETENCION_HISTORIAL_DIAS = 90   # cuánto recordamos un aviso evaluado para no repetirlo
+RETENCION_WEB_DIAS = 14         # cuánto queda un aviso en la web
+RETENCION_PENDIENTES_DIAS = 7   # un aviso de LinkedIn sin abrir se abandona después de esto
 
 
 def _leer(p: pathlib.Path, default):
@@ -24,45 +38,57 @@ def _leer(p: pathlib.Path, default):
 
 def _escribir(p: pathlib.Path, obj) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    p.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def cargar_vistos() -> dict:
-    return _leer(DATA / "vistos.json", {})
+def _corte(dias: int) -> str:
+    return (dt.datetime.now() - dt.timedelta(days=dias)).isoformat()
 
 
-def guardar_vistos(vistos: dict) -> None:
-    corte = (dt.datetime.now() - dt.timedelta(days=RETENCION_VISTOS_DIAS)).isoformat()
-    _escribir(DATA / "vistos.json", {k: v for k, v in vistos.items() if v >= corte})
+# ── historial ──
+def cargar_historial() -> dict:
+    return _leer(DATA / "historial.json", {})
 
 
-def cargar_publicados() -> list:
-    return _leer(DATA / "avisos.json", [])
+def guardar_historial(h: dict) -> None:
+    corte = _corte(RETENCION_HISTORIAL_DIAS)
+    _escribir(DATA / "historial.json", {k: v for k, v in h.items() if v.get("fecha", "") >= corte})
 
 
-def guardar_resultados(nuevos_ok: list, nuevos_descartados: list, corrida: dict) -> None:
-    corte = (dt.datetime.now() - dt.timedelta(days=RETENCION_PUBLICADOS_DIAS)).isoformat()
+# ── pendientes (LinkedIn) ──
+def cargar_pendientes() -> list[dict]:
+    corte = _corte(RETENCION_PENDIENTES_DIAS)
+    return [p for p in _leer(DATA / "pendientes.json", []) if p.get("capturado", "") >= corte]
 
-    ok = _combinar(cargar_publicados(), nuevos_ok, corte)
-    _escribir(DATA / "avisos.json", ok)
-    _escribir(DOCS / "avisos.json", ok)
 
-    desc = _combinar(_leer(DATA / "descartados.json", []), nuevos_descartados, corte)
-    _escribir(DATA / "descartados.json", desc)
+def guardar_pendientes(pendientes: list[dict]) -> None:
+    _escribir(DATA / "pendientes.json", pendientes)
 
-    _escribir(DATA / "ultima_corrida.json", corrida)
+
+# ── web pública ──
+def guardar_web(nuevos: list[dict], corrida: dict) -> None:
+    corte = _corte(RETENCION_WEB_DIAS)
+    previos = [a for a in _leer(DOCS / "avisos.json", []) if "veredicto" in a]
+    links = {a["link"] for a in nuevos}
+    todos = nuevos + [a for a in previos if a["link"] not in links and a.get("evaluado", "") >= corte]
+    todos.sort(key=lambda a: (a["veredicto"] != "VA", a["prioridad"], a.get("orden_area", 9),
+                              _neg(a.get("fecha") or a.get("evaluado") or "")))
+    _escribir(DOCS / "avisos.json", todos)
     _escribir(DOCS / "ultima_corrida.json", corrida)
 
 
-def _combinar(previos: list, nuevos: list, corte: str) -> list:
-    ids_nuevos = {a["id"] for a in nuevos}
-    conservados = [
-        a for a in previos
-        if a["id"] not in ids_nuevos and a.get("capturado", "") >= corte
-    ]
-    combinados = nuevos + conservados
-    combinados.sort(
-        key=lambda a: a.get("fecha_publicacion") or a.get("capturado") or "",
-        reverse=True,
-    )
-    return combinados
+def _neg(s: str) -> str:
+    # ordena fechas ISO de más nueva a más vieja dentro de un sort ascendente
+    return "".join(chr(0x10FFFF - ord(c)) for c in s)
+
+
+# ── salida privada ──
+def guardar_salida_local(filas: list[list[str]], encabezado: list[str], detalle: list[dict]) -> pathlib.Path:
+    SALIDA.mkdir(parents=True, exist_ok=True)
+    csv_path = SALIDA / "radar.csv"
+    with open(csv_path, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(encabezado)
+        w.writerows(filas)
+    _escribir(SALIDA / "evaluaciones.json", detalle)
+    return csv_path

@@ -1,0 +1,91 @@
+# ═════════════════════════════════════════════════════════════
+#  PERFIL DE EJEMPLO. Copialo como config/perfil.yml (no se sube: está en
+#  .gitignore) y completalo con tus datos. En GitHub, pegá el contenido
+#  completo en el secret PERFIL_YML (Settings → Secrets and variables → Actions).
+#  Los valores de abajo son ficticios.
+# ═════════════════════════════════════════════════════════════
+
+# Edad en años. Si queda vacía, un límite de edad en el aviso aparece como hueco a revisar.
+edad:
+
+# Años de experiencia para comparar con lo que piden.
+experiencia_anios: 5
+liderazgo_anios: 1
+# Si el aviso pide más de esta cantidad de cosas técnicas que no tenés
+# (herramientas, formación, años; el inglés no cuenta), NO VA aunque no digan "excluyente".
+max_huecos_tecnicos: 3
+margen_anios: 2             # si piden más de (tus años + margen): NO VA; si piden más que tus años: hueco
+
+formacion:
+  terciario_completo: true
+  universitario_completo: false
+  universitario_en_curso: true
+  # Carreras que se consideran "tu campo". Si el aviso exige título en otra cosa: NO VA.
+  areas: '\b(comunicacion|comunicaciones|periodismo|ciencias\s+de\s+la\s+comunicacion|comunicacion\s+social|marketing|publicidad|relaciones\s+publicas|rr\.?\s*pp|ciencias\s+sociales|afines|carreras\s+afines|similares|relacionadas)\b'
+  # Carreras de otro campo.
+  areas_ajenas: '\b(ingenier\w*|sistemas|informatica|computacion|computer\s+science|matematic\w*|fisica|quimic\w*|estadistic\w*|actuari\w*|ciencias\s+economicas|economia|economista|contador\w*|contab\w*|administracion\s+de\s+empresas|finanzas|diseno\s+grafico|diseno|disenador\w*|arquitectura|derecho|abogac\w*|psicolog\w*|medicina|enfermeria|stem|data\s+science|ciencia\s+de\s+datos|recursos\s+humanos|rrhh|relaciones\s+del\s+trabajo|nutricion|educacion\s+fisica|profesorado)\b'
+
+idioma_ingles: intermedio    # basico | intermedio | intermedio_alto | avanzado
+
+# Herramientas que NO tenés (o no dominás). Si son excluyentes: NO VA. Si no: hueco.
+herramientas_no_tengo:
+  Google Ads: '\b(google\s*ads|adwords|google\s+search\s+ads)\b'
+  GA4 / Google Analytics: '\b(ga4|google\s+analytics|analytics\s+4)\b'
+  Tag Manager: '\b(tag\s*manager|gtm)\b'
+  Power BI: '\bpower\s*bi\b'
+  SAP: '\bsap\b'
+  Salesforce: '\bsalesforce\b'
+  HubSpot: '\bhubspot\b'
+  CRM: '\bcrm\b'
+  Scentia: '\bscentia\b'
+  Nielsen: '\bnielsen\b'
+  Tableau: '\btableau\b'
+  Looker: '\blooker(\s+studio)?\b'
+  SQL (en formación): '\bsql\b'
+  Python: '\bpython\b'
+  Illustrator: '\billustrator\b'
+  After Effects: '\bafter\s*effects\b'
+  Figma: '\bfigma\b'
+  InDesign: '\bindesign\b'
+  SEMrush: '\bsemrush\b'
+  WordPress: '\bwordpress\b'
+  SEO técnico: '\bseo\s+tecnico\b'
+
+# Sectores en los que no tenés experiencia: si "experiencia en <sector>" es excluyente, NO VA.
+sectores_sin_experiencia: '\b(farmac\w*|laboratorio\w*|salud|sanitari\w*|banca|bancari\w*|financier\w*|fintech|seguros|consumo\s+masivo|retail|automotri\w*|real\s+estate|inmobiliari\w*|agro\w*|energia|oil\s*&?\s*gas|petrol\w*|mineria|construccion|legal|juridic\w*|b2b|saas|e-?commerce|lujo|moda|cosmetic\w*|turismo|hoteler\w*|gastronomi\w*|logistic\w*|industria\s+\w+)\b'
+
+# Zonas de prioridad 1 (CABA y zona norte de GBA). Remoto es prioridad 2, el resto 3.
+zonas_prioritarias: '\b(capital\s+federal|caba|c\.a\.b\.a|ciudad\s+(autonoma\s+)?de\s+buenos\s+aires|palermo|belgrano|nunez|colegiales|recoleta|microcentro|puerto\s+madero|retiro|san\s+nicolas|almagro|caballito|villa\s+urquiza|saavedra|chacarita|villa\s+crespo|barracas|san\s+telmo|monserrat|balvanera|zona\s+norte|vicente\s+lopez|olivos|la\s+lucila|florida|munro|carapachay|villa\s+martelli|martinez|acassuso|beccar|san\s+isidro|victoria|virreyes|san\s+fernando|tigre|nordelta|benavidez|don\s+torcuato|boulogne|villa\s+adelina|pilar|escobar|garin|general\s+pacheco|el\s+talar|san\s+martin|villa\s+ballester)\b'
+
+# CVs: palabras que suman para elegir cada uno (se cuentan 3 veces en el título).
+cvs:
+  Marketing: ['marketing', 'mkt', 'contenido', 'content', 'campana', 'comunicacion', 'redes', 'brand', 'marca', 'digital', 'meta ads', 'social', 'editorial', 'copy', 'growth']
+  Medios: ['periodis', 'prensa', 'produccion', 'productor', 'transmision', 'medios', 'deport', 'redaccion', 'redactor', 'cobertura', 'audiovisual', 'tv', 'television', 'radio', 'streaming', 'editor', 'eventos', 'acreditacion', 'futbol']
+  Datos: ['datos', 'data', 'analista', 'calidad', 'qa', 'quality', 'reporting', 'reporte', 'operaciones', 'operations', 'dashboard', 'metricas', 'kpi', 'excel', 'control']
+  IA: ['inteligencia artificial', ' ia ', 'ai ', 'automatiza', 'prompt', 'producto digital', 'product owner', 'no-code', 'no code', 'llm', 'chatgpt', 'claude', 'generativ']
+  Operativo: ['administra', 'recepcion', 'recepcionista', 'atencion al cliente', 'data entry', 'carga de datos', 'administrativ', 'asistente administrativ', 'back office', 'secretari']
+
+# Qué experiencia tuya respalda cada CV (se usa para escribir el "Por que").
+experiencia_por_cv:
+  Marketing: 'tu experiencia en marketing y contenidos (completar)'
+  Medios: 'tu experiencia en medios y prensa (completar)'
+  Datos: 'tu experiencia en datos y reportes (completar)'
+  IA: 'tus proyectos con IA (completar)'
+  Operativo: 'tu experiencia operativa (completar)'
+  EN: 'tu experiencia general (completar)'
+
+# Orden dentro de cada zona: marketing digital/contenidos primero, prensa/medios al final.
+orden_area: {Marketing: 0, IA: 1, Datos: 2, Operativo: 3, Medios: 4}
+
+google_sheet:
+  id:            # el ID de tu planilla (lo que va entre /d/ y /edit en el link)
+  hoja: Radar
+
+# Revisión con Claude Haiku de los avisos que pasan las reglas. APAGADA.
+# Para prenderla: activada: true + secret ANTHROPIC_API_KEY en GitHub.
+ia:
+  activada: false
+  modelo: claude-haiku-5-5
+  max_avisos_por_corrida: 100
+  resumen_perfil: |
+    (Resumen de tu perfil para la IA: formación, experiencia, herramientas que tenés y que no, idiomas.)

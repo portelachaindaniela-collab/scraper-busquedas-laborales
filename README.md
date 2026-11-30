@@ -1,174 +1,108 @@
 # Radar Laboral
 
 Un buscador de avisos de trabajo que **corre solo una vez por día**, revisa varios
-portales de empleo argentinos, tira a la basura lo que no te sirve según reglas
-que vos elegís, y arma una **página web** con lo que queda y un link a cada aviso.
+portales de empleo, **abre cada aviso completo y lo evalúa como lo haría una persona**:
+lee responsabilidades y requisitos, y da un veredicto **VA / NO VA**. Para los que van
+sugiere qué CV usar y qué requisitos no cumplís (huecos).
 
-Pensado para búsquedas de **community manager, social media, marketing y contenido**
-en CABA, GBA norte y remoto, pero se cambia a lo que necesites editando dos archivos.
-
-Lo que trae de fábrica (community manager / marketing) es **solo un ejemplo**:
-cada persona lo adapta a su rubro editando dos archivos de texto. No se toca código.
+- La **web pública** (GitHub Pages) muestra sólo el veredicto y el link de cada aviso.
+- El **detalle** (motivo, huecos, CV) va a una **hoja privada de Google Sheets**.
+- Tus datos personales (perfil, herramientas, años de experiencia) **no se suben al
+  repo**: viven en un secret de GitHub.
 
 Ejemplo funcionando: <https://portelachaindaniela-collab.github.io/scraper-busquedas-laborales/>
 
-Hay **dos formas de usarlo**. Elegí una:
+---
 
-| | Opción A — en la web | Opción B — en tu compu |
+## Cómo funciona cada corrida
+
+1. Busca cada término de `config/busquedas.yml` en cada portal activo.
+2. Descarta duplicados: el mismo link ya evaluado (`data/historial.json`, 90 días) y
+   el mismo aviso publicado en varios portales (empresa + título).
+3. **Abre cada aviso completo** (en LinkedIn con pausas, tope de 60 por corrida y corte
+   si bloquea; lo que falta queda en `data/pendientes.json` para la próxima).
+4. Lo evalúa con las reglas de `config/reglas.yml` y tu perfil → VA / NO VA.
+5. Escribe la hoja de la planilla, la web y el historial.
+
+### Reglas (resumen)
+
+| Regla | Resultado |
+|---|---|
+| Las tareas dicen prospectar, captar clientes/sponsors, cerrar ventas, SDR/BDR, setter/closer… (o el título es comercial) | NO VA |
+| El puesto principal es community manager / social media (moderar redes como una tarea más sí va) | NO VA |
+| Implica aparecer en cámara o hacer vlogs (avatares de IA sí van) | NO VA |
+| Puesto de otro rubro (operario, gastronomía, IT, ingeniería…) o producción industrial | NO VA |
+| Un requisito **excluyente** que no cumplís: herramienta, título de otro campo, sector, edad, años muy por encima | NO VA |
+| Más de `max_huecos_tecnicos` requisitos técnicos que no tenés, aunque no digan "excluyente" | NO VA |
+| Inglés | nunca descarta: es hueco |
+| Distancia | nunca descarta: ordena (CABA/zona norte → remoto → resto) |
+
+Semáforo de la planilla: **VERDE** (va y cumple todo), **AMARILLO** (va con huecos),
+**NEGRO** (no va).
+
+---
+
+## Configuración
+
+| Archivo | Qué tiene | ¿Se publica? |
 |---|---|---|
-| Instalar algo | No | Sí, Python (una vez) |
-| Cuenta de GitHub | Sí (gratis) | No |
-| Resultado | Una página online que se actualiza sola cada día | Una página local que ves cuando corrés el programa |
-| Privacidad | El repo es público | Todo queda en tu máquina |
+| `config/busquedas.yml` | términos, portales activos, tope de LinkedIn | sí |
+| `config/reglas.yml` | qué cuenta como venta, cámara, excluyente, etc. | sí |
+| `config/perfil.ejemplo.yml` | modelo del perfil, con datos ficticios | sí |
+| `config/perfil.yml` | **tu** perfil (copia local) | **no** (`.gitignore`) |
+
+### Secrets de GitHub (Settings → Secrets and variables → Actions)
+
+| Secret | Para qué | ¿Obligatorio? |
+|---|---|---|
+| `PERFIL_YML` | el contenido completo de tu `config/perfil.yml` | sí (sin él la corrida se frena) |
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | clave JSON de una cuenta de servicio de Google con acceso de Editor a tu planilla | no: sin él no se escribe la planilla |
+| `ANTHROPIC_API_KEY` | segunda opinión con Claude Haiku (pago, ~US$0,06 por corrida) | no: además está apagado en el perfil (`ia.activada: false`) |
+
+### Planilla de Google
+
+La corrida agrega filas al final de la hoja indicada en el perfil (`google_sheet.hoja`,
+por defecto **Radar**). Si la hoja no existe, la crea con las columnas
+`Fecha | Puesto | Empresa | Zona / Modalidad | Fuente | Link o contacto | Semaforo | Por que | Estado | CV a usar`.
+No toca otras hojas ni filas existentes, y no repite un link que ya esté.
+
+Para conectarla:
+
+1. En <https://console.cloud.google.com/> creá un proyecto, activá **Google Sheets API**,
+   y en *IAM y administración → Cuentas de servicio* creá una cuenta de servicio.
+2. En esa cuenta: *Claves → Agregar clave → JSON*. Se descarga un archivo.
+3. En tu planilla: **Compartir** → pegá el mail de la cuenta de servicio
+   (`…@….iam.gserviceaccount.com`) como **Editor**.
+4. En GitHub creá el secret `GOOGLE_SERVICE_ACCOUNT_JSON` y pegá el contenido completo del archivo.
 
 ---
 
-## Opción A — en la web (no instalás nada)
-
-### 1. Creá tu copia
-
-En la página del repo, botón verde **“Use this template” → “Create a new repository”**.
-Poné un nombre, dejalo **público** (si es privado, GitHub Pages se paga), y creá.
-
-> El botón “Download ZIP” también existe, pero con el ZIP tenés que armar todo a
-> mano; para la web conviene el template.
-
-### 2. Decí qué querés buscar
-
-Editá **`config/busquedas.yml`** (clic en el archivo → ícono del lápiz):
-
-```yaml
-terminos:
-  - community manager
-  - analista de marketing digital
-  # agregá o sacá los que quieras
-
-ventana_horas: 48        # avisos publicados en las últimas 48 h
-
-portales:
-  bumeran: true
-  computrabajo: true
-  weremoto: true
-  linkedin: true
-  indeed: true
-```
-
-Abajo, **“Commit changes”** para guardar.
-
-### 3. Decí qué querés descartar
-
-Editá **`config/filtros.yml`**. Es una lista de frases: si el aviso menciona
-alguna, se descarta. Está en minúsculas y sin acentos a propósito (`"ingles"`,
-no `"inglés"`).
-
-```yaml
-frases_excluyentes:
-  ingles_alto:
-    - "ingles avanzado"
-    - "ingles c1"
-    - "bilingue"
-  ventas:
-    - "ventas"
-    - "generacion de leads"
-
-ubicaciones_permitidas:      # si la ubicación no coincide y no es remoto, se descarta
-  - capital federal
-  - caba
-  - remoto
-  - san isidro
-```
-
-(El archivo ya viene con un ejemplo completo y comentado.)
-
-### 4. Prendé la página web
-
-En tu repo: **Settings → Pages**. En *Source* elegí **“Deploy from a branch”**,
-rama **`main`**, carpeta **`/docs`**, y **Save**.
-
-### 5. Prendé el robot y hacé la primera corrida
-
-- **Settings → Actions → General** → abajo, *Workflow permissions* → marcá
-  **“Read and write permissions”** → **Save**.
-- **Settings → Actions → General** → arriba → **“Allow all actions”** si te lo pide.
-- Andá a la pestaña **Actions**, entrá en **“scraper-diario”**, botón
-  **“Run workflow”**. En 5–8 minutos termina.
-
-### 6. Listo
-
-Tu página queda en `https://TU-USUARIO.github.io/TU-REPO/` y se actualiza sola
-todos los días alrededor de las 8 de la mañana (hora Argentina).
-
-Para mirar los avisos que se descartaron y por qué (sirve para afinar el filtro):
-archivo **`data/descartados.json`** en tu repo.
-
----
-
-## Opción B — en tu compu (más privado, sin cuentas)
-
-1. **Instalá Python** desde <https://www.python.org/downloads/>.
-   En el instalador, marcá la casilla **“Add Python to PATH”**.
-2. **Descargá el proyecto**: botón verde **“Code” → “Download ZIP”**, y descomprimilo
-   donde quieras (por ejemplo el Escritorio).
-3. **Editá tus búsquedas y filtros**: abrí `config/busquedas.yml` y `config/filtros.yml`
-   con el **Bloc de notas** (clic derecho → Abrir con) y guardá.
-4. **Doble clic en `correr.bat`**. Va a instalar lo que falta, buscar los avisos
-   (tarda unos minutos) y abrir la página en el navegador.
-5. Cuando termines de mirar, cerrá la ventana negra.
-
-Cada vez que quieras avisos frescos, volvés a hacer doble clic en `correr.bat`.
-Nada sale de tu computadora.
-
----
-
-## Qué mira y qué tan confiable es cada portal
+## Portales
 
 | Portal | Cómo lo lee | Nota |
 |---|---|---|
-| **Bumeran** | API interna del sitio (JSON) | Estable. Con términos muy específicos trae pocos por día. |
-| **Computrabajo** | Lee el HTML + datos estructurados | Tiene Cloudflare. Hoy anda; si algún día empieza a bloquear, esa corrida lo marca en rojo y sigue con los demás. |
-| **WeRemoto** | Lee el HTML | Casi todo pide inglés C1/C2 → el filtro de inglés descarta la mayoría, queda lo poco apto. |
-| **LinkedIn** | Endpoint público sin login | Frágil: puede empezar a bloquear por IP. Si pasa, poné `linkedin: false`. Los avisos vienen sin descripción, así que ahí el filtro solo mira título y ubicación. |
-
-**Upwork** se evaluó y quedó afuera: sacaron el RSS, la API pide OAuth, y bloquea
-servidores. Además pide inglés casi siempre, igual que WeRemoto.
-
----
-
-## Detalle del filtro (`config/filtros.yml`)
-
-| Bloque | Qué hace |
-|---|---|
-| `frases_excluyentes` | Si el aviso menciona alguna frase, se descarta. Agrupadas por etiqueta (aparece como motivo en `data/descartados.json`). |
-| `frases_perdon` | Si aparecen **cerca** de una frase excluyente (±70 caracteres), anulan el descarte. Ej: *"inglés no excluyente"*. |
-| `ubicaciones_permitidas` | Si la ubicación no coincide con ninguna y el aviso no es remoto, se descarta. Incluye términos amplios (`argentina`, `buenos aires`) para no perder avisos mal geolocalizados. |
-| `ubicaciones_excluidas` | Ganan sobre lo anterior: filtran el interior y GBA sur/oeste aunque el aviso diga *"Argentina"*. |
-| `indicadores_remoto` | Marcan un aviso como remoto aunque la ubicación diga otra cosa. |
-
-Los avisos ya publicados no se re-filtran: los cambios valen para las corridas
-siguientes.
+| **Bumeran** / **ZonaJobs** | API interna (JSON) + ficha completa de cada aviso | Estable. La ficha trae también edad, experiencia, estudios y sueldo cargados en el formulario. |
+| **Computrabajo** | HTML del listado + JSON-LD de cada aviso | Tiene Cloudflare; si bloquea, se anota y se sigue. |
+| **Get on Board** | API pública | Trae responsabilidades y requisitos separados. Mucho remoto LatAm. |
+| **WeRemoto** | HTML (descripción completa en el listado) | Remoto; muchos en inglés (inglés = hueco, no descarte). |
+| **LinkedIn** | endpoint público sin login + apertura de cada aviso | Frágil: bloquea por IP (429). Tope de 60 avisos por corrida; si bloquea se corta y sigue la próxima. |
+| **Indeed** | — | **Apagado**: bloquea el scraping (HTTP 403, Cloudflare). |
 
 ---
 
-## Desde la terminal (avanzado)
+## Desde la terminal
 
 ```bash
-git clone https://github.com/TU-USUARIO/TU-REPO
-cd TU-REPO
 pip install -r requirements.txt
-python -m scraper.main        # corre el scraper
-pytest                        # pruebas del filtro
-python -m http.server 8000 --directory docs   # ver la página en localhost:8000
+cp config/perfil.ejemplo.yml config/perfil.yml   # y completalo
+python -m scraper.main --portales bumeran --ventana-horas 168 --prueba
+pytest
 ```
 
-Estructura: `scraper/portales/` un archivo por portal (cada uno expone
-`buscar(termino, desde) -> list[Aviso]`); `scraper/filtros.py` el motor de
-descarte; `scraper/main.py` el orquestador. Si un portal falla, se registra en
-`data/ultima_corrida.json` y la corrida sigue con los demás.
+`--prueba` no toca `data/`, `docs/` ni la planilla: deja el detalle en
+`salida/radar.csv` y `salida/evaluaciones.json` (carpeta ignorada por git).
 
-**Reglas del proyecto:** no se inventan datos (campo ausente → `null`); los
-avisos vistos se guardan en `data/vistos.json` (60 días) para no repetirlos.
-
----
+En Windows, `correr.bat` hace lo mismo con doble clic (necesita `config/perfil.yml`).
 
 ## Licencia
 

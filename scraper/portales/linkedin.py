@@ -4,9 +4,13 @@ No hay API pública. Se usa el endpoint "guest" que alimenta el listado sin logi
 (jobs-guest/.../seeMoreJobPostings/search) con el filtro de fecha f_TPR.
 
 Es frágil: LinkedIn limita fuerte por IP y las de GitHub Actions están muy
-usadas. Ante 429 / 999 se lanza PortalError, se registra y se sigue con el resto.
-Los avisos vienen sin descripción, así que en LinkedIn el filtro sólo puede
-mirar el título y la ubicación.
+usadas. Ante 429 / 999 se marca `bloqueado`, se lanza PortalError y el
+orquestador corta LinkedIn por esa corrida (los demás portales siguen).
+
+El listado viene SIN descripción. Para evaluar, cada aviso se abre con el
+endpoint guest .../jobs/api/jobPosting/<id> (método `abrir`), con pausas y un
+tope por corrida que maneja el orquestador. Lo que no se llega a abrir queda
+en data/pendientes.json para la corrida siguiente.
 """
 from __future__ import annotations
 
@@ -15,11 +19,12 @@ import re
 
 from bs4 import BeautifulSoup
 
-from ..http import crear_sesion, get
+from ..http import RespuestaBloqueada, crear_sesion, get
 from ..modelo import Aviso
-from .base import PortalError
+from .base import PortalError, limpiar_html
 
 API = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search"
+DETALLE = "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/{id}"
 UBICACION = "Argentina"
 MAX_PAGINAS = 4
 PAGE_SIZE = 25
@@ -32,6 +37,40 @@ class LinkedIn:
     def __init__(self) -> None:
         self.s = crear_sesion()
         self.s.headers["Referer"] = "https://www.linkedin.com/jobs"
+        self.bloqueado = False
+
+    def _get(self, url: str, **kw):
+        try:
+            r = get(self.s, url, **kw)
+        except RespuestaBloqueada as e:
+            if "429" in str(e) or "999" in str(e):
+                self.bloqueado = True
+                raise PortalError(f"LinkedIn bloqueó ({e})") from e
+            raise
+        if r.status_code in (429, 999):
+            self.bloqueado = True
+            raise PortalError(f"LinkedIn bloqueó (HTTP {r.status_code})")
+        return r
+
+    def abrir(self, aviso: Aviso) -> bool:
+        """Completa la descripción del aviso abriéndolo. True si se pudo leer.
+
+        Lanza PortalError si LinkedIn bloquea (y deja self.bloqueado = True)."""
+        r = self._get(DETALLE.format(id=aviso.portal_id))
+        if r.status_code != 200:
+            return False
+        soup = BeautifulSoup(r.text, "lxml")
+        cuerpo = soup.select_one(".show-more-less-html__markup") or soup.select_one(".description__text")
+        if not cuerpo:
+            return False
+        aviso.descripcion = limpiar_html(cuerpo.decode_contents())
+        if aviso.modalidad is None:
+            txt = (soup.get_text(" ", strip=True) or "").lower()
+            if "en remoto" in txt or "(remote)" in (aviso.ubicacion or "").lower() or "remoto" in (aviso.ubicacion or "").lower():
+                aviso.modalidad = "remoto"
+            elif "híbrido" in txt or "hybrid" in txt:
+                aviso.modalidad = "hibrido"
+        return bool(aviso.descripcion)
 
     def buscar(self, termino: str, desde: dt.datetime) -> list[Aviso]:
         segundos = max(3600, int((dt.datetime.now() - desde).total_seconds()))
@@ -44,9 +83,7 @@ class LinkedIn:
                 "f_TPR": f"r{segundos}",
                 "start": page * PAGE_SIZE,
             }
-            r = get(self.s, API, params=params)
-            if r.status_code in (429, 999):
-                raise PortalError(f"LinkedIn bloqueó (HTTP {r.status_code})")
+            r = self._get(API, params=params)
             if r.status_code != 200:
                 break
 

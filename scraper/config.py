@@ -18,5 +18,5 @@ def busquedas() -> dict:
     return _cargar("busquedas.yml")
 
 
-def filtros() -> dict:
-    return _cargar("filtros.yml")
+def reglas() -> dict:
+    return _cargar("reglas.yml")
