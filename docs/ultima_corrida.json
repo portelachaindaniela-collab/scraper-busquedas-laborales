@@ -1,70 +1,77 @@
 {
-  "inicio": "2026-11-29T19:03:40.510754",
-  "ventana_horas": 48,
-  "terminos": [
-    "community manager",
-    "social media manager",
-    "analista de marketing digital",
-    "content manager",
-    "analista de contenidos",
-    "comunicación digital",
-    "comunicación en medios digitales",
-    "comunicador digital",
-    "periodismo digital",
-    "medios digitales",
-    "coordinador deportivo",
-    "coordinacion deportiva",
-    "eventos deportivos",
-    "sports coordinator",
-    "sports operations coordinator"
-  ],
-  "portales": {
-    "bumeran": {
-      "estado": "ok",
-      "encontrados": 5,
-      "errores": []
-    },
-    "computrabajo": {
-      "estado": "ok",
-      "encontrados": 47,
-      "errores": []
-    },
-    "weremoto": {
-      "estado": "ok",
-      "encontrados": 1170,
-      "errores": []
-    },
-    "linkedin": {
-      "estado": "parcial",
-      "encontrados": 115,
-      "errores": [
-        "periodismo digital: HTTP 429"
-      ]
-    },
-    "indeed": {
-      "estado": "error",
-      "encontrados": 0,
-      "errores": [
-        "community manager: HTTP 403",
-        "social media manager: HTTP 403",
-        "analista de marketing digital: HTTP 403",
-        "content manager: HTTP 403",
-        "analista de contenidos: HTTP 403",
-        "comunicación digital: HTTP 403",
-        "comunicación en medios digitales: HTTP 403",
-        "comunicador digital: HTTP 403",
-        "periodismo digital: HTTP 403",
-        "medios digitales: HTTP 403",
-        "coordinador deportivo: HTTP 403",
-        "coordinacion deportiva: HTTP 403",
-        "eventos deportivos: HTTP 403",
-        "sports coordinator: HTTP 403",
-        "sports operations coordinator: HTTP 403"
-      ]
-    }
+ "inicio": "2026-11-30T17:07:41",
+ "ventana_horas": 48,
+ "terminos": [
+  "marketing",
+  "marketing digital",
+  "contenidos",
+  "comunicación",
+  "comunicación institucional",
+  "prensa",
+  "analista de marketing",
+  "asistente de marketing",
+  "analista de datos",
+  "operaciones de contenidos",
+  "coordinador de eventos",
+  "producción",
+  "deportes"
+ ],
+ "perfil": "secret",
+ "portales": {
+  "bumeran": {
+   "estado": "ok",
+   "encontrados": 4,
+   "errores": [],
+   "apertura": {
+    "abiertos": 4,
+    "fallidos": 0
+   }
   },
-  "fin": "2026-11-29T19:10:00.690304",
-  "nuevos_totales": 20,
-  "publicados": 19,
-  "descartados": 1
+  "zonajobs": {
+   "estado": "ok",
+   "encontrados": 4,
+   "errores": []
+  },
+  "computrabajo": {
+   "estado": "ok",
+   "encontrados": 257,
+   "errores": []
+  },
+  "getonbrd": {
+   "estado": "ok",
+   "encontrados": 3,
+   "errores": []
+  },
+  "weremoto": {
+   "estado": "ok",
+   "encontrados": 962,
+   "errores": []
+  },
+  "linkedin": {
+   "estado": "parcial",
+   "encontrados": 30,
+   "errores": [
+    "comunicación: LinkedIn bloqueó (HTTP 429)"
+   ],
+   "bloqueado": true,
+   "apertura": {
+    "para_abrir": 19,
+    "abiertos": 0,
+    "fallidos": 0,
+    "quedan_pendientes": 19
+   }
+  }
+ },
+ "duplicados": {
+  "ya_evaluados": 0,
+  "repetidos_en_la_corrida": 973
+ },
+ "evaluados": 234,
+ "van": 78,
+ "no_van": 156,
+ "planilla": {
+  "estado": "error",
+  "detalle": "SHEETS_WEBAPP_URL tiene que empezar con https://"
+ },
+ "fin": "2026-11-30T17:15:02"
 }
