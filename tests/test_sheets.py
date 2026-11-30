@@ -38,7 +38,11 @@ class _Falso(BaseHTTPRequestHandler):
 
 
 @pytest.fixture
-def servidor():
+def servidor(monkeypatch):
+    # El servidor es local: que urllib no lo mande por un proxy del entorno.
+    for var in ("HTTP_PROXY", "http_proxy", "HTTPS_PROXY", "https_proxy", "ALL_PROXY", "all_proxy"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1,localhost")
     srv = HTTPServer(("127.0.0.1", 0), _Falso)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     yield f"http://127.0.0.1:{srv.server_port}"
