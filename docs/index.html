@@ -97,7 +97,16 @@
   @media (min-width: 640px) { .controles input[type="search"] { flex: 1 1 260px; } .controles select { flex: 0 0 auto; } }
 
   /* ── lista ── */
-  .zona { margin: 20px 0 8px; font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
+  details.grupo { margin-top: 10px; }
+  .zona {
+    margin: 0; padding: 12px 2px; min-height: 44px; cursor: pointer; list-style: none;
+    font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft);
+    display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--border);
+  }
+  .zona::-webkit-details-marker { display: none; }
+  .zona::before { content: "▸"; font-size: 13px; transition: transform .15s; }
+  details.grupo[open] > .zona::before { transform: rotate(90deg); }
+  details.grupo[open] > .zona { margin-bottom: 10px; }
   .zona .n { color: var(--ink-faint); }
   .lista { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; }
   @media (min-width: 760px) { .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -105,7 +114,7 @@
 
   .aviso {
     background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--ok);
-    border-radius: 12px; padding: 12px 13px; min-width: 0; display: flex; flex-direction: column; gap: 7px;
+    border-radius: 12px; padding: 10px 12px; min-width: 0; display: flex; flex-direction: column; gap: 6px;
   }
   .aviso.AMARILLO { border-left-color: var(--warn); }
   .arriba { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -123,11 +132,28 @@
   .aviso h2 a:hover { color: var(--accent); text-decoration: underline; }
   .meta { font-size: 13px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 2px 6px; }
   .meta .sep { color: var(--ink-faint); }
-  .sueldo { font-size: 13.5px; } .sueldo b { font-weight: 600; }
+  .empresa { font-size: 13px; color: var(--ink-soft); margin-top: -3px; overflow-wrap: anywhere; }
+  .aristas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .arista { background: var(--surface-2); border-radius: 8px; padding: 6px 8px; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .arista.baja { background: var(--err-bg); }
+  .arista .lbl { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
+  .arista .val { font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 2px; }
+  .arista .val b { font-weight: 600; }
+  .arista .neto { color: var(--ink-soft); font-size: 12px; }
+  .arista.baja .val b { color: var(--err); }
+  .dim { color: var(--ink-faint); }
+  details.analisis > summary {
+    cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); padding: 6px 0 2px; min-height: 32px; list-style: none;
+  }
+  details.analisis > summary::-webkit-details-marker { display: none; }
+  details.analisis > summary::after { content: " ▾"; }
+  details.analisis[open] > summary::after { content: " ▴"; }
+  details.analisis[open] { display: flex; flex-direction: column; gap: 6px; }
+  .alertas-det { list-style: none; margin: 0; padding: 0; font-size: 12.5px; color: var(--err); display: grid; gap: 2px; }
   .sueldo .neto { color: var(--ink-soft); }
-  .masrango { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 7px; background: var(--ok-bg); color: var(--ok); font-weight: 600; margin-top: 3px; }
+  .masrango { align-self: flex-start; font-size: 11.5px; padding: 1px 7px; border-radius: 7px; background: var(--ok-bg); color: var(--ok); font-weight: 600; }
   .alertas { display: flex; flex-wrap: wrap; gap: 5px; }
-  .alerta { font-size: 12px; padding: 3px 8px; border-radius: 7px; background: var(--err-bg); color: var(--err); overflow-wrap: anywhere; }
+  .alerta { font-size: 11.5px; padding: 2px 7px; border-radius: 7px; background: var(--err-bg); color: var(--err); overflow-wrap: anywhere; }
   .motivo { font-size: 13.5px; margin: 0; color: var(--ink); }
   .huecos { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .huecos li { font-size: 13px; display: flex; gap: 6px; align-items: baseline; overflow-wrap: anywhere; }
@@ -270,6 +296,11 @@
     }).join("");
   }
 
+  // Zonas abiertas/cerradas: CABA abierta por defecto; se recuerda en este dispositivo.
+  const zonasGuardadas = () => { try { return JSON.parse(ls.get("radar.zonas") || "null"); } catch (e) { return null; } };
+  const zonaAbierta = z => { const g = zonasGuardadas(); return g ? Boolean(g[z]) : z === 1; };
+  const guardarZona = (z, abierta) => { const g = zonasGuardadas() || { 1: true }; g[z] = abierta; ls.set("radar.zonas", JSON.stringify(g)); };
+
   const det = a => (detalle && detalle[a.link]) || null;
 
   function coincide(a, q, portal, sem) {
@@ -278,32 +309,44 @@
     return !q || (a.puesto + " " + (a.empresa || "") + " " + (a.zona || "")).toLowerCase().includes(q);
   }
 
+  const corta = x => String(x).split(" (")[0].split(" («")[0];
+
   function tarjeta(a) {
     const d = det(a);
-    const lugar = [a.zona, a.modalidad].filter(Boolean);
-    const meta = [esc(a.empresa || "Confidencial")].concat(lugar.map(esc));
     const cuando = fmtRel(a.fecha);
     let h = '<article class="aviso ' + (d ? esc(d.semaforo) : "") + '">';
     h += '<div class="arriba">' +
-      (d ? '<span class="semaforo ' + esc(d.semaforo) + '">VA · ' + esc(d.semaforo) + '</span>' : '<span class="semaforo">VA</span>') +
+      (d ? '<span class="semaforo ' + esc(d.semaforo) + '">' + esc(d.semaforo) + '</span>' : '<span class="semaforo">VA</span>') +
       (d && d.cv ? '<span class="cv">CV ' + esc(d.cv) + '</span>' : "") +
-      '<span class="badge">' + esc(a.portal) + '</span>' +
-      (cuando ? '<span class="badge">' + cuando + '</span>' : "") + '</div>';
+      '<span class="badge">' + esc(a.portal) + (cuando ? " · " + cuando : "") + '</span></div>';
     h += '<h2><a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.puesto) + '</a></h2>';
-    h += '<div class="meta">' + meta.join('<span class="sep">·</span>') + '</div>';
+    h += '<div class="empresa">' + esc(a.empresa || "Confidencial") + '</div>';
+
+    // Las dos aristas: zona y sueldo, siempre a la vista.
+    const zona = [a.zona, a.modalidad].filter(Boolean).join(" · ") || "Sin dato";
+    let sueldo;
+    if (!d) sueldo = '<span class="dim">con contraseña</span>';
+    else if (!d.sueldo) sueldo = '<span class="dim">No informa</span>';
+    else sueldo = '<b>' + esc(d.sueldo) + '</b>' + (d.sueldo_neto ? '<span class="neto">' + esc(d.sueldo_neto) + '</span>' : "") +
+                  (d.sueldo_rango === "alto" ? '<span class="masrango">Paga más de tu rango</span>' : "");
+    h += '<div class="aristas">' +
+      '<div class="arista"><span class="lbl">📍 Zona</span><span class="val">' + esc(zona) + '</span></div>' +
+      '<div class="arista' + (d && d.sueldo_rango === "bajo" ? " baja" : "") + '"><span class="lbl">💰 Sueldo</span><span class="val">' + sueldo + '</span></div>' +
+    '</div>';
+
     if (d) {
-      if (d.sueldo) h += '<div class="sueldo">Sueldo: <b>' + esc(d.sueldo) + '</b>' +
-        (d.sueldo_neto ? ' <span class="neto">(' + esc(d.sueldo_neto) + ')</span>' : "") +
-        (d.sueldo_rango === "alto" ? ' <span class="masrango">Paga más de tu rango</span>' : "") + '</div>';
       if (d.alertas && d.alertas.length)
-        h += '<div class="alertas">' + d.alertas.map(x => '<span class="alerta">⚠ ' + esc(x) + '</span>').join("") + '</div>';
+        h += '<div class="alertas">' + d.alertas.map(x => '<span class="alerta">⚠ ' + esc(corta(x)) + '</span>').join("") + '</div>';
+      h += '<details class="analisis"><summary>Ver análisis' + (d.huecos && d.huecos.length ? ' · ' + d.huecos.length + (d.huecos.length === 1 ? " hueco" : " huecos") : " · sin huecos") + '</summary>';
       h += '<p class="motivo">' + esc(d.motivo) + '</p>';
       if (d.huecos && d.huecos.length)
         h += '<ul class="huecos">' + d.huecos.map(x =>
           '<li><span class="tag ' + (x.tipo === "requisito" ? "requisito" : "") + '">' + esc(x.tipo) + '</span><span>' + esc(x.texto) + '</span></li>').join("") + '</ul>';
       else h += '<p class="sinhuecos">Sin huecos: cumplís lo que pide.</p>';
+      if (d.alertas && d.alertas.length)
+        h += '<ul class="alertas-det">' + d.alertas.map(x => '<li>⚠ ' + esc(x) + '</li>').join("") + '</ul>';
+      h += '</details>';
     }
-    h += '<a class="abrir" href="' + esc(a.link) + '" target="_blank" rel="noopener">Abrir aviso en ' + esc(a.portal) + '</a>';
     return h + '</article>';
   }
 
@@ -312,10 +355,13 @@
     const van = avisos.filter(a => a.veredicto === "VA" && coincide(a, q, portal, sem));
     const novan = avisos.filter(a => a.veredicto !== "VA" && coincide(a, q, portal, ""));
     const grupos = [1, 2, 3].map(z => [z, van.filter(a => a.prioridad === z)]).filter(([, l]) => l.length);
+    const buscando = Boolean(q || portal || sem);
     $("van").innerHTML = grupos.length
-      ? grupos.map(([z, l]) => '<h3 class="zona">' + ZONAS[z] + ' <span class="n">· ' + l.length + '</span></h3>' +
-                               '<div class="lista">' + l.map(tarjeta).join("") + '</div>').join("")
+      ? grupos.map(([z, l]) => '<details class="grupo" data-z="' + z + '"' + (buscando || zonaAbierta(z) ? " open" : "") + '>' +
+          '<summary class="zona">' + ZONAS[z] + ' <span class="n">· ' + l.length + '</span></summary>' +
+          '<div class="lista">' + l.map(tarjeta).join("") + '</div></details>').join("")
       : '<p class="vacio">No hay avisos que vayan con este filtro.</p>';
+    if (!buscando) $("van").querySelectorAll("details.grupo").forEach(g => g.addEventListener("toggle", () => guardarZona(g.dataset.z, g.open)));
     $("novan-titulo").textContent = "No van (" + novan.length + ")";
     $("novan").innerHTML = novan.map(a => {
       const d = det(a);
