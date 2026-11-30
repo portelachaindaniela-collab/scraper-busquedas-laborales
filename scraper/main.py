@@ -98,7 +98,7 @@ def main(argv: list[str] | None = None) -> None:
     pausa_li = li_cfg.get("pausa_segundos", [4, 8])
 
     corrida = {
-        "inicio": ahora.isoformat(timespec="seconds"),
+        "inicio": dt.datetime.now().astimezone().isoformat(timespec="seconds"),  # con zona horaria
         "ventana_horas": ventana,
         "terminos": terminos,
         "perfil": "secret" if "secret" in origen_perfil else origen_perfil,
@@ -278,7 +278,7 @@ def main(argv: list[str] | None = None) -> None:
         {k: v for k, v in a.to_dict().items() if k in Aviso.__dataclass_fields__} for a in pendientes
     ])
 
-    corrida["fin"] = dt.datetime.now().isoformat(timespec="seconds")
+    corrida["fin"] = dt.datetime.now().astimezone().isoformat(timespec="seconds")  # con zona horaria: la web la pasa a hora local
     vigentes = store.guardar_web([registro_web(a, e, orden, ahora) for a, e in pares], corrida)
     # Detalle privado, cifrado con RADAR_WEB_PASSWORD (la web lo descifra en el navegador).
     estado = store.guardar_detalle({a.url: registro_detalle(a, e) for a, e in pares}, vigentes,
