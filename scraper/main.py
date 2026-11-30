@@ -248,12 +248,13 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     # ── 5. planilla (privado) ──
-    gs = perfil.get("google_sheet") or {}
+    # Vía aplicación web de Apps Script (secrets SHEETS_WEBAPP_URL y SHEETS_WEBAPP_TOKEN).
+    # Ojo: docs/ultima_corrida.json es público; los mensajes de error no incluyen la URL ni el token.
     sheet_ok = True
     try:
-        n = sheets.escribir(filas, str(gs.get("id") or ""), gs.get("hoja") or "Radar")
+        n = sheets.escribir(filas)
         corrida["planilla"] = {"estado": "ok", "filas_agregadas": n}
-        print(f"Planilla: {n} filas agregadas en la hoja «{gs.get('hoja') or 'Radar'}».")
+        print(f"Planilla: {n} filas agregadas en la hoja «Radar» ({len(filas) - n} ya estaban).")
     except sheets.SheetsNoConfigurado as e:
         corrida["planilla"] = {"estado": "sin configurar", "detalle": str(e)}
         print(f"Planilla: sin configurar ({e}).")

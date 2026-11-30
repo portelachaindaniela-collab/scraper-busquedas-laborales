@@ -56,24 +56,34 @@ Semáforo de la planilla: **VERDE** (va y cumple todo), **AMARILLO** (va con hue
 | Secret | Para qué | ¿Obligatorio? |
 |---|---|---|
 | `PERFIL_YML` | el contenido completo de tu `config/perfil.yml` | sí (sin él la corrida se frena) |
-| `GOOGLE_SERVICE_ACCOUNT_JSON` | clave JSON de una cuenta de servicio de Google con acceso de Editor a tu planilla | no: sin él no se escribe la planilla |
+| `SHEETS_WEBAPP_URL` | URL de la aplicación web de Apps Script de tu planilla (termina en `/exec`) | no: sin ella no se escribe la planilla |
+| `SHEETS_WEBAPP_TOKEN` | clave larga inventada por vos; la misma va en la propiedad `RADAR_TOKEN` del script | no: sin ella no se escribe la planilla |
 | `ANTHROPIC_API_KEY` | segunda opinión con Claude Haiku (pago, ~US$0,06 por corrida) | no: además está apagado en el perfil (`ia.activada: false`) |
 
-### Planilla de Google
+### Planilla de Google (sin cuenta de servicio)
 
-La corrida agrega filas al final de la hoja indicada en el perfil (`google_sheet.hoja`,
-por defecto **Radar**). Si la hoja no existe, la crea con las columnas
-`Fecha | Puesto | Empresa | Zona / Modalidad | Fuente | Link o contacto | Semaforo | Por que | Estado | CV a usar`.
-No toca otras hojas ni filas existentes, y no repite un link que ya esté.
+La planilla se escribe con un **Google Apps Script** que vive dentro de la propia
+planilla (`apps_script/Radar.gs`), implementado como aplicación web. No hace falta
+la Sheets API ni claves de cuenta de servicio.
 
-Para conectarla:
+El script agrega filas al final de la hoja **Radar** (si no existe, la crea con las
+columnas `Fecha | Puesto | Empresa | Zona / Modalidad | Fuente | Link o contacto | Semaforo | Por que | Estado | CV a usar`),
+no toca otras hojas ni filas existentes, no repite un link que ya esté, y rechaza
+cualquier pedido que no traiga el token.
 
-1. En <https://console.cloud.google.com/> creá un proyecto, activá **Google Sheets API**,
-   y en *IAM y administración → Cuentas de servicio* creá una cuenta de servicio.
-2. En esa cuenta: *Claves → Agregar clave → JSON*. Se descarga un archivo.
-3. En tu planilla: **Compartir** → pegá el mail de la cuenta de servicio
-   (`…@….iam.gserviceaccount.com`) como **Editor**.
-4. En GitHub creá el secret `GOOGLE_SERVICE_ACCOUNT_JSON` y pegá el contenido completo del archivo.
+1. Inventá un token largo (por ejemplo, 40 letras y números al azar).
+2. En la planilla: **Extensiones → Apps Script**. Borrá lo que haya en `Código.gs`,
+   pegá el contenido de `apps_script/Radar.gs` y guardá.
+3. **Configuración del proyecto** (engranaje) → **Propiedades de la secuencia de comandos**
+   → agregá `RADAR_TOKEN` con el token.
+4. **Implementar → Nueva implementación** → tipo **Aplicación web** →
+   *Ejecutar como*: **Yo** · *Quién tiene acceso*: **Cualquier persona** → **Implementar**
+   → autorizá los permisos → copiá la **URL de la aplicación web** (termina en `/exec`).
+5. En GitHub creá los secrets `SHEETS_WEBAPP_URL` (la URL) y `SHEETS_WEBAPP_TOKEN` (el token).
+
+Si cambiás el script, hay que publicar una versión nueva:
+**Implementar → Administrar implementaciones → editar (lápiz) → Versión: Nueva versión**.
+Así la URL no cambia.
 
 ---
 

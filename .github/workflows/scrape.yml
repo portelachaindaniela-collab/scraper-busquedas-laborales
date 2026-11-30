@@ -26,7 +26,8 @@ jobs:
       - name: Buscar y evaluar avisos
         env:
           PERFIL_YML: ${{ secrets.PERFIL_YML }}                                  # obligatorio
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}  # opcional: planilla
+          SHEETS_WEBAPP_URL: ${{ secrets.SHEETS_WEBAPP_URL }}       # opcional: planilla (si falta, no se escribe)
+          SHEETS_WEBAPP_TOKEN: ${{ secrets.SHEETS_WEBAPP_TOKEN }}   # opcional: planilla
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}                    # opcional: Haiku (apagado en el perfil)
         run: python -u -m scraper.main
       - name: Guardar resultados

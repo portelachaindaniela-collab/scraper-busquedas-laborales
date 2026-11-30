@@ -1,53 +1,75 @@
-"""Escritura en Google Sheets (hoja "Radar" de tu planilla).
+"""Escritura en Google Sheets a través de una aplicación web de Apps Script.
 
-Necesita el secret GOOGLE_SERVICE_ACCOUNT_JSON (la clave JSON de una cuenta de
-servicio de Google Cloud con la Sheets API activada) y que la planilla esté
-compartida como Editor con el mail de esa cuenta de servicio.
+No usa la Sheets API ni cuentas de servicio. El script (apps_script/Radar.gs)
+vive en la planilla, corre con tu cuenta y agrega las filas al final de la
+hoja "Radar" (la crea si no existe) sin repetir links.
 
-- Si la hoja no existe, la crea con los 10 encabezados.
-- Sólo AGREGA filas al final. No toca filas existentes ni otras hojas.
-- No duplica: antes de escribir lee los links que ya están en la columna F.
+Necesita dos secrets de GitHub:
+  SHEETS_WEBAPP_URL    la URL de la aplicación web (termina en /exec)
+  SHEETS_WEBAPP_TOKEN  el mismo texto que pusiste en RADAR_TOKEN dentro del script
+
+Si falta alguno, se lanza SheetsNoConfigurado y la corrida sigue sin escribir.
 """
 from __future__ import annotations
 
 import json
 import os
+import urllib.error
+import urllib.request
 
-from .salida import ENCABEZADO
+TIMEOUT = 90          # segundos
+LOTE = 500            # filas por pedido (el script acepta hasta 2000)
 
 
 class SheetsNoConfigurado(Exception):
     pass
 
 
-def escribir(filas: list[list[str]], sheet_id: str, hoja: str) -> int:
-    """Agrega las filas que no estén ya (por link). Devuelve cuántas escribió."""
-    credenciales = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
-    if not credenciales or not sheet_id:
-        raise SheetsNoConfigurado("falta GOOGLE_SERVICE_ACCOUNT_JSON o el id de la planilla en el perfil")
+class SheetsError(Exception):
+    pass
 
-    import gspread  # import tardío: sólo hace falta si está configurado
 
-    gc = gspread.service_account_from_dict(json.loads(credenciales))
-    libro = gc.open_by_key(sheet_id)
+def configurado() -> bool:
+    return bool(os.environ.get("SHEETS_WEBAPP_URL", "").strip() and os.environ.get("SHEETS_WEBAPP_TOKEN", "").strip())
+
+
+def escribir(filas: list[list[str]]) -> int:
+    """Manda las filas a la aplicación web. Devuelve cuántas agregó (las repetidas se saltean)."""
+    url = os.environ.get("SHEETS_WEBAPP_URL", "").strip()
+    token = os.environ.get("SHEETS_WEBAPP_TOKEN", "").strip()
+    if not (url and token):
+        raise SheetsNoConfigurado("faltan los secrets SHEETS_WEBAPP_URL y/o SHEETS_WEBAPP_TOKEN")
+    if not url.startswith("https://"):
+        raise SheetsError("SHEETS_WEBAPP_URL tiene que empezar con https://")
+
+    agregadas = 0
+    for i in range(0, len(filas), LOTE):
+        resp = _post(url, {"token": token, "filas": filas[i:i + LOTE]})
+        if not resp.get("ok"):
+            raise SheetsError(f"la aplicación web respondió: {resp.get('error') or resp}")
+        agregadas += int(resp.get("agregadas") or 0)
+    return agregadas
+
+
+def _post(url: str, cuerpo: dict) -> dict:
+    datos = json.dumps(cuerpo, ensure_ascii=False).encode("utf-8")
+    pedido = urllib.request.Request(
+        url, data=datos, method="POST",
+        headers={"Content-Type": "application/json; charset=utf-8"},
+    )
+    # Apps Script responde al POST con un redirect (302) a script.googleusercontent.com,
+    # donde está el resultado: urllib lo sigue con GET, que es lo que corresponde.
     try:
-        ws = libro.worksheet(hoja)
-    except gspread.WorksheetNotFound:
-        ws = libro.add_worksheet(title=hoja, rows=1000, cols=len(ENCABEZADO))
-        ws.append_row(ENCABEZADO, value_input_option="RAW")
-        ws.freeze(rows=1)
-
-    col_link = ENCABEZADO.index("Link o contacto") + 1
-    ya = set(ws.col_values(col_link))
-    nuevas = [f for f in filas if f[col_link - 1] not in ya]
-    if nuevas:
-        ws.append_rows([[_seguro(c) for c in f] for f in nuevas],
-                       value_input_option="USER_ENTERED", insert_data_option="INSERT_ROWS",
-                       table_range="A1")
-    return len(nuevas)
-
-
-def _seguro(valor: str) -> str:
-    """Evita que un título como '+Marketing' o '=algo' se interprete como fórmula."""
-    v = "" if valor is None else str(valor)
-    return "'" + v if v[:1] in ("=", "+", "-", "@") else v
+        with urllib.request.urlopen(pedido, timeout=TIMEOUT) as r:
+            texto = r.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as e:
+        raise SheetsError(f"HTTP {e.code} al escribir en la planilla") from None
+    except urllib.error.URLError as e:
+        raise SheetsError(f"no se pudo conectar con la aplicación web: {e.reason}") from None
+    try:
+        return json.loads(texto)
+    except ValueError:
+        # Típico cuando la implementación no es "Cualquier persona": Google devuelve una página de login.
+        raise SheetsError(
+            "la aplicación web no devolvió JSON (¿está implementada con acceso «Cualquier persona»?)"
+        ) from None
