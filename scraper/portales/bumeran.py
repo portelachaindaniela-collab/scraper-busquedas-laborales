@@ -79,6 +79,10 @@ class Bumeran:
     def abrir(self, aviso: Aviso) -> bool:
         """Reemplaza la descripción del listado por la del aviso completo. True si se pudo."""
         r = get(self.s, self.ficha.format(pid=aviso.portal_id))
+        if r.status_code == 404:
+            # Bumeran y ZonaJobs comparten avisos: la ficha puede estar sólo en el otro sitio.
+            otro = "https://www.bumeran.com.ar" if self.site_id != "BMAR" else "https://www.zonajobs.com.ar"
+            r = get(self.s, otro + "/api/candidates/fichaAvisoNormalizada/" + aviso.portal_id)
         if r.status_code != 200:
             return False
         a = (r.json() or {}).get("aviso") or {}

@@ -76,6 +76,10 @@ puestos_ajenos:
   - '\b(deposito|autoelevadorista|picking|clarkista|estibador)\b'
   - '\b(panader\w*|pasteler\w*|reposter\w*|franquer[oa]|gastronomic\w*|chef|cocina|carnicer\w*|heladeri\w*|pizzer\w*)\b'
   - '\b(redes\s+y\s+(tele)?comunicaciones|telecomunicaciones|networking|soporte\s+tecnico|help\s*desk|mesa\s+de\s+ayuda|sysadmin|infraestructura\s+it|ciberseguridad)\b'
+  - '\b(mantenimiento|balancin\w*|prensas|matriceri\w*|troquel\w*|infraestructura|soporte)\b'
+  - '\b(rrhh|recursos\s+humanos|talent\s+acquisition|reclutador[a]?|seleccion\s+de\s+personal|capacitacion\s+y\s+desarrollo)\b'
+  - '\b(sub)?encargad[oa]\s+de\s+(local|tienda|sucursal|salon|barra|sector|caja|deposito|turno)\b'
+  - '\b(barra|barman|bartender|salon\s+de\s+fiestas|hoteler\w*|cadena\s+hotelera)\b'
   - '\b(bioquimic\w*|laboratorista|tecnic[oa]\s+de\s+laboratorio|quimic[oa])\b'
   - '\b(disenador[a]?|designer|ilustrador[a]?|motion\s+graphics?)\b'
 # "Producción" industrial (fábrica, planta, agro) en lugar de audiovisual/contenidos.

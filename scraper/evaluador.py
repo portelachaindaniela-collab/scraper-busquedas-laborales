@@ -246,6 +246,12 @@ class Evaluador:
         if en_ingles and not any(h.startswith("Inglés") for h in huecos):
             huecos.append("Inglés (el aviso está en inglés)")
 
+        # Inglés: un solo hueco (el nivel más alto que pida).
+        ingles = [h for h in huecos if h.startswith("Inglés")]
+        if len(ingles) > 1:
+            mejor = next((h for h in ingles if "avanzado" in h), None) or next(
+                (h for h in ingles if "alto" in h), None) or next((h for h in ingles if "en inglés" in h), ingles[0])
+            huecos = [h for h in huecos if not h.startswith("Inglés")] + [mejor]
         huecos = list(dict.fromkeys(huecos))
         tecnicos = [h for h in huecos if not h.startswith(_NO_TECNICOS)]
         tope = self.p.get("max_huecos_tecnicos")
