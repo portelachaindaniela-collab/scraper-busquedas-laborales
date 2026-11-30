@@ -65,6 +65,10 @@ Semáforo de la planilla: **VERDE** (va y cumple todo), **AMARILLO** (va con hue
 
 ### Web con análisis cifrado
 
+La web se puede **instalar como app** en el celular (tiene manifiesto, ícono y
+service worker): en Android, menú ⋮ → *Instalar app*; en iPhone, Safari → *Compartir*
+→ *Agregar a pantalla de inicio*. Sin conexión muestra lo último que cargó.
+
 `docs/detalle.json` tiene, por cada aviso, semáforo, motivo, huecos (con su etiqueta:
 requisito / se valora / lo usa el puesto), CV, sueldo y alertas. Se cifra con
 **AES-256-GCM** y una clave derivada de `RADAR_WEB_PASSWORD` con **PBKDF2-SHA256**
