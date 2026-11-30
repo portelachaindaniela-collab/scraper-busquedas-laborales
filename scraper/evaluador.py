@@ -136,8 +136,9 @@ class Evaluador:
     def secciones(self, aviso: Aviso) -> tuple[list[tuple[str, str, bool]], Optional[str], Optional[str]]:
         """Devuelve (lineas, responsabilidades, requisitos).
 
-        lineas: [(texto_original, seccion, bloque_excluyente)] donde seccion es
-        "intro" | "responsabilidades" | "requisitos" | "otro".
+        lineas: [(texto_original, seccion, bloque)] donde seccion es
+        "intro" | "responsabilidades" | "requisitos" | "otro", y bloque es
+        "exc" (bajo "Requisitos excluyentes"), "soft" (bajo "Se valorará", "Deseable", "Plus") o "".
         """
         texto = aviso.descripcion or ""
         if aviso.responsabilidades or aviso.requisitos:
@@ -153,18 +154,19 @@ class Evaluador:
                     resto = resto.replace(x, "")
             texto = "\n".join(partes + [resto])
 
-        salida: list[tuple[str, str, bool]] = []
-        seccion, bloque_exc = "intro", False
+        salida: list[tuple[str, str, str]] = []
+        seccion, bloque = "intro", ""
         for linea in partir_lineas(texto):
             n = normalizar_texto(linea).strip(" -•·*")
             enc = self._encabezado(n, linea.strip(" -•·*"))
             if enc:
                 seccion, resto = enc
-                bloque_exc = bool(self.marca_exc.search(n)) and not self.marca_no_exc.search(n)
+                # "Requisitos excluyentes:" -> exc; "Se valorará:" / "Deseable:" / "Plus:" -> soft
+                bloque = "soft" if self.marca_no_exc.search(n) else "exc" if self.marca_exc.search(n) else ""
                 if not resto:
                     continue
                 linea = resto
-            salida.append((linea, seccion, bloque_exc))
+            salida.append((linea, seccion, bloque))
 
         resp = "\n".join(l for l, s, _ in salida if s == "responsabilidades") or None
         req = "\n".join(l for l, s, _ in salida if s == "requisitos") or None
@@ -217,6 +219,11 @@ class Evaluador:
             que = "industrial/operativa" if self.prod_industrial.search(todo) else "de otro rubro"
             return no_va(f"Producción {que}, no audiovisual ni de contenidos.")
 
+        # 2b. El título es una herramienta que no tenés ("Google Ads Manager", "Analista Power BI")
+        for nombre, p in self.herramientas.items():
+            if p.search(titulo):
+                return no_va(f"El puesto es de {nombre}, que no tenés.")
+
         # 3. Community manager / social media como puesto principal
         if self._es_cm(titulo):
             return no_va("El puesto principal es community manager / social media.")
@@ -230,40 +237,39 @@ class Evaluador:
                 return no_va(f"Implica aparecer en cámara: «{_recorte(l, 70)}».")
 
         # 5. Requisitos: excluyentes y huecos
-        huecos: list[str] = []
-        for l, sec, bloque_exc in lineas:
+        h = _Huecos()
+        for l, sec, bloque in lineas:
             if sec == "otro":
                 continue
             n = normalizar_texto(l)
-            exc = (bloque_exc or bool(self.marca_exc.search(n))) and not self.marca_no_exc.search(n)
+            soft = bloque == "soft" or bool(self.marca_no_exc.search(n))
+            exc = (bloque == "exc" or bool(self.marca_exc.search(n))) and not soft
             es_req = sec == "requisitos" or exc
-            motivo = self._linea(l, n, exc, es_req, huecos)
+            # tipo de hueco: "req" (requisito obligatorio), "valora" (deseable/plus) o "tarea" (lo usa el puesto)
+            tipo = ("valora" if soft else "req") if es_req else "tarea"
+            motivo = self._linea(l, n, exc, tipo, h)
             if motivo:
                 return no_va(motivo)
 
         if not (aviso.descripcion or "").strip():
-            huecos.append("El aviso no trae descripción: leelo antes de postular")
-        if en_ingles and not any(h.startswith("Inglés") for h in huecos):
-            huecos.append("Inglés (el aviso está en inglés)")
+            h.add("El aviso no trae descripción: leelo antes de postular", "otro")
+        if en_ingles and not h.tiene_ingles():
+            h.add("Inglés (el aviso está en inglés)", "otro")
 
-        # Inglés: un solo hueco (el nivel más alto que pida).
-        ingles = [h for h in huecos if h.startswith("Inglés")]
-        if len(ingles) > 1:
-            mejor = next((h for h in ingles if "avanzado" in h), None) or next(
-                (h for h in ingles if "alto" in h), None) or next((h for h in ingles if "en inglés" in h), ingles[0])
-            huecos = [h for h in huecos if not h.startswith("Inglés")] + [mejor]
-        huecos = list(dict.fromkeys(huecos))
-        tecnicos = [h for h in huecos if not h.startswith(_NO_TECNICOS)]
+        # Sólo cuentan los requisitos OBLIGATORIOS (no "se valorará", "deseable", "plus", "suma",
+        # ni herramientas que sólo aparecen en las tareas).
+        requeridos = h.requeridos()
         tope = self.p.get("max_huecos_tecnicos")
-        if tope is not None and len(tecnicos) > int(tope):
-            return no_va(f"Le faltan {len(tecnicos)} requisitos centrales del puesto: " + "; ".join(tecnicos[:5]) + ".")
+        if tope is not None and len(requeridos) > int(tope):
+            return no_va(f"Le faltan {len(requeridos)} requisitos obligatorios del puesto: " + "; ".join(requeridos[:5]) + ".")
+        huecos = h.lista()
         exp = (self.p.get("experiencia_por_cv") or {}).get(cv, "")
         motivo = f"{_AREA_TXT.get(area, area)}: encaja con {exp}." if exp else f"{_AREA_TXT.get(area, area)}."
         if not huecos:
             motivo += " Cumplís todos los requisitos que pide."
         return Evaluacion(VA, motivo, huecos, cv, zona_tipo, prioridad, area, sueldo, resp, req, en_ingles)
 
-    def _linea(self, l: str, n: str, exc: bool, es_req: bool, huecos: list[str]) -> Optional[str]:
+    def _linea(self, l: str, n: str, exc: bool, tipo: str, h: "_Huecos") -> Optional[str]:
         """Revisa una línea. Devuelve motivo de NO VA o agrega huecos."""
         corto = _recorte(l, 80)
         n = _numeros(n)
@@ -280,7 +286,7 @@ class Evaluador:
                     if not lo <= int(mia) <= hi:
                         return f"Pide edad {lo}–{hi} años y tenés {mia}." if lo else f"Pide hasta {hi} años y tenés {mia}."
                 else:
-                    huecos.append(f"Pide edad {lo}–{hi} años (cargá tu edad en el perfil)" if lo else f"Pide hasta {hi} años (cargá tu edad en el perfil)")
+                    h.add(f"Pide edad {lo}–{hi} años (cargá tu edad en el perfil)" if lo else f"Pide hasta {hi} años (cargá tu edad en el perfil)", "otro")
                 break
 
         # Años de experiencia
@@ -296,7 +302,8 @@ class Evaluador:
                 if pide > tengo + margen:
                     return f"Pide {pide} años {que} y tenés ~{tengo}."
                 if pide > tengo:
-                    huecos.append(f"Pide {pide} años {que} (tenés ~{tengo})")
+                    # los años son requisito aunque estén fuera de la sección "Requisitos"
+                    h.add(f"Pide {pide} años {que} (tenés ~{tengo})", "req" if tipo == "tarea" else tipo)
                 break
 
         # Inglés: nunca descarta
@@ -307,13 +314,13 @@ class Evaluador:
                     nivel = (i, nombre)
             if nivel is None or nivel[0] > self.nivel_ingles:
                 txt = nivel[1].replace("_", " ") if nivel else "nivel no especificado"
-                huecos.append(f"Inglés {txt} (tenés intermedio)")
+                h.add(f"Inglés {txt} (tenés intermedio)", "otro")
 
-        if not es_req:
+        if tipo == "tarea":
             # Fuera de requisitos sólo se anotan herramientas que se usan en el puesto.
             for nombre, p in self.herramientas.items():
                 if p.search(n):
-                    huecos.append(nombre)
+                    h.add(nombre, "tarea")
             return None
 
         # Herramientas
@@ -321,34 +328,34 @@ class Evaluador:
             if p.search(n):
                 if exc:
                     return f"Pide {nombre} como excluyente y no lo tenés."
-                huecos.append(nombre)
+                h.add(nombre, tipo)
 
         # Título
         if self.titulo_linea.search(n):
             if (m := self.areas_ajenas.search(n)) and not self.areas.search(n):
                 if exc:
                     return f"Exige título/formación en {m.group(0)}."
-                huecos.append(f"Pide formación en {m.group(0)}")
+                h.add(f"Pide formación en {m.group(0)}", tipo)
             elif (
                 self.titulo_univ.search(n) and self.titulo_completo.search(n)
                 and not self.titulo_en_curso.search(n) and not self.f.get("universitario_completo")
             ):
                 if exc:
                     return "Exige título universitario completo (tenés la técnica y la licenciatura en curso)."
-                huecos.append("Pide título universitario completo (licenciatura en curso)")
+                h.add("Pide título universitario completo (licenciatura en curso)", tipo)
 
         # Sector específico excluyente
         if exc and "experiencia" in n and (m := self.sectores.search(n)):
             return f"Exige experiencia en el sector {m.group(0)}."
         if not exc and "experiencia" in n and (m := self.sectores.search(n)):
-            huecos.append(f"Experiencia en {m.group(0)}")
+            h.add(f"Experiencia en {m.group(0)}", tipo)
 
         # Otros requisitos duros que no se pueden chequear
         if exc and (m := self.otros_duros.search(n)):
             if m.group(0).startswith(("resid", "vivir", "domicilio")):
-                huecos.append(f"Revisar excluyente: pide vivir en la zona («{corto}»); podrías mudarte")
+                h.add(f"Revisar excluyente: pide vivir en la zona («{corto}»); podrías mudarte", "otro")
             else:
-                huecos.append(f"Revisar excluyente: «{corto}»")
+                h.add(f"Revisar excluyente: «{corto}»", "otro")
         return None
 
     def _es_cm(self, titulo: str) -> bool:
@@ -384,8 +391,38 @@ class Evaluador:
         return ("EN" if en_ingles else area), area
 
 
-# Huecos que no cuentan para "max_huecos_tecnicos".
-_NO_TECNICOS = ("Inglés", "Pide edad", "Pide hasta", "Revisar excluyente", "El aviso no trae")
+class _Huecos:
+    """Huecos de un aviso, cada uno con su tipo:
+    req (requisito obligatorio) > valora (deseable / se valorará / plus) > tarea (lo usa el puesto) ; otro.
+    Si el mismo hueco aparece con varios tipos, queda el más fuerte."""
+
+    _FUERZA = {"req": 3, "valora": 2, "tarea": 1, "otro": 0}
+    _ETIQUETA = {"valora": " (se valora)", "tarea": " (lo usa el puesto)"}
+
+    def __init__(self) -> None:
+        self.d: dict[str, str] = {}
+
+    def add(self, texto: str, tipo: str) -> None:
+        if texto not in self.d or self._FUERZA[tipo] > self._FUERZA[self.d[texto]]:
+            self.d[texto] = tipo
+
+    def tiene_ingles(self) -> bool:
+        return any(k.startswith("Inglés") for k in self.d)
+
+    def requeridos(self) -> list[str]:
+        return [k for k, t in self.d.items() if t == "req"]
+
+    def lista(self) -> list[str]:
+        # Inglés: un solo hueco (el nivel más alto que pida)
+        ingles = [k for k in self.d if k.startswith("Inglés")]
+        quitar = set()
+        if len(ingles) > 1:
+            mejor = next((k for k in ingles if "avanzado" in k), None) or next(
+                (k for k in ingles if "alto" in k), None) or next((k for k in ingles if "en inglés" in k), ingles[0])
+            quitar = set(ingles) - {mejor}
+        orden = sorted((k for k in self.d if k not in quitar), key=lambda k: -self._FUERZA[self.d[k]])
+        return [k + self._ETIQUETA.get(self.d[k], "") for k in orden]
+
 
 _AREA_TXT = {
     "Marketing": "Marketing / contenidos",

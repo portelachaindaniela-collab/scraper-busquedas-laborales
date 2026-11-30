@@ -91,7 +91,7 @@ produccion_audiovisual: '\b(audiovisual|contenidos?|tv|television|video|eventos?
 # ── Excluyentes ──
 # Una línea es EXCLUYENTE si tiene alguna de estas marcas (y no dice "no excluyente").
 marca_excluyente: '(\bexcluyente|\bindispensable|\bimprescindible|\bobligatori[oa]|\bmust[\s-]have\b|\brequired\b|\bes\s+requisito\b)'
-marca_no_excluyente: '(\bno\s+(es\s+)?excluyente|excluyente\s*:\s*no\b|\bdeseable|\bvalorar\w*|\bplus\b|\bdiferencial|\bpreferentemente|\bnice[\s-]to[\s-]have|\bbonus\b|\bsuma(ra|ria)?\b|\bno\s+es\s+(necesario|requisito|indispensable)|\bno\s+requerid[oa])'
+marca_no_excluyente: '(\bno\s+(es\s+)?excluyente|excluyente\s*:\s*no\b|\bdeseable|\bvalora\w*|\bvaloramos\b|\bse\s+valorara\b|\bes\s+un\s+plus\b|\bplus\b|\bdiferencial|\bpreferentemente|\bnice[\s-]to[\s-]have|\bbonus\b|\bsuma(ra|ria)?\b|\bno\s+es\s+(necesario|requisito|indispensable)|\bno\s+requerid[oa])'
 
 titulo_linea: '\b(titulo|titulad[oa]|graduad[oa]|egresad[oa]|recibid[oa]|licenciad[oa]|licenciatura|carrera|estudios|formacion|ingenier[oa]|ingenieria|contador[a]?|tecnicatura|degree|bachelor)\b'
 titulo_universitario: '\b(universitari[oa]|de\s+grado|licenciad[oa]|licenciatura|degree|bachelor)\b'
@@ -122,8 +122,8 @@ otros_duros: '\bresid\w*|\bvivir\s+en\b|\bdomicilio\b|\b(licencia|registro)\s+de
 
 # ── Secciones del aviso ──
 encabezados:
-  responsabilidades: ['responsabilidades', 'principales responsabilidades', 'tareas', 'principales tareas', 'funciones', 'tus funciones', 'que vas a hacer', 'que haras', 'tu dia a dia', 'tus desafios', 'desafios', 'tu rol', 'el rol', 'sobre el rol', 'actividades', 'mision del puesto', 'objetivo del puesto', 'descripcion del puesto', 'responsibilities', 'your responsibilities', 'what you will do', "what you'll do", 'the role']
-  requisitos: ['requisitos', 'requisitos excluyentes', 'requisitos deseables', 'requerimientos', 'perfil', 'perfil buscado', 'que buscamos', 'buscamos', 'te buscamos', 'que necesitamos', 'que esperamos', 'que esperamos de vos', 'conocimientos', 'experiencia requerida', 'se valorara', 'valoraremos', 'deseable', 'deseables', 'plus', 'requirements', 'qualifications', 'what you bring', "what we're looking for", 'nice to have', 'must have']
-  otro: ['beneficios', 'ofrecemos', 'que ofrecemos', 'te ofrecemos', 'sobre nosotros', 'quienes somos', 'la empresa', 'acerca de', 'benefits', 'about us', 'perks', 'condiciones', 'condiciones laborales', 'modalidad', 'horario', 'lugar de trabajo', 'zona de trabajo']
+  responsabilidades: ['responsabilidades', 'principales responsabilidades', 'tareas', 'principales tareas', 'funciones', 'tus funciones', 'que vas a hacer', 'que haras', 'tu dia a dia', 'tus desafios', 'desafios', 'tu rol', 'el rol', 'sobre el rol', 'actividades', 'mision del puesto', 'objetivo del puesto', 'descripcion del puesto', 'responsibilities', 'key responsibilities', 'your responsibilities', 'what you will do', "what you'll do", "what you'll be doing", 'day to day', 'in this role', 'the role', 'your role', 'role overview']
+  requisitos: ['requisitos', 'requisitos excluyentes', 'requisitos deseables', 'requerimientos', 'perfil', 'perfil buscado', 'que buscamos', 'buscamos', 'te buscamos', 'que necesitamos', 'que esperamos', 'que esperamos de vos', 'conocimientos', 'experiencia requerida', 'se valorara', 'valoraremos', 'deseable', 'deseables', 'plus', 'requirements', 'qualifications', 'what you bring', "what we're looking for", "what you'll need", 'what you need', 'about you', 'who you are', 'you have', 'skills', 'required skills', 'preferred qualifications', 'nice to have', 'bonus points', 'must have']
+  otro: ['beneficios', 'ofrecemos', 'que ofrecemos', 'te ofrecemos', 'sobre nosotros', 'quienes somos', 'la empresa', 'acerca de', 'benefits', 'about us', 'perks', 'what we offer', 'why join us', 'compensation', 'condiciones', 'condiciones laborales', 'modalidad', 'horario', 'lugar de trabajo', 'zona de trabajo']
 
 remoto_fuerte: '\b(100\s*%?\s*remot[oa]|totalmente\s+remot[oa]|completamente\s+remot[oa]|full[\s-]?remote|fully\s+remote|100\s*%\s*remote|trabajo\s+remoto|modalidad\s+remota|home\s+office\s+100|work\s+from\s+anywhere|desde\s+cualquier\s+lugar)\b'

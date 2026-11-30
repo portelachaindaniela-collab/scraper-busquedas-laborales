@@ -55,7 +55,18 @@ def test_herramienta_excluyente_no_va_y_deseable_es_hueco(ev):
     e = ev.evaluar(_a("Analista de Datos", "<p>Requisitos excluyentes:</p><ul><li>Power BI</li></ul>"))
     assert e.veredicto == NO_VA and "Power BI" in e.motivo
     e = ev.evaluar(_a("Analista de Datos", "<p>Requisitos:</p><ul><li>Power BI (deseable)</li></ul>"))
-    assert e.veredicto == VA and "Power BI" in e.huecos and e.semaforo == "AMARILLO"
+    assert e.veredicto == VA and "Power BI (se valora)" in e.huecos and e.semaforo == "AMARILLO"
+
+
+def test_lo_que_se_valora_no_cuenta_para_el_tope(ev):
+    # 5 herramientas que no tenés, pero bajo "Se valorará": VA con huecos, no NO VA.
+    html = ("<p>Requisitos:</p><ul><li>Experiencia en marketing digital</li></ul>"
+            "<p>Se valorará:</p><ul><li>GA4</li><li>Looker Studio</li><li>Power BI</li><li>Tableau</li><li>Figma</li></ul>")
+    e = ev.evaluar(_a("Analista de Marketing", html))
+    assert e.veredicto == VA and e.semaforo == "AMARILLO"
+    # Las mismas 5 como requisitos obligatorios: NO VA.
+    html = "<p>Requisitos:</p><ul><li>GA4</li><li>Looker Studio</li><li>Power BI</li><li>Tableau</li><li>Figma</li></ul>"
+    assert ev.evaluar(_a("Analista de Marketing", html)).veredicto == NO_VA
 
 
 def test_ingles_nunca_descarta(ev):

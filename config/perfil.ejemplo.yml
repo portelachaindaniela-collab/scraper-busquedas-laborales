@@ -11,8 +11,10 @@ edad:
 # Años de experiencia para comparar con lo que piden.
 experiencia_anios: 5
 liderazgo_anios: 1
-# Si el aviso pide más de esta cantidad de cosas técnicas que no tenés
-# (herramientas, formación, años; el inglés no cuenta), NO VA aunque no digan "excluyente".
+# Si el aviso pide como REQUISITO OBLIGATORIO más de esta cantidad de cosas técnicas
+# que no tenés (herramientas, formación, años), NO VA aunque no digan "excluyente".
+# No cuentan: "se valorará", "deseable", "plus", "suma", ni lo que sólo aparece en las tareas.
+# El inglés tampoco cuenta.
 max_huecos_tecnicos: 3
 margen_anios: 2             # si piden más de (tus años + margen): NO VA; si piden más que tus años: hueco
 
