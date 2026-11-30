@@ -129,7 +129,7 @@ encabezados:
 remoto_fuerte: '\b(100\s*%?\s*remot[oa]|totalmente\s+remot[oa]|completamente\s+remot[oa]|full[\s-]?remote|fully\s+remote|100\s*%\s*remote|trabajo\s+remoto|modalidad\s+remota|home\s+office\s+100|work\s+from\s+anywhere|desde\s+cualquier\s+lugar)\b'
 
 # ── Alertas (no cambian el veredicto: se muestran a la vista en la web) ──
-# El sueldo mínimo para la alerta de "sueldo bajo" está en el perfil (alertas.sueldo_minimo_mensual_ars).
+# El rango de sueldo (neto mensual) para "sueldo bajo" / "paga más de tu rango" está en el perfil (alertas.sueldo_neto_min / sueldo_neto_max).
 alertas:
   temporario: '\b(eventual\w*|temporari[oa]s?|temporal(es)?|plazo\s+fijo|contrato\s+(por|de)\s+\d+\s+(meses|mes)|por\s+\d+\s+meses|reemplazo|suplencia|licencia\s+por\s+maternidad|cobertura\s+de\s+licencia|por\s+temporada|temporada\s+de\s+verano|fixed[\s-]term|temporary|contract\s+of\s+\d+\s+months|pasantia)\b'
   fines_de_semana: '\b(fines?\s+de\s+semana|sabados?|domingos?|weekends?|franquer[oa]|turnos?\s+rotativos?)\b'

@@ -124,6 +124,8 @@
   .meta { font-size: 13px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 2px 6px; }
   .meta .sep { color: var(--ink-faint); }
   .sueldo { font-size: 13.5px; } .sueldo b { font-weight: 600; }
+  .sueldo .neto { color: var(--ink-soft); }
+  .masrango { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 7px; background: var(--ok-bg); color: var(--ok); font-weight: 600; margin-top: 3px; }
   .alertas { display: flex; flex-wrap: wrap; gap: 5px; }
   .alerta { font-size: 12px; padding: 3px 8px; border-radius: 7px; background: var(--err-bg); color: var(--err); overflow-wrap: anywhere; }
   .motivo { font-size: 13.5px; margin: 0; color: var(--ink); }
@@ -290,7 +292,9 @@
     h += '<h2><a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.puesto) + '</a></h2>';
     h += '<div class="meta">' + meta.join('<span class="sep">·</span>') + '</div>';
     if (d) {
-      if (d.sueldo) h += '<div class="sueldo">Sueldo: <b>' + esc(d.sueldo) + '</b></div>';
+      if (d.sueldo) h += '<div class="sueldo">Sueldo: <b>' + esc(d.sueldo) + '</b>' +
+        (d.sueldo_neto ? ' <span class="neto">(' + esc(d.sueldo_neto) + ')</span>' : "") +
+        (d.sueldo_rango === "alto" ? ' <span class="masrango">Paga más de tu rango</span>' : "") + '</div>';
       if (d.alertas && d.alertas.length)
         h += '<div class="alertas">' + d.alertas.map(x => '<span class="alerta">⚠ ' + esc(x) + '</span>').join("") + '</div>';
       h += '<p class="motivo">' + esc(d.motivo) + '</p>';

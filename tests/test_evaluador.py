@@ -118,7 +118,7 @@ def test_alertas(ev):
     a = _a("Asistente de Marketing",
            "<p>Contrato eventual por 3 meses. Trabajo sábados y domingos. Comisiones por objetivos.</p>",
            ubicacion="Rosario, Santa Fe")
-    a.salario = "$400.000 bruto por mes"
+    a.salario = "$400.000 bruto por mes"            # ≈ $332.000 neto < $500.000
     e = ev.evaluar(a)
     txt = " | ".join(al.calcular(a, e))
     for clave in ("Sueldo bajo", "Temporario", "Fines de semana", "Presencial lejos", "Comisiones"):
@@ -140,3 +140,24 @@ def test_sueldos_de_relleno():
         assert l(basura) is None, basura
     for real in ("$ 1.000.000", "$ 800.000", "$500.000–$650.000 bruto por mes", "USD 1500 / mes"):
         assert l(real) == real
+
+
+
+@pytest.mark.parametrize("sueldo,descripcion,neto,rango", [
+    ("$500.000–$650.000 bruto por mes", "", "≈ $415.000–$539.500 neto estimado", "ok"),
+    ("$ 3.000.000", "", "≈ $2.490.000 neto estimado, si es bruto", "alto"),
+    ("$ 3.000.000", "<p>Salario: $3.000.000 neto</p>", None, "alto"),
+    ("$ 550.000 de bolsillo", "", None, "ok"),
+    ("$ 450.000 neto", "", None, "bajo"),
+    ("$ 800.000", "<p>Contratación como monotributista</p>", None, None),
+    ("USD 1500 / mes", "", None, None),
+])
+def test_sueldo_neto(ev, sueldo, descripcion, neto, rango):
+    from scraper.alertas import Alertas
+    perfil = {"alertas": {"sueldo_neto_min": 500000, "sueldo_neto_max": 2200000, "descuento_bruto_a_neto": 0.17}}
+    a = _a("Analista de Marketing", descripcion or "<p>Campañas</p>")
+    a.salario = sueldo
+    e = ev.evaluar(a)
+    alertas = Alertas(config.reglas(), perfil).calcular(a, e)
+    assert (e.sueldo_neto, e.sueldo_rango) == (neto, rango)
+    assert any(x.startswith("Sueldo bajo") for x in alertas) == (rango == "bajo")

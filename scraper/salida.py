@@ -36,7 +36,11 @@ def fila_planilla(aviso: Aviso, ev: Evaluacion, hoy: dt.date) -> list[str]:
         if ev.huecos:
             por_que += " Huecos: " + "; ".join(ev.huecos) + "."
         if ev.sueldo:
-            por_que += f" Sueldo: {ev.sueldo}."
+            por_que += f" Sueldo: {ev.sueldo}" + (f" ({ev.sueldo_neto})" if ev.sueldo_neto else "") + "."
+            if ev.sueldo_rango == "alto":
+                por_que += " Paga más de tu rango."
+        if ev.alertas:
+            por_que += " Alertas: " + "; ".join(ev.alertas) + "."
         estado = f"Va - postular en {fuente}"
         cv = ev.cv or ""
     else:
@@ -84,5 +88,7 @@ def registro_detalle(aviso: Aviso, ev: Evaluacion) -> dict:
         "huecos": ev.huecos_detalle if ev.veredicto == VA else [],
         "cv": ev.cv if ev.veredicto == VA else None,
         "sueldo": ev.sueldo,
+        "sueldo_neto": ev.sueldo_neto,
+        "sueldo_rango": ev.sueldo_rango,
         "alertas": ev.alertas,
     }

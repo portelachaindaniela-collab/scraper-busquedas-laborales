@@ -71,9 +71,16 @@ requisito / se valora / lo usa el puesto), CV, sueldo y alertas. Se cifra con
 (600.000 iteraciones). La web pide la contraseña y descifra en el navegador
 (Web Crypto); puede recordarla en ese dispositivo. Sin contraseña se ve sólo la lista básica.
 
-Alertas a la vista (no cambian el veredicto): sueldo bajo (debajo de
-`alertas.sueldo_minimo_mensual_ars` del perfil), contrato temporario o a plazo fijo,
-fines de semana, presencial lejos y comisiones. Las frases están en `config/reglas.yml`.
+Alertas a la vista (no cambian el veredicto): sueldo bajo, contrato temporario o a
+plazo fijo, fines de semana, presencial lejos y comisiones.
+
+El sueldo se compara en **neto mensual** contra el rango del perfil
+(`alertas.sueldo_neto_min` / `sueldo_neto_max`): si el aviso dice "bruto" (o no lo
+aclara) se estima el neto restando `descuento_bruto_a_neto` (17%: jubilación, obra
+social y PAMI); "neto" o "de bolsillo" se usa tal cual. Debajo del mínimo: alerta
+roja; arriba del máximo: etiqueta verde "paga más de tu rango". En dólares o
+monotributo no hay alerta. La tarjeta muestra el sueldo como figura y, si se
+convirtió, el neto estimado entre paréntesis. Las frases están en `config/reglas.yml`.
 
 Para ver la web completa sin tocar el repo:
 

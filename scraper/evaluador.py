@@ -36,6 +36,8 @@ class Evaluacion:
     # huecos con su etiqueta: [{"texto": ..., "tipo": "requisito" | "se valora" | "lo usa el puesto" | "nota"}]
     huecos_detalle: list = dataclasses.field(default_factory=list)
     alertas: list = dataclasses.field(default_factory=list)
+    sueldo_neto: Optional[str] = None     # "≈ $X neto estimado" si se convirtió de bruto
+    sueldo_rango: Optional[str] = None    # "bajo" | "ok" | "alto" | None (dólares, monotributo, sin dato)
 
     @property
     def semaforo(self) -> str:
