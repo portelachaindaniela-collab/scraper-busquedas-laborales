@@ -84,57 +84,36 @@
     outline: 2px solid var(--focus); outline-offset: 2px;
   }
 
-  .lista {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-    align-items: start;
-  }
-  @media (min-width: 640px) {
-    .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 8px; }
-  }
-  @media (min-width: 960px) {
-    .lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  .aviso {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 9px; padding: 8px 11px;
-  }
-  .aviso h2 {
-    font-size: 13.5px; font-weight: 600; line-height: 1.25;
-    margin: 0 0 2px; text-wrap: balance;
-  }
+  .zona { margin: 18px 0 6px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px;
+          letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+  .zona .n { color: var(--ink-faint); }
+  .lista { display: grid; grid-template-columns: 1fr; gap: 8px; align-items: start; }
+  @media (min-width: 640px) { .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 8px; } }
+  @media (min-width: 960px) { .lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .aviso { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ok);
+           border-radius: 9px; padding: 8px 11px; min-width: 0; }
+  .aviso h2 { font-size: 13.5px; font-weight: 600; line-height: 1.25; margin: 0 0 2px; text-wrap: balance;
+              overflow-wrap: anywhere; }
   .aviso h2 a { color: var(--accent); text-decoration: none; }
   .aviso h2 a:hover { text-decoration: underline; }
-  .meta {
-    font-size: 11.5px; color: var(--ink-soft);
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px;
-  }
+  .meta { font-size: 11.5px; color: var(--ink-soft); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
   .meta .sep { color: var(--ink-faint); }
   .meta time { font-family: "IBM Plex Mono", monospace; font-size: 11px; white-space: nowrap; }
   .badges { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; }
-  .badge {
-    font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.02em;
-    padding: 1px 7px; border-radius: 5px; background: var(--surface-2); color: var(--ink-soft);
-  }
-  .badge.portal { color: var(--ink); }
-  .toggle {
-    margin-top: 5px; font: inherit; font-size: 11.5px; color: var(--accent);
-    background: none; border: 0; padding: 0; cursor: pointer;
-  }
-  .toggle:hover { text-decoration: underline; }
-  .desc {
-    margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);
-    font-size: 12.5px; line-height: 1.55; color: var(--ink-soft);
-    white-space: pre-wrap; max-height: 260px; overflow-y: auto;
-  }
-  .desc[hidden] { display: none; }
-  .vacio { color: var(--ink-faint); text-align: center; padding: 40px 0; grid-column: 1 / -1; }
+  .badge { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.02em;
+           padding: 1px 7px; border-radius: 5px; background: var(--surface-2); color: var(--ink-soft); }
+  .badge.va { color: var(--ok); font-weight: 500; }
+  .vacio { color: var(--ink-faint); padding: 20px 0; }
 
-  .nota {
-    margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border);
-    font-size: 11.5px; color: var(--ink-faint); line-height: 1.6;
-  }
+  details.novan { margin-top: 28px; border-top: 1px solid var(--border); padding-top: 12px; }
+  details.novan summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); }
+  details.novan ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
+  details.novan li { font-size: 12.5px; color: var(--ink-soft); overflow-wrap: anywhere; }
+  details.novan li a { color: var(--ink-soft); }
+  details.novan .portal { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--ink-faint); }
+
+  .nota { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border);
+          font-size: 11.5px; color: var(--ink-faint); line-height: 1.6; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -147,125 +126,102 @@
   </header>
 
   <div class="controles">
-    <input type="search" id="q" placeholder="Filtrar por texto (título, empresa)…" aria-label="Filtrar por texto">
+    <input type="search" id="q" placeholder="Filtrar por texto (puesto, empresa, zona)…" aria-label="Filtrar por texto">
     <select id="portal" aria-label="Filtrar por portal"><option value="">Todos los portales</option></select>
-    <select id="modalidad" aria-label="Filtrar por modalidad">
-      <option value="">Cualquier modalidad</option>
-      <option value="remoto">Remoto</option>
-      <option value="hibrido">Híbrido</option>
-      <option value="presencial">Presencial</option>
-    </select>
   </div>
 
-  <div class="lista" id="lista"></div>
+  <div id="van"></div>
 
-  <p class="nota" id="nota"></p>
+  <details class="novan" id="novan-box">
+    <summary id="novan-titulo">No van</summary>
+    <ul id="novan"></ul>
+  </details>
+
+  <p class="nota">Cada aviso se lee completo y se evalúa con reglas: <b>VA</b> o <b>NO VA</b>.
+  El motivo, los huecos y el CV sugerido no se publican: están en la planilla privada.
+  Orden: CABA y zona norte, después remoto, después el resto.</p>
 </div>
 
 <script>
-  const esc = s => (s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fmtRel = iso => {
-    if (!iso) return "sin fecha";
+    if (!iso) return "";
     const d = new Date(iso);
-    if (isNaN(d)) return "sin fecha";
+    if (isNaN(d)) return "";
     const h = (Date.now() - d) / 36e5;
     if (h < 1) return "hace <1 h";
     if (h < 24) return "hace " + Math.round(h) + " h";
     const dias = Math.round(h / 24);
     return dias <= 1 ? "ayer" : "hace " + dias + " d";
   };
-
+  const ZONAS = { 1: "CABA / zona norte", 2: "Remoto", 3: "Resto" };
   let avisos = [];
 
   function pintarCabecera(run) {
-    const r = document.getElementById("resumen");
+    const van = avisos.filter(a => a.veredicto === "VA").length;
     const cuando = run && run.fin
       ? new Date(run.fin).toLocaleString("es-AR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
       : null;
-    r.textContent = [
-      avisos.length + " avisos",
-      run && run.ventana_horas ? "ventana " + run.ventana_horas + " h" : null,
-      cuando ? "corrida " + cuando : null,
+    document.getElementById("resumen").textContent = [
+      van + " van", (avisos.length - van) + " no van",
+      cuando ? "última corrida " + cuando : null,
     ].filter(Boolean).join("  ·  ");
-
     document.getElementById("estado").innerHTML = Object.entries((run && run.portales) || {}).map(([nombre, info]) => {
-      const cls = info.estado === "ok" ? "ok" : info.estado === "parcial" ? "parcial" : "error";
+      const cls = info.bloqueado ? "error" : info.estado === "ok" ? "ok" : info.estado === "parcial" ? "parcial" : "error";
       const err = (info.errores || []).join(" | ");
+      const txt = info.bloqueado ? "bloqueado" : info.estado;
       return '<span class="chip ' + cls + '"' + (err ? ' title="' + esc(err) + '"' : "") +
-             '>' + esc(nombre) + " · " + esc(info.estado) + " (" + (info.encontrados ?? 0) + ")</span>";
+             '>' + esc(nombre) + " · " + esc(txt) + " (" + (info.encontrados ?? 0) + ")</span>";
     }).join("");
   }
 
-  function pintarLista() {
+  function coincide(a, q, portal) {
+    if (portal && a.portal !== portal) return false;
+    return !q || (a.puesto + " " + (a.empresa || "") + " " + (a.zona || "")).toLowerCase().includes(q);
+  }
+
+  function tarjeta(a) {
+    const lugar = [a.zona, a.modalidad].filter(Boolean).join(" · ");
+    return '<article class="aviso">' +
+      '<h2><a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.puesto) + '</a></h2>' +
+      '<div class="meta"><span>' + esc(a.empresa || "Confidencial") + '</span>' +
+        (lugar ? '<span class="sep">·</span><span>' + esc(lugar) + '</span>' : "") +
+        (fmtRel(a.fecha) ? '<span class="sep">·</span><time datetime="' + esc(a.fecha) + '">' + fmtRel(a.fecha) + '</time>' : "") +
+      '</div>' +
+      '<div class="badges"><span class="badge va">VA</span><span class="badge">' + esc(a.portal) + '</span></div>' +
+    '</article>';
+  }
+
+  function pintar() {
     const q = document.getElementById("q").value.toLowerCase().trim();
     const portal = document.getElementById("portal").value;
-    const modalidad = document.getElementById("modalidad").value;
+    const van = avisos.filter(a => a.veredicto === "VA" && coincide(a, q, portal));
+    const novan = avisos.filter(a => a.veredicto !== "VA" && coincide(a, q, portal));
 
-    const filtrados = avisos.filter(a => {
-      if (portal && a.portal !== portal) return false;
-      if (modalidad && a.modalidad !== modalidad) return false;
-      if (q && !((a.titulo + " " + (a.empresa || "") + " " + (a.ubicacion || "")).toLowerCase().includes(q))) return false;
-      return true;
-    });
+    const grupos = [1, 2, 3].map(z => [z, van.filter(a => a.prioridad === z)]).filter(([, l]) => l.length);
+    document.getElementById("van").innerHTML = grupos.length
+      ? grupos.map(([z, l]) => '<h3 class="zona">' + ZONAS[z] + ' <span class="n">· ' + l.length + '</span></h3>' +
+                               '<div class="lista">' + l.map(tarjeta).join("") + '</div>').join("")
+      : '<p class="vacio">No hay avisos que vayan con este filtro.</p>';
 
-    const lista = document.getElementById("lista");
-    if (!filtrados.length) {
-      lista.innerHTML = '<div class="vacio">No hay avisos que coincidan con el filtro.</div>';
-      return;
-    }
-
-    lista.innerHTML = filtrados.map((a, i) => {
-      const d = (a.descripcion || "").trim();
-      return '' +
-        '<article class="aviso">' +
-          '<h2><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.titulo) + '</a></h2>' +
-          '<div class="meta">' +
-            '<span>' + esc(a.empresa || "empresa no informada") + '</span>' +
-            '<span class="sep">·</span>' +
-            '<span>' + esc(a.ubicacion || "ubicación no informada") + '</span>' +
-            '<span class="sep">·</span>' +
-            '<time datetime="' + esc(a.fecha_publicacion || "") + '">' + fmtRel(a.fecha_publicacion) + '</time>' +
-          '</div>' +
-          '<div class="badges">' +
-            '<span class="badge portal">' + esc(a.portal) + '</span>' +
-            (a.modalidad ? '<span class="badge">' + esc(a.modalidad) + '</span>' : "") +
-            (a.salario ? '<span class="badge">' + esc(a.salario) + '</span>' : "") +
-          '</div>' +
-          (d ? '<button class="toggle" data-i="' + i + '" aria-expanded="false">Ver descripción</button>' +
-               '<div class="desc" id="desc-' + i + '" hidden>' + esc(d.slice(0, 1400)) + (d.length > 1400 ? "…" : "") + '</div>' : "") +
-        '</article>';
-    }).join("");
-
-    lista.querySelectorAll(".toggle").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const box = document.getElementById("desc-" + btn.dataset.i);
-        const abrir = box.hidden;
-        box.hidden = !abrir;
-        btn.textContent = abrir ? "Ocultar descripción" : "Ver descripción";
-        btn.setAttribute("aria-expanded", String(abrir));
-      });
-    });
+    document.getElementById("novan-titulo").textContent = "No van (" + novan.length + ")";
+    document.getElementById("novan").innerHTML = novan.map(a =>
+      '<li><a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.puesto) + '</a> — ' +
+      esc(a.empresa || "Confidencial") + ' <span class="portal">' + esc(a.portal) + '</span></li>').join("");
   }
 
   Promise.all([
-    fetch("avisos.json").then(r => r.json()).catch(() => []),
-    fetch("ultima_corrida.json").then(r => r.json()).catch(() => null),
-  ]).then(([datos, run]) => {
-    avisos = Array.isArray(datos) ? datos : [];
-    const portales = [...new Set(avisos.map(a => a.portal))].sort();
-    document.getElementById("portal").insertAdjacentHTML("beforeend",
-      portales.map(p => '<option value="' + esc(p) + '">' + esc(p) + "</option>").join(""));
-
-    document.getElementById("nota").textContent =
-      "Se actualiza solo todos los días alrededor de las 8 de la mañana. " +
-      "Configuración editable en config/ del repositorio.";
-
+    fetch("avisos.json", { cache: "no-store" }).then(r => r.ok ? r.json() : []).catch(() => []),
+    fetch("ultima_corrida.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+  ]).then(([lista, run]) => {
+    avisos = (lista || []).filter(a => a.veredicto);
+    const sel = document.getElementById("portal");
+    [...new Set(avisos.map(a => a.portal))].sort().forEach(p => sel.insertAdjacentHTML("beforeend", '<option>' + esc(p) + '</option>'));
     pintarCabecera(run);
-    pintarLista();
+    pintar();
+    document.getElementById("q").addEventListener("input", pintar);
+    sel.addEventListener("change", pintar);
   });
-
-  ["q", "portal", "modalidad"].forEach(id =>
-    document.getElementById(id).addEventListener("input", pintarLista));
 </script>
 </body>
 </html>

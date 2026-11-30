@@ -1,0 +1,75 @@
+"""Arma las filas de la planilla y los registros públicos de la web."""
+from __future__ import annotations
+
+import datetime as dt
+
+from .evaluador import VA, Evaluacion
+from .modelo import Aviso
+
+ENCABEZADO = [
+    "Fecha", "Puesto", "Empresa", "Zona / Modalidad", "Fuente", "Link o contacto",
+    "Semaforo", "Por que", "Estado", "CV a usar",
+]
+
+NOMBRE_PORTAL = {
+    "bumeran": "Bumeran",
+    "zonajobs": "ZonaJobs",
+    "computrabajo": "Computrabajo",
+    "indeed": "Indeed",
+    "getonbrd": "Get on Board",
+    "weremoto": "WeRemoto",
+    "linkedin": "LinkedIn",
+}
+
+_MODALIDAD = {"remoto": "Remoto", "presencial": "Presencial", "hibrido": "Híbrido"}
+
+
+def zona_modalidad(aviso: Aviso) -> str:
+    partes = [aviso.ubicacion, _MODALIDAD.get(aviso.modalidad or "")]
+    return " · ".join(p for p in partes if p)
+
+
+def fila_planilla(aviso: Aviso, ev: Evaluacion, hoy: dt.date) -> list[str]:
+    fuente = NOMBRE_PORTAL.get(aviso.portal, aviso.portal)
+    if ev.veredicto == VA:
+        por_que = ev.motivo
+        if ev.huecos:
+            por_que += " Huecos: " + "; ".join(ev.huecos) + "."
+        if ev.sueldo:
+            por_que += f" Sueldo: {ev.sueldo}."
+        estado = f"Va - postular en {fuente}"
+        cv = ev.cv or ""
+    else:
+        por_que = ev.motivo
+        estado = "Descartado"
+        cv = ""
+    return [
+        hoy.strftime("%d/%m/%Y"),
+        aviso.titulo,
+        aviso.empresa or "Confidencial",
+        zona_modalidad(aviso),
+        fuente,
+        aviso.url,
+        ev.semaforo,
+        por_que,
+        estado,
+        cv,
+    ]
+
+
+def registro_web(aviso: Aviso, ev: Evaluacion, orden_area: dict, ahora: dt.datetime) -> dict:
+    """Lo único que se publica: datos del aviso (públicos) + veredicto. Sin motivo, huecos ni CV."""
+    return {
+        "puesto": aviso.titulo,
+        "empresa": aviso.empresa,
+        "zona": aviso.ubicacion,
+        "modalidad": _MODALIDAD.get(aviso.modalidad or ""),
+        "portal": NOMBRE_PORTAL.get(aviso.portal, aviso.portal),
+        "link": aviso.url,
+        "veredicto": ev.veredicto,
+        "prioridad": ev.prioridad,
+        "zona_tipo": ev.zona_tipo,
+        "orden_area": orden_area.get(ev.area, 9),
+        "fecha": aviso.fecha_publicacion,
+        "evaluado": ahora.isoformat(timespec="seconds"),
+    }

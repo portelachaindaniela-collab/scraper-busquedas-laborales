@@ -37,6 +37,8 @@ class Aviso:
     url: str
     descripcion: Optional[str]
     capturado: str = ""               # ISO 8601, lo completa el orquestador
+    responsabilidades: Optional[str] = None  # si el portal las trae separadas (Get on Board)
+    requisitos: Optional[str] = None
 
     @property
     def id(self) -> str:

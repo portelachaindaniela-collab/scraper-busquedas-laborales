@@ -1,0 +1,129 @@
+# ═════════════════════════════════════════════════════════════
+#  Reglas genéricas del evaluador (se publican: no hay datos personales acá).
+#  Tus datos (herramientas, años, zonas, CVs) van en el perfil,
+#  que NO se sube al repo: ver config/perfil.ejemplo.yml.
+#
+#  Son expresiones regulares que se buscan sobre el texto en minúsculas
+#  y SIN acentos ("comunicación" -> "comunicacion"). Escribilas así.
+# ═════════════════════════════════════════════════════════════
+
+# ── Venta: si aparece en las RESPONSABILIDADES (o en el título), NO VA ──
+venta:
+  - '\bprospect(ar|a|o|ando|ion|ing)\b'
+  - '\bcapta(r|cion|ndo)\s+(de\s+)?(nuev[oa]s\s+)?(clientes|sponsors|patrocinadores|cuentas|socios|anunciantes|empresas|comercios|marcas|alumnos|afiliados)'
+  - '\bgenera(r|cion)\s+(de\s+)?(nuevas\s+)?oportunidades(\s+(comerciales|de\s+negocio|de\s+venta))?'
+  - '\b(cerrar|cierre\s+de|concretar)\s+(ventas|acuerdos|negocios|deals|contratos|operaciones)'
+  - '\bnegocia(r|cion|ciones)\s+(con\s+)?(clientes|sponsors|patrocinadores|anunciantes|marcas|comerciales?)\b'
+  - '\b(appointment\s+)?setter\b'
+  - '\bcloser\b'
+  - '\b(bdr|sdr)\b'
+  - '\baccount\s+executive\b'
+  - '\b(business|sales)\s+development\b'
+  - '\b(ejecutiv[oa]|asesor[a]?|representante|agente)\s+(de\s+)?(ventas|comercial)'
+  - '\bvendedor[a]?\b'
+  - '\b(te\s+gusta|salir\s+a|vas\s+a)\s+vender\b'
+  - '\bvender\s+(productos|servicios|espacios|publicidad|pautas?|sponsoreos?|planes|seguros|membresias|cursos)'
+  - '\bobjetivos\s+de\s+ventas?\b'
+  - '\b(cumplir|alcanzar)\s+(con\s+)?(los\s+)?objetivos\s+comerciales\b'
+  - '\b(realizar|gestion\s+de|gestionar|concretar)\s+(las\s+)?ventas\b'
+  - '\bventas?\s+de\s+(productos|servicios|planes|entradas|espacios|publicidad|membresias|cursos|seguros|propiedades|autos|vehiculos)\b'
+  - '\bcartera\s+de\s+clientes\b'
+  - '\bcold\s+(call|calling|email|outreach)'
+  - '\bventa\s+(consultiva|telefonica|directa|b2b)'
+  - '\bcomision(es)?\s+(por|sobre)\s+ventas?\b'
+  - '\bproductor[a]?\s+(asesor[a]?\s+)?de\s+seguros\b'
+
+# Títulos que ya dicen que el puesto es comercial.
+venta_titulo:
+  - '\b(ventas|sales|comercial|vendedor[a]?|telemarketer|televenta|bdr|sdr|closer|setter)\b'
+  - '\baccount\s+(executive|manager)\b'
+  - '\b(business|desarrollo\s+de)\s+(development|negocios?)\b'
+
+# ── Community manager / social media como PUESTO PRINCIPAL: NO VA ──
+# Se mira el título: si lo primero que nombra es redes y no marketing/comunicación, es CM.
+cm_titulo: '\b(community\s*manager|social\s*media|cm|redes\s+sociales|redes|rrss)\b'
+otros_roles_titulo: '\b(marketing|mkt|comunicacion|comunicaciones|contenidos?|content|prensa|eventos?|datos|data|produccion|productor[a]?|periodis\w*|editor[a]?|analista|operaciones|ia|automatizacion|producto|brand|marca)\b'
+# palabras de "analista de redes" que no cuentan como otro rol
+genericos_titulo: '\b(analista|asistente|coordinador[a]?|responsable|encargad[oa]|especialista|lider|jr|sr|ssr|semi\s*senior|junior|senior|de|y|e)\b'
+
+# ── Cámara / vlog: NO VA (salvo que se trate de avatares de IA) ──
+camara:
+  - '\b(frente|delante)\s+(a|de)\s+(la\s+)?camara'
+  - '\b(salir|aparecer|hablar|presentar(te|se)?|mostrarte|desenvolverte|desenvolverse|comodidad|comod[oa])\s+(en|a|frente\s+a|ante)\s+(la\s+)?camara'
+  - '\bon[\s-]?camera\b'
+  - '\bin\s+front\s+of\s+(the\s+|a\s+)?camera'
+  - '\bvlog'
+  - '\bgrabar(te|se)\b'
+  - '\bque\s+te\s+grabes\b'
+  - '\b(cara|rostro)\s+(visible|de\s+la\s+marca)'
+  - '\bser\s+la\s+cara\b'
+  - '\bface\s+of\s+the\s+brand\b'
+  - '\b(tiktoker|youtuber|influencer\s+de\s+la\s+marca)\b'
+camara_titulo: '\b(conductor[a]?\s+(de\s+)?(tv|television|radio|programa|streaming)|presentador[a]?|host|talento\s+on\s+camera|ugc)\b'
+excepcion_camara: 'avatar'
+
+# ── Puestos de otro rubro (llegan por búsquedas amplias como "producción" o "deportes") ──
+puestos_ajenos:
+  - '\boperari[oa]s?\b'
+  - '\b(chofer|repartidor[a]?|cadete|motoquero)\b'
+  - '\b(cajer[oa]|repositor[a]?|mozo|moza|camarer[oa]|cociner[oa]|bachero|ayudante\s+de\s+cocina|barista|bartender)\b'
+  - '\b(limpieza|maestranza|vigilador[a]?|seguridad\s+fisica|porter[oa])\b'
+  - '\b(enfermer[oa]|medic[oa]|odontolog\w*|kinesiolog\w*|psicolog[oa]|nutricionista|farmaceutic[oa]|veterinari[oa])\b'
+  - '\b(docente|profesor[a]?|maestr[oa]|entrenador[a]?|preparador[a]?\s+fisic[oa]|personal\s+trainer|instructor[a]?|guardavidas|arbitro)\b'
+  - '\b(desarrollador[a]?|developer|programador[a]?|devops|backend|frontend|full\s*stack|software\s+engineer|ingenier[oa])\b'
+  - '\b(contador[a]?|liquidador[a]?\s+de\s+sueldos|auditor[a]?|tesorer[oa]|abogad[oa])\b'
+  - '\b(arquitect[oa]|electricista|mecanic[oa]|soldador[a]?|tornero|plomero|pintor[a]?|albanil|peon)\b'
+  - '\b(deposito|autoelevadorista|picking|clarkista|estibador)\b'
+  - '\b(panader\w*|pasteler\w*|reposter\w*|franquer[oa]|gastronomic\w*|chef|cocina|carnicer\w*|heladeri\w*|pizzer\w*)\b'
+  - '\b(redes\s+y\s+(tele)?comunicaciones|telecomunicaciones|networking|soporte\s+tecnico|help\s*desk|mesa\s+de\s+ayuda|sysadmin|infraestructura\s+it|ciberseguridad)\b'
+  - '\b(mantenimiento|balancin\w*|prensas|matriceri\w*|troquel\w*|infraestructura|soporte)\b'
+  - '\b(rrhh|recursos\s+humanos|talent\s+acquisition|reclutador[a]?|seleccion\s+de\s+personal|capacitacion\s+y\s+desarrollo)\b'
+  - '\b(sub)?encargad[oa]\s+de\s+(local|tienda|sucursal|salon|barra|sector|caja|deposito|turno)\b'
+  - '\b(barra|barman|bartender|salon\s+de\s+fiestas|hoteler\w*|cadena\s+hotelera)\b'
+  - '\b(bioquimic\w*|laboratorista|tecnic[oa]\s+de\s+laboratorio|quimic[oa])\b'
+  - '\b(disenador[a]?|designer|ilustrador[a]?|motion\s+graphics?)\b'
+# "Producción" industrial (fábrica, planta, agro) en lugar de audiovisual/contenidos.
+produccion_titulo: '\b(produccion|productor[a]?|production)\b'
+# Si el título dice "producción" y el aviso NO habla de nada audiovisual/contenidos/eventos: NO VA.
+produccion_industrial: '\b(planta|industrial|manufactura|linea\s+de\s+produccion|fabrica|operari[oa]s?|turnos?\s+rotativos?|maquinaria|agro\w*|agricol\w*|cultivos?|ganader\w*|alimenticia|mantenimiento|mrp|supply\s+chain|abastecimiento)\b'
+produccion_audiovisual: '\b(audiovisual|contenidos?|tv|television|video|eventos?|radio|streaming|periodistic\w*|medios|fotograf\w*|cine|transmision\w*|podcast|editorial|creativ\w*|campanas?)\b'
+
+# ── Excluyentes ──
+# Una línea es EXCLUYENTE si tiene alguna de estas marcas (y no dice "no excluyente").
+marca_excluyente: '(\bexcluyente|\bindispensable|\bimprescindible|\bobligatori[oa]|\bmust[\s-]have\b|\brequired\b|\bes\s+requisito\b)'
+marca_no_excluyente: '(\bno\s+(es\s+)?excluyente|excluyente\s*:\s*no\b|\bdeseable|\bvalora\w*|\bvaloramos\b|\bse\s+valorara\b|\bes\s+un\s+plus\b|\bplus\b|\bdiferencial|\bpreferentemente|\bnice[\s-]to[\s-]have|\bbonus\b|\bsuma(ra|ria)?\b|\bno\s+es\s+(necesario|requisito|indispensable)|\bno\s+requerid[oa])'
+
+titulo_linea: '\b(titulo|titulad[oa]|graduad[oa]|egresad[oa]|recibid[oa]|licenciad[oa]|licenciatura|carrera|estudios|formacion|ingenier[oa]|ingenieria|contador[a]?|tecnicatura|degree|bachelor)\b'
+titulo_universitario: '\b(universitari[oa]|de\s+grado|licenciad[oa]|licenciatura|degree|bachelor)\b'
+titulo_completo: '\b(complet[oa]|graduad[oa]|recibid[oa]|egresad[oa]|titulad[oa]|licenciad[oa]|titulo)\b'
+titulo_acepta_en_curso: '\b(estudiante|en\s+curso|avanzad[oa]|cursando|ultimo\s+ano|o\s+carrera\s+en\s+curso)\b'
+
+anios_experiencia:
+  - '(\d{1,2})\s*\+?\s*(?:a\s*\d{1,2}\s*)?(?:anos|years)\s+(?:o\s+mas\s+)?(?:de\s+|of\s+)?(?:experiencia|exp\b|experience)'
+  - '(?:experiencia|experience)\s+(?:minima\s+|comprobable\s+|laboral\s+)?(?:de\s+|of\s+)?(?:al\s+menos\s+|mas\s+de\s+|at\s+least\s+)?(\d{1,2})\s*\+?\s*(?:anos|years)'
+# Frases sobre la empresa ("contamos con 30 años de experiencia"): no son requisitos.
+contexto_empresa: '\b(contamos|somos|nuestra|nuestro|empresa\s+con|compania|fundad\w*|desde\s+\d{4}|lider(es)?\s+en|trayectoria\s+de)\b'
+contexto_liderazgo: '\b(gerente|gerencia|jefe|jefa|jefatura|lider|liderazgo|liderando|equipos?\s+a\s+cargo|personal\s+a\s+cargo|management|head|director[a]?|direccion|people\s+lead)\b'
+
+edad:
+  - 'edad\s*[:\-]?\s*(?:entre\s+|de\s+)?(\d{2})\s*(?:a|y|-|hasta)\s*(\d{2})'
+  - '(?:entre|de)\s+(\d{2})\s*(?:a|y|-)\s*(\d{2})\s*anos\s+de\s+edad'
+  - '(?:hasta|menor\s+de|no\s+mayor\s+de)\s+(\d{2})\s*anos(?:\s+de\s+edad)?'
+
+ingles: '\b(ingles|english)\b'
+ingles_niveles:   # orden de menor a mayor; "intermedio" se compara contra tu nivel del perfil
+  basico: '\b(basico|basic|a1|a2|elemental)\b'
+  intermedio: '\b(intermedio|intermediate|b1|conversacional)\b'
+  intermedio_alto: '\b(intermedio[\s-]+avanzado|upper[\s-]+intermediate|b2|muy\s+bueno)\b'
+  avanzado: '\b(avanzado|advanced|fluido|fluent|fluency|c1|c2|bilingue|bilingual|nativo|native|proficient)\b'
+
+# Requisitos "duros" que no se pueden chequear contra el perfil: quedan como hueco a revisar.
+otros_duros: '\bresid\w*|\bvivir\s+en\b|\bdomicilio\b|\b(licencia|registro)\s+de\s+conducir|\bmovilidad\s+propia|\b(auto|vehiculo)\s+propio|\bmonotribut\w*|\bfacturar\b|\bmatricula\w*'
+
+# ── Secciones del aviso ──
+encabezados:
+  responsabilidades: ['responsabilidades', 'principales responsabilidades', 'tareas', 'principales tareas', 'funciones', 'tus funciones', 'que vas a hacer', 'que haras', 'tu dia a dia', 'tus desafios', 'desafios', 'tu rol', 'el rol', 'sobre el rol', 'actividades', 'mision del puesto', 'objetivo del puesto', 'descripcion del puesto', 'responsibilities', 'key responsibilities', 'your responsibilities', 'what you will do', "what you'll do", "what you'll be doing", 'day to day', 'in this role', 'the role', 'your role', 'role overview']
+  requisitos: ['requisitos', 'requisitos excluyentes', 'requisitos deseables', 'requerimientos', 'perfil', 'perfil buscado', 'que buscamos', 'buscamos', 'te buscamos', 'que necesitamos', 'que esperamos', 'que esperamos de vos', 'conocimientos', 'experiencia requerida', 'se valorara', 'valoraremos', 'deseable', 'deseables', 'plus', 'requirements', 'qualifications', 'what you bring', "what we're looking for", "what you'll need", 'what you need', 'about you', 'who you are', 'you have', 'skills', 'required skills', 'preferred qualifications', 'nice to have', 'bonus points', 'must have']
+  otro: ['beneficios', 'ofrecemos', 'que ofrecemos', 'te ofrecemos', 'sobre nosotros', 'quienes somos', 'la empresa', 'acerca de', 'benefits', 'about us', 'perks', 'what we offer', 'why join us', 'compensation', 'condiciones', 'condiciones laborales', 'modalidad', 'horario', 'lugar de trabajo', 'zona de trabajo']
+
+remoto_fuerte: '\b(100\s*%?\s*remot[oa]|totalmente\s+remot[oa]|completamente\s+remot[oa]|full[\s-]?remote|fully\s+remote|100\s*%\s*remote|trabajo\s+remoto|modalidad\s+remota|home\s+office\s+100|work\s+from\s+anywhere|desde\s+cualquier\s+lugar)\b'
