@@ -35,6 +35,8 @@ def main() -> None:
         e.alertas = al.calcular(a, e)
         pares.append((a, e))
     log: dict = {}
+    diagnostico = _modelos_disponibles()
+    print(f"Modelos Flash disponibles con esta key: {diagnostico}")
     evaluador_ia.revisar(pares, perfil, log)
 
     resultado, bien = [], 0
@@ -44,9 +46,20 @@ def main() -> None:
         resultado.append({"caso": c["caso"], "esperado": c["esperado"], "obtenido": e.veredicto,
                           "semaforo": e.semaforo, "ok": ok})
         print(f"{'OK   ' if ok else 'FALLA'} {c['esperado']:5} -> {e.veredicto:5} {e.semaforo:8} | {c['caso']}\n        {e.motivo}\n        alertas: {e.alertas}")
-    resumen = {"aciertos": bien, "casos": len(casos), "ia": log, "detalle": resultado}
+    resumen = {"aciertos": bien, "casos": len(casos), "ia": log, "modelos_flash_disponibles": diagnostico,
+               "detalle": resultado}
     (DATA / "prueba_ia.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n{bien}/{len(casos)} casos bien · revisión IA: {log}")
+
+
+def _modelos_disponibles() -> list[str] | str:
+    """Modelos 'flash' que ve esta key (sólo nombres, para diagnosticar)."""
+    try:
+        cliente = evaluador_ia._cliente_gemini()
+        nombres = [m.name.split("/")[-1] for m in cliente.models.list()]
+        return sorted(n for n in nombres if "flash" in n)
+    except Exception as e:  # noqa: BLE001
+        return f"no se pudo listar: {type(e).__name__}: {str(e)[:200]}"
 
 
 if __name__ == "__main__":

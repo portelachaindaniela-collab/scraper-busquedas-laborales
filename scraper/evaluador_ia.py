@@ -209,9 +209,10 @@ def _pedir(cliente, modelo: str, system: str, texto: str) -> tuple[dict | str, t
     except errors.APIError as e:
         if getattr(e, "code", None) == 429:
             raise Limite(_espera_429(e)) from None
-        return f"error {getattr(e, 'code', '')}".strip(), (0, 0)
+        msg = re.sub(r"\s+", " ", str(getattr(e, "message", "") or e))[:200]
+        return f"error {getattr(e, 'code', '')} {getattr(e, 'status', '') or ''}: {msg}".strip(), (0, 0)
     except Exception as e:  # noqa: BLE001 - red, timeout: queda sin revisión
-        return f"error: {type(e).__name__}", (0, 0)
+        return f"error {type(e).__name__}: {re.sub(r'\s+', ' ', str(e))[:200]}", (0, 0)
 
     u = getattr(r, "usage_metadata", None)
     uso = ((getattr(u, "prompt_token_count", 0) or 0),
@@ -285,8 +286,11 @@ def revisar(pares: list[tuple[Aviso, Evaluacion]], perfil: dict, log: dict, clie
         log["tokens_entrada"] += uso[0]
         log["tokens_salida"] += uso[1]
         if not isinstance(res, dict):
-            _sin_revision(ev, res)
+            _sin_revision(ev, res.split(":")[0])          # en la hoja, sólo el tipo de falla
             log["sin_revision"] += 1
+            errores = log.setdefault("errores", [])
+            if res not in errores and len(errores) < 3:
+                errores.append(res)                        # el detalle, para diagnosticar
             continue
         log["revisados"] += 1
         _sumar_alertas(ev, res.get("alertas") or [])
