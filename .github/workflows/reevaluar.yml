@@ -29,7 +29,7 @@ jobs:
           SHEETS_WEBAPP_TOKEN: ${{ secrets.SHEETS_WEBAPP_TOKEN }}
           SHEETS_WEBAPP_WEB_TOKEN: ${{ secrets.SHEETS_WEBAPP_WEB_TOKEN }}
           RADAR_WEB_PASSWORD: ${{ secrets.RADAR_WEB_PASSWORD }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}           # revisión IA, nivel gratis
         run: python -u -m scraper.reevaluar
       - name: Guardar resultados
         run: |

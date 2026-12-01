@@ -61,7 +61,7 @@ Semáforo de la planilla: **VERDE** (va y cumple todo), **AMARILLO** (va con hue
 | `SHEETS_WEBAPP_URL` | URL de la aplicación web de Apps Script de tu planilla (termina en `/exec`) | no: sin ella no se escribe la planilla |
 | `SHEETS_WEBAPP_TOKEN` | clave larga inventada por vos; la misma va en la propiedad `RADAR_TOKEN` del script | no: sin ella no se escribe la planilla |
 | `RADAR_WEB_PASSWORD` | contraseña para ver el análisis en la web (se usa para cifrarlo) | no: sin ella la web muestra sólo lo básico |
-| `ANTHROPIC_API_KEY` | segunda opinión con Claude Haiku (pago, ~US$0,06 por corrida) | no: además está apagado en el perfil (`ia.activada: false`) |
+| `GEMINI_API_KEY` | segundo filtro con Gemini, nivel gratis (sin facturación) | no: sin ella los avisos que pasan las reglas quedan AMARILLO "Sin revisión IA" |
 
 ### Web con análisis cifrado
 
@@ -94,21 +94,25 @@ RADAR_WEB_PASSWORD=una-clave python -m scraper.web_prueba salida/evaluaciones.js
 python -m http.server 8000 --directory /tmp/web
 ```
 
-### Segundo filtro con IA (Claude Haiku)
+### Segundo filtro con IA (Gemini, nivel gratis)
 
-Los avisos que las reglas dejan en VERDE o AMARILLO se mandan a Claude Haiku con la
-descripción **completa** y el perfil. Chequea en orden: edad, título excluyente (sin "o
+Los avisos que las reglas dejan en VERDE o AMARILLO se mandan a Gemini (`gemini-3.8-flash`,
+nivel gratis) con la descripción **completa** y un perfil **anónimo** (sin nombre, mail,
+teléfono, dirección ni empresas: sólo `ia.resumen_anonimo` y campos como edad o años). Chequea en orden: edad, título excluyente (sin "o
 afines"), años de experiencia, community manager como tarea principal, ventas, cámara y
 rubro; el inglés y la distancia no descartan. Resultado:
 
-| Reglas | Haiku | Final |
+| Reglas | Gemini | Final |
 |---|---|---|
 | VERDE | VA | **VERDE** |
 | AMARILLO | VA | AMARILLO |
 | cualquiera | NO VA | **NEGRO** (motivo "Revisión IA: …") |
-| cualquiera | falla / se corta / sin key / tope | AMARILLO ("Sin revisión IA") |
+| cualquiera | falla / se corta / 429 / sin key / tope | AMARILLO ("Sin revisión IA") |
 
-Se prende con el secret `ANTHROPIC_API_KEY`. Tope: `ia.max_avisos_por_corrida` del perfil.
+Se prende con el secret `GEMINI_API_KEY` (nivel gratis, sin facturación). Un pedido a la vez
+con `ia.pausa_segundos` de pausa; ante un 429 espera y reintenta una vez; con tres 429
+seguidos (cuota del día) el resto queda AMARILLO. Ojo: en el nivel gratis Google puede usar
+el contenido enviado para mejorar sus productos; por eso el perfil va anónimo.
 Workflows manuales: **probar-ia** (10 casos reales, `tests/casos_reales.json`) y
 **reevaluar** (vuelve a abrir y evaluar toda la hoja "Radar"; deja sólo cantidades en
 `data/reevaluacion.json`).

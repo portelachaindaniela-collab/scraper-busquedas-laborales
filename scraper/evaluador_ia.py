@@ -1,28 +1,30 @@
-"""Segundo filtro OBLIGATORIO con Claude Haiku, sobre los avisos que las reglas dejaron en VA.
+"""Segundo filtro OBLIGATORIO con Gemini (nivel GRATIS), sobre los avisos que las reglas dejaron en VA.
 
 - Sólo se mandan los que las reglas dejaron en VERDE o AMARILLO (los NEGRO no).
-- Haiku recibe la descripción COMPLETA del aviso y el perfil, y chequea en orden:
-  edad, título excluyente, años, community manager, ventas, cámara y rubro.
+- Gemini recibe la descripción COMPLETA del aviso y un perfil ANÓNIMO (sin nombre, mail,
+  teléfono ni dirección; sin nombres de empleadores) y chequea en orden: edad, título
+  excluyente, años, community manager, ventas, cámara y rubro.
 - Resultado final (ver Evaluacion.semaforo):
-    VERDE     sólo si las reglas dicen VERDE y Haiku dice VA
-    NEGRO     si Haiku dice NO VA (con su motivo)
-    AMARILLO  si las reglas dicen AMARILLO, o si Haiku falla / se corta / no hay key
-              ("Sin revisión IA"): nunca VERDE sin revisión.
-- Corre si existe el secret ANTHROPIC_API_KEY. Modelo, esfuerzo y tope por corrida en el
-  bloque `ia` del perfil.
-
-Costo con claude-haiku-5-5 ($0,10 / $0,50 por millón de tokens de entrada / salida):
-~2.400 tokens de entrada + ~800 de salida por aviso ≈ US$0,0006 -> 90 avisos ≈ US$0,06.
+    VERDE     sólo si las reglas dicen VERDE y Gemini dice VA
+    NEGRO     si Gemini dice NO VA (con su motivo)
+    AMARILLO  si las reglas dicen AMARILLO, o si Gemini falla / se corta / da límite (429) /
+              no hay key ("Sin revisión IA"): nunca VERDE sin revisión.
+- Nivel gratis: un pedido a la vez con pausa; ante un 429 espera y reintenta UNA vez; si se
+  repiten los 429 (cuota del día agotada) deja el resto sin revisión. Nunca usa facturación.
+- Key: secret GEMINI_API_KEY. Modelo: GEMINI_MODEL o `ia.modelo` del perfil, si no
+  "gemini-3.8-flash" (Flash estable más nuevo con nivel gratis según ai.google.dev, dic 2026).
 """
 from __future__ import annotations
 
 import json
 import os
-from concurrent.futures import ThreadPoolExecutor
+import re
+import time
 
 from .evaluador import NO_VA, VA, Evaluacion
 from .modelo import Aviso
 
+MODELO_POR_DEFECTO = "gemini-3.8-flash"
 SIN_REVISION = "Sin revisión IA"
 ALERTAS_IA = ["sueldo bajo", "contrato temporal", "fines de semana", "lejos"]
 
@@ -34,7 +36,6 @@ _ESQUEMA = {
         "alertas": {"type": "array", "items": {"type": "string", "enum": ALERTAS_IA}},
     },
     "required": ["veredicto", "motivo", "alertas"],
-    "additionalProperties": False,
 }
 
 _INSTRUCCIONES = """Sos una persona que lee avisos de trabajo COMPLETOS para decidir si le sirven a la candidata del perfil.
@@ -60,6 +61,7 @@ Veredicto binario: "VA" o "NO VA" (nunca "tal vez"). Chequeá en este orden y fr
 NO son motivo de descarte: el inglés (es sólo un hueco) ni la distancia (se puede mudar).
 No descartes por no haber tenido el cargo exacto si hizo el trabajo.
 
+Respondé SÓLO el JSON pedido.
 "motivo": una línea en español. Si es NO VA, decí cuál de los 7 chequeos falló y por qué.
 "alertas": las que correspondan, aunque el veredicto sea VA:
   "sueldo bajo" (el neto mensual estimado queda debajo del rango del perfil; bruto ≈ neto + 17%),
@@ -67,14 +69,45 @@ No descartes por no haber tenido el cargo exacto si hizo el trabajo.
   "fines de semana" (trabaja sábados o domingos),
   "lejos" (presencial o híbrido fuera de CABA y zona norte del GBA)."""
 
+# ───────────────────────────── privacidad ─────────────────────────────
+
+_MAIL = re.compile(r"[\w.+\-]+@[\w\-]+\.[\w.\-]+")
+_TELEFONO = re.compile(r"(?<!\d)(\+?\d[\d\s\-().]{7,}\d)(?!\d)")
+
+
+def _tel(m: re.Match) -> str:
+    s = m.group(0)
+    digitos = re.sub(r"\D", "", s)
+    if len(digitos) < 8 or re.fullmatch(r"\d{4}\s*[-–]\s*\d{4}", s.strip()):
+        return s                       # "2018-2021" es un rango de años, no un teléfono
+    return "[teléfono]"
+
+
+_ANIOS = re.compile(r"\b(?:19|20)\d{2}\s*[-–]\s*(?:19|20)\d{2}\b")
+
+
+def anonimizar(texto: str) -> str:
+    """Saca mails y teléfonos de un texto del perfil (por las dudas). Los rangos de años quedan."""
+    anios: list[str] = []
+    def guardar(m):
+        anios.append(m.group(0))
+        return f"\x00{len(anios) - 1}\x00"
+    t = _ANIOS.sub(guardar, _MAIL.sub("[mail]", texto or ""))
+    t = _TELEFONO.sub(_tel, t)
+    return re.sub(r"\x00(\d+)\x00", lambda m: anios[int(m.group(1))], t)
+
 
 def perfil_para_ia(perfil: dict) -> str:
-    """Texto del perfil para Haiku (sin las expresiones regulares del YAML)."""
+    """Perfil ANÓNIMO para la IA: edad, zona, experiencia, estudios, herramientas y criterios.
+
+    Nunca manda `resumen_perfil` (tiene nombres de empleadores); sólo `ia.resumen_anonimo`,
+    que se escribe sin nombre, mail, teléfono, dirección ni empresas."""
     ia = perfil.get("ia") or {}
     f = perfil.get("formacion") or {}
     al = perfil.get("alertas") or {}
     lineas = [
         f"Edad: {perfil.get('edad') or 'sin dato'} años.",
+        "Vive en: zona norte del GBA (Buenos Aires, Argentina); puede mudarse.",
         f"Experiencia total: ~{perfil.get('experiencia_anios')} años; liderando equipos: ~{perfil.get('liderazgo_anios')} años.",
         "Formación: " + ", ".join(x for x in (
             "terciario completo" if f.get("terciario_completo") else None,
@@ -85,15 +118,14 @@ def perfil_para_ia(perfil: dict) -> str:
         "Rango de sueldo NETO mensual: " + (
             f"${int(al['sueldo_neto_min']):,} a ${int(al['sueldo_neto_max']):,}".replace(",", ".")
             if al.get("sueldo_neto_min") and al.get("sueldo_neto_max") else "sin dato") + ".",
-        "Zona preferida: CABA y zona norte del GBA.",
-        "",
-        (ia.get("resumen_perfil") or "").strip(),
     ]
+    if ia.get("resumen_anonimo"):
+        lineas += ["", anonimizar(str(ia["resumen_anonimo"]).strip())]
     return "\n".join(lineas)
 
 
 def activo() -> bool:
-    return bool(os.environ.get("ANTHROPIC_API_KEY", "").strip())
+    return bool(os.environ.get("GEMINI_API_KEY", "").strip())
 
 
 def _texto_aviso(aviso: Aviso, ev: Evaluacion) -> str:
@@ -111,7 +143,7 @@ def _sin_revision(ev: Evaluacion, porque: str) -> None:
         ev.motivo = f"{ev.motivo} {SIN_REVISION} ({porque})."
 
 
-_TIPO_ALERTA = {   # alerta de Haiku -> prefijos de las alertas de reglas que ya la cubren
+_TIPO_ALERTA = {   # alerta de la IA -> prefijos de las alertas de reglas que ya la cubren
     "sueldo bajo": ("Sueldo bajo",),
     "contrato temporal": ("Temporario",),
     "fines de semana": ("Fines de semana",),
@@ -126,62 +158,132 @@ def _sumar_alertas(ev: Evaluacion, alertas_ia: list[str]) -> None:
         if a in _TIPO_ALERTA and not any(x.startswith(_TIPO_ALERTA[a]) for x in ev.alertas):
             ev.alertas.append(_TEXTO_ALERTA[a])
 
+# ───────────────────────────── Gemini ─────────────────────────────
 
-def revisar(pares: list[tuple[Aviso, Evaluacion]], perfil: dict, log: dict, cliente=None) -> None:
+
+class Limite(Exception):
+    """429 del nivel gratis. `espera` = segundos sugeridos por Google (si los dio)."""
+    def __init__(self, espera: float | None = None):
+        super().__init__("429")
+        self.espera = espera
+
+
+def _cliente_gemini():
+    from google import genai               # import tardío: sólo si hay key
+    from google.genai import types
+    return genai.Client(
+        api_key=os.environ["GEMINI_API_KEY"].strip(),
+        # sin reintentos automáticos: el reintento (uno solo) lo maneja este módulo
+        http_options=types.HttpOptions(timeout=90_000, retry_options=types.HttpRetryOptions(attempts=1)),
+    )
+
+
+def _espera_429(err) -> float | None:
+    """Lee el retryDelay ("30s") del error 429, si viene."""
+    try:
+        detalles = (getattr(err, "details", None) or {}).get("error", {}).get("details", [])
+    except AttributeError:
+        detalles = []
+    for d in detalles or []:
+        m = re.match(r"^(\d+(?:\.\d+)?)s$", str(d.get("retryDelay", "")))
+        if m:
+            return float(m.group(1))
+    return None
+
+
+def _pedir(cliente, modelo: str, system: str, texto: str) -> tuple[dict | str, tuple[int, int]]:
+    """Un pedido a Gemini. Devuelve (dict con la respuesta | motivo de falla, (tokens_in, tokens_out)).
+    Lanza Limite ante un 429."""
+    from google.genai import errors, types
+    try:
+        r = cliente.models.generate_content(
+            model=modelo,
+            contents=texto,
+            config=types.GenerateContentConfig(
+                system_instruction=system,
+                response_mime_type="application/json",
+                response_json_schema=_ESQUEMA,
+                max_output_tokens=8192,
+            ),
+        )
+    except errors.APIError as e:
+        if getattr(e, "code", None) == 429:
+            raise Limite(_espera_429(e)) from None
+        return f"error {getattr(e, 'code', '')}".strip(), (0, 0)
+    except Exception as e:  # noqa: BLE001 - red, timeout: queda sin revisión
+        return f"error: {type(e).__name__}", (0, 0)
+
+    u = getattr(r, "usage_metadata", None)
+    uso = ((getattr(u, "prompt_token_count", 0) or 0),
+           (getattr(u, "candidates_token_count", 0) or 0) + (getattr(u, "thoughts_token_count", 0) or 0))
+    cand = (getattr(r, "candidates", None) or [None])[0]
+    fin = str(getattr(cand, "finish_reason", "") or "")
+    if "MAX_TOKENS" in fin:
+        return "respuesta cortada", uso
+    if fin and "STOP" not in fin and "FINISH_REASON_UNSPECIFIED" not in fin:
+        return f"sin respuesta ({fin.split('.')[-1]})", uso
+    try:
+        data = json.loads(r.text or "")
+        if not isinstance(data, dict) or data.get("veredicto") not in (VA, NO_VA):
+            raise ValueError
+    except (ValueError, TypeError):
+        return "respuesta ilegible", uso
+    return data, uso
+
+
+def revisar(pares: list[tuple[Aviso, Evaluacion]], perfil: dict, log: dict, cliente=None, dormir=time.sleep) -> None:
     """Revisa in-place los avisos que las reglas dejaron en VA. Siempre deja un resultado en cada uno."""
     candidatos = [(a, e) for a, e in pares if e.veredicto == VA]
     log.update({"candidatos": len(candidatos), "revisados": 0, "va": 0, "no_va": 0, "sin_revision": 0,
-                "tokens_entrada": 0, "tokens_salida": 0})
+                "limites_429": 0, "tokens_entrada": 0, "tokens_salida": 0, "costo_usd": 0})
     if not candidatos:
         return
     if cliente is None and not activo():
         for _, e in candidatos:
-            _sin_revision(e, "falta ANTHROPIC_API_KEY")
+            _sin_revision(e, "falta GEMINI_API_KEY")
         log["sin_revision"] = len(candidatos)
-        log["estado"] = "sin key: todos quedan AMARILLO"
+        log["estado"] = "sin key: los VA quedan AMARILLO"
         return
 
     ia = perfil.get("ia") or {}
-    modelo = ia.get("modelo") or "claude-haiku-5-5"
-    esfuerzo = ia.get("esfuerzo") or "medium"
+    modelo = os.environ.get("GEMINI_MODEL", "").strip() or ia.get("modelo") or MODELO_POR_DEFECTO
+    if not str(modelo).startswith("gemini"):
+        modelo = MODELO_POR_DEFECTO          # un "claude-…" viejo en el perfil no aplica
     tope = int(ia.get("max_avisos_por_corrida") or 100)
+    pausa = float(ia.get("pausa_segundos", 7))
     if cliente is None:
-        import anthropic  # import tardío: sólo si hay key
-        cliente = anthropic.Anthropic(timeout=90.0, max_retries=2)
-    system = _INSTRUCCIONES + "\n\nPERFIL DE LA CANDIDATA:\n" + perfil_para_ia(perfil)
+        cliente = _cliente_gemini()
+    system = _INSTRUCCIONES + "\n\nPERFIL (anónimo) DE LA CANDIDATA:\n" + perfil_para_ia(perfil)
 
-    def una(par):
-        aviso, ev = par
+    seguidos_429 = 0
+    for n, (aviso, ev) in enumerate(candidatos):
+        if n >= tope:
+            _sin_revision(ev, f"superó el tope de {tope} avisos por corrida")
+            log["sin_revision"] += 1
+            continue
+        if seguidos_429 >= 3:
+            _sin_revision(ev, "límite del nivel gratis (429)")
+            log["sin_revision"] += 1
+            continue
+        if n:
+            dormir(pausa)
+        texto = _texto_aviso(aviso, ev)
         try:
-            r = cliente.messages.create(
-                model=modelo,
-                max_tokens=4000,
-                output_config={"effort": esfuerzo, "format": {"type": "json_schema", "schema": _ESQUEMA}},
-                system=system,
-                messages=[{"role": "user", "content": _texto_aviso(aviso, ev)}],
-            )
-        except Exception as e:  # noqa: BLE001 - red, límites, etc.: queda sin revisión
-            return par, None, f"error: {type(e).__name__}"
-        uso = (getattr(r.usage, "input_tokens", 0) or 0, getattr(r.usage, "output_tokens", 0) or 0)
-        if r.stop_reason == "max_tokens":
-            return par, uso, "respuesta cortada"
-        if r.stop_reason == "refusal":
-            return par, uso, "el modelo no respondió"
-        try:
-            data = json.loads(next(b.text for b in r.content if b.type == "text"))
-            if data.get("veredicto") not in (VA, NO_VA):
-                raise ValueError
-        except (StopIteration, ValueError, TypeError):
-            return par, uso, "respuesta ilegible"
-        return par, uso, data
-
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        resultados = list(pool.map(una, candidatos[:tope]))
-
-    for (aviso, ev), uso, res in resultados:
-        if uso:
-            log["tokens_entrada"] += uso[0]
-            log["tokens_salida"] += uso[1]
+            res, uso = _pedir(cliente, modelo, system, texto)
+        except Limite as l1:
+            log["limites_429"] += 1
+            dormir(min(max(l1.espera or 60, 5), 90))          # esperar y reintentar UNA vez
+            try:
+                res, uso = _pedir(cliente, modelo, system, texto)
+            except Limite:
+                log["limites_429"] += 1
+                seguidos_429 += 1
+                _sin_revision(ev, "límite del nivel gratis (429)")
+                log["sin_revision"] += 1
+                continue
+        seguidos_429 = 0
+        log["tokens_entrada"] += uso[0]
+        log["tokens_salida"] += uso[1]
         if not isinstance(res, dict):
             _sin_revision(ev, res)
             log["sin_revision"] += 1
@@ -191,15 +293,10 @@ def revisar(pares: list[tuple[Aviso, Evaluacion]], perfil: dict, log: dict, clie
         if res["veredicto"] == NO_VA:
             log["no_va"] += 1
             ev.veredicto, ev.cv, ev.huecos, ev.huecos_detalle = NO_VA, None, [], []
-            ev.motivo = "Revisión IA: " + (res.get("motivo") or "no va").strip()
+            ev.motivo = "Revisión IA: " + (str(res.get("motivo") or "no va")).strip()
             ev.revision_ia = NO_VA
         else:
             log["va"] += 1
             ev.revision_ia = VA
         ev.revisado_por = f"reglas + {modelo}"
-    for _, ev in candidatos[tope:]:
-        _sin_revision(ev, f"superó el tope de {tope} avisos por corrida")
-        log["sin_revision"] += 1
-
     log["modelo"] = modelo
-    log["costo_usd_aprox"] = round(log["tokens_entrada"] * 0.10 / 1e6 + log["tokens_salida"] * 0.50 / 1e6, 4)

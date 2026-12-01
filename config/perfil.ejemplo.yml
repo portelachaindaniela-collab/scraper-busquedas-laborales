@@ -91,12 +91,14 @@ experiencia_por_cv:
 # Orden dentro de cada zona: marketing digital/contenidos primero, prensa/medios al final.
 orden_area: {Marketing: 0, IA: 1, Datos: 2, Operativo: 3, Medios: 4}
 
-# Segundo filtro OBLIGATORIO con Claude Haiku sobre los avisos que las reglas dejan en VA.
-# Corre cuando existe el secret ANTHROPIC_API_KEY en GitHub (sin él, los VA quedan AMARILLO
-# con "Sin revisión IA": nunca VERDE). Costo aprox.: US$0,0006 por aviso revisado.
+# Segundo filtro OBLIGATORIO con Gemini (nivel gratis) sobre los avisos que las reglas dejan en VA.
+# Corre cuando existe el secret GEMINI_API_KEY (sin él, los VA quedan AMARILLO "Sin revisión IA").
+# A Gemini SÓLO le llega un perfil anónimo: edad, años, formación, herramientas, sueldo + resumen_anonimo.
 ia:
-  esfuerzo: medium            # low | medium | high (más alto = más preciso y un poco más caro)
-  modelo: claude-haiku-5-5
+  modelo: gemini-3.8-flash
   max_avisos_por_corrida: 100
+  pausa_segundos: 7
+  resumen_anonimo: |
+    (Tu experiencia y estudios SIN tu nombre, mail, teléfono, dirección ni nombres de empresas.)
   resumen_perfil: |
     (Resumen de tu perfil para la IA: formación, experiencia, herramientas que tenés y que no, idiomas.)

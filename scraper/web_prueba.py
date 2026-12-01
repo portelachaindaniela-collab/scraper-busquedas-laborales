@@ -47,7 +47,7 @@ def main(argv: list[str]) -> None:
         e.alertas = al.calcular(a, e)
         pares.append((a, e))
     from . import evaluador_ia
-    evaluador_ia.revisar(pares, perfil, {})   # sin ANTHROPIC_API_KEY: los VA quedan AMARILLO
+    evaluador_ia.revisar(pares, perfil, {})   # sin GEMINI_API_KEY: los VA quedan AMARILLO
 
     publicos = [registro_web(a, e, orden, ahora) for a, e in pares]
     publicos.sort(key=lambda r: (r["veredicto"] != VA, r["prioridad"], r["orden_area"], -(_ts(r["fecha"]))))

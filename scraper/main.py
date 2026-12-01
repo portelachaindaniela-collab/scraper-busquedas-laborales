@@ -9,7 +9,7 @@ Flujo de cada corrida:
   4. LinkedIn trae el listado sin descripción: abre cada aviso (con pausas y tope).
      Lo que no se llega a abrir queda en data/pendientes.json para la próxima.
   5. Evalúa cada aviso COMPLETO con las reglas -> VA / NO VA, motivo, huecos, CV.
-     (Opcional, apagado: segunda opinión de Claude Haiku para los que VAN.)
+     Segundo filtro obligatorio con Gemini (nivel gratis) sobre los que VAN.
   6. Escribe:
      - hoja "Radar" de Google Sheets (detalle completo; privado)
      - salida/radar.csv (detalle completo; local, no se sube)
@@ -234,7 +234,7 @@ def main(argv: list[str] | None = None) -> None:
     alertas = Alertas(reglas, perfil)
     for a, e in pares:
         e.alertas = alertas.calcular(a, e)
-    # Segundo filtro obligatorio con Haiku sobre los VERDE/AMARILLO (sin key: quedan AMARILLO).
+    # Segundo filtro obligatorio con Gemini sobre los VERDE/AMARILLO (sin key: quedan AMARILLO).
     ia_log: dict = {}
     evaluador_ia.revisar(pares, perfil, ia_log)
     corrida["ia"] = ia_log

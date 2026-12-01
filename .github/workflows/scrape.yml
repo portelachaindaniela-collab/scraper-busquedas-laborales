@@ -29,8 +29,8 @@ jobs:
           SHEETS_WEBAPP_URL: ${{ secrets.SHEETS_WEBAPP_URL }}       # opcional: planilla (si falta, no se escribe)
           SHEETS_WEBAPP_TOKEN: ${{ secrets.SHEETS_WEBAPP_TOKEN }}   # opcional: planilla
           SHEETS_WEBAPP_WEB_TOKEN: ${{ secrets.SHEETS_WEBAPP_WEB_TOKEN }}  # opcional: token limitado para la web (visto/estado)
-          RADAR_WEB_PASSWORD: ${{ secrets.RADAR_WEB_PASSWORD }}     # opcional: detalle cifrado en la web
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}                    # opcional: Haiku (apagado en el perfil)
+          RADAR_WEB_PASSWORD: ${{ secrets.RADAR_WEB_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}           # revisión IA, nivel gratis     # opcional: detalle cifrado en la web
         run: python -u -m scraper.main
       - name: Guardar resultados
         run: |

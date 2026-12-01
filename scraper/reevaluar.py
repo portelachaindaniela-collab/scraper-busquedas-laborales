@@ -1,17 +1,17 @@
-"""Re-evalúa la hoja "Radar" entera con las reglas actuales + la revisión de Haiku.
+"""Re-evalúa la hoja "Radar" entera con las reglas actuales + la revisión con Gemini (gratis).
 
     python -m scraper.reevaluar
 
 1. Lee todas las filas de "Radar" (Apps Script, acción "listar", token completo).
 2. Vuelve a abrir cada aviso por su link (si ya no está publicado, la fila queda igual).
-3. Reglas + alertas + revisión con Haiku (sólo los que las reglas dejan en VA).
+3. Reglas + alertas + revisión con Gemini (sólo los que las reglas dejan en VA).
 4. Actualiza Semaforo / Por que / CV (y Estado sólo si seguía en "Va - postular…" o
    "Descartado") con la acción "actualizar". Nunca toca Visto, Postulada, RECHAZADA ni entrevista.
 5. Actualiza la web (veredicto público + detalle cifrado) para esos avisos.
 6. Deja un resumen SÓLO con cantidades en data/reevaluacion.json.
 
 Necesita: SHEETS_WEBAPP_URL + SHEETS_WEBAPP_TOKEN (el completo), PERFIL_YML,
-ANTHROPIC_API_KEY (sin ella todo VA queda AMARILLO) y RADAR_WEB_PASSWORD (para la web).
+GEMINI_API_KEY (sin ella todo VA queda AMARILLO) y RADAR_WEB_PASSWORD (para la web).
 """
 from __future__ import annotations
 
@@ -155,7 +155,7 @@ def main() -> None:
         "filas_en_radar": len(filas), "reabiertos": len(pares), "no_disponibles": no_disponibles,
         "actualizadas": total_act, "resultado": dict(despues), "cambios": dict(transiciones),
         "ia": {k: ia_log.get(k) for k in ("candidatos", "revisados", "va", "no_va", "sin_revision",
-                                          "tokens_entrada", "tokens_salida", "costo_usd_aprox")},
+                                          "limites_429", "tokens_entrada", "tokens_salida", "modelo")},
     }
     (store.DATA / "reevaluacion.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(resumen, ensure_ascii=False, indent=1))
