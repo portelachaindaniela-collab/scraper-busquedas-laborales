@@ -343,10 +343,16 @@
   let estadosPlanilla = leerJSON("radar.estados", {});  // clave -> {estado, hoja} (último leído de la planilla)
   const ddmm = ts => { const d = new Date(ts); return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0"); };
 
+  // "POSTULADA 19/10 (portal, pretensión …) - acuse automático" -> "Postulada 19/10"
+  const etiquetaCorta = e => {
+    const base = String(e).split(" (")[0].split(" - ")[0].trim();
+    return base.charAt(0).toUpperCase() + base.slice(1).toLowerCase();
+  };
+
   function seguimientoDe(a) {
     const k = clave(a.link), s = estadosPlanilla[k];
     if (s && /postulad|rechaz|entrevist/i.test(s.estado))
-      return { tipo: "postulado", texto: s.estado.replace(/\s+-\s+sin respuesta/i, "").replace(/^POSTULADA/i, "Postulada") };
+      return { tipo: "postulado", texto: etiquetaCorta(s.estado), completo: s.estado };
     if (s && /^visto/i.test(s.estado)) return { tipo: "visto", texto: s.estado.replace(/^visto\s*/i, "Visto el ") };
     if (vistosLocales[k]) return { tipo: "visto", texto: "Visto el " + ddmm(vistosLocales[k]) };
     return null;
@@ -423,7 +429,7 @@
     const s = seguimientoDe(a);
     let h = '<article class="aviso ' + (d ? esc(d.semaforo) : "") + (s ? " " + s.tipo : "") + '">';
     h += '<div class="arriba">' +
-      (s ? '<span class="seguimiento ' + s.tipo + '">' + esc(s.texto) + '</span>' : "") +
+      (s ? '<span class="seguimiento ' + s.tipo + '"' + (s.completo ? ' title="' + esc(s.completo) + '"' : "") + '>' + esc(s.texto) + '</span>' : "") +
       (d ? '<span class="semaforo ' + esc(d.semaforo) + '">' + esc(d.semaforo) + '</span>' : '<span class="semaforo">VA</span>') +
       (d && d.cv ? '<span class="cv">CV ' + esc(d.cv) + '</span>' : "") +
       '<span class="badge">' + esc(a.portal) + (cuando ? " · " + cuando : "") + '</span></div>';
