@@ -1,5 +1,33 @@
 [
  {
+  "puesto": "Gerente de Marketing Digital",
+  "empresa": "IH CONSULTORA",
+  "zona": "Parque Patricios, Capital Federal",
+  "modalidad": "Híbrido",
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-gerente-de-marketing-digital-industria-indumentaria-zona-parque-patricios-caba-en-parque-patricios-5A113D051CD6056A61373E686DCF3405",
+  "veredicto": "VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 0,
+  "fecha": "2026-12-01T04:17:15",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
+  "puesto": "Analista de Marketing Digital - Programa de Jovenes Profesionales Molinos",
+  "empresa": "Inspired Way",
+  "zona": "Victoria, Provincia de Buenos Aires, Argentina",
+  "modalidad": "Híbrido",
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/analista-de-marketing-digital-programa-de-jovenes-profesionales-molinos-at-inspired-way-4496246946",
+  "veredicto": "VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 0,
+  "fecha": "2026-12-01T00:00:00",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
   "puesto": "Jefe/a de Marketing",
   "empresa": "MB consultora",
   "zona": "Pilar, Buenos Aires",
@@ -224,20 +252,6 @@
   "evaluado": "2026-11-30T21:01:02"
  },
  {
-  "puesto": "Gerente de Marketing Digital",
-  "empresa": "IH CONSULTORA",
-  "zona": "Parque Patricios, Capital Federal",
-  "modalidad": "Híbrido",
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-gerente-de-marketing-digital-industria-indumentaria-zona-parque-patricios-caba-en-parque-patricios-5A113D051CD6056A61373E686DCF3405",
-  "veredicto": "VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 0,
-  "fecha": "2026-11-28T17:29:07",
-  "evaluado": "2026-11-30T17:29:03"
- },
- {
   "puesto": "Gerente para importante Cámara Empresaria",
   "empresa": "MS Coach Sandoval",
   "zona": "Retiro, Capital Federal",
@@ -250,6 +264,20 @@
   "orden_area": 1,
   "fecha": "2026-11-30T14:05:12",
   "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Geologo o Licenciado en Medio Ambiente para Analisis de Datos en empresa minera",
+  "empresa": "Adecco Argentina S.A.",
+  "zona": "San Fernando del Valle, Catamarca",
+  "modalidad": "Híbrido",
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-geologo-o-licenciado-en-medio-ambiente-para-analisis-de-datos-en-empresa-minera-en-san-fernando-del-valle-336257D80D0A8DE461373E686DCF3405",
+  "veredicto": "VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 2,
+  "fecha": "2026-12-01T00:39:56",
+  "evaluado": "2026-12-01T04:36:06"
  },
  {
   "puesto": "Asistente ejecutivo de operaciones y administración para empresa de ecommerce",
@@ -306,6 +334,20 @@
   "orden_area": 3,
   "fecha": "2026-11-28T21:05:12",
   "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Remote Travel Marketing Advisor - Flexible Schedule",
+  "empresa": "Prestigetravelpartner",
+  "zona": "🇨🇱 Chile",
+  "modalidad": "Remoto",
+  "portal": "WeRemoto",
+  "link": "https://www.weremoto.com/job-posts/id-remote-travel-marketing-advisor---flexible-schedule-prestigetravelpartner",
+  "veredicto": "VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 0,
+  "fecha": null,
+  "evaluado": "2026-12-01T04:36:06"
  },
  {
   "puesto": "Digital Marketing Coordinator",
@@ -882,6 +924,48 @@
   "evaluado": "2026-11-30T23:57:46"
  },
  {
+  "puesto": "Responsable de Marketing",
+  "empresa": "Consultores de Empresas",
+  "zona": "Villa Gdor. Gálvez, Santa Fe",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-responsable-de-marketing-en-villa-gdor-galvez-1DDE8F4310C8433861373E686DCF3405",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-01T00:36:15",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
+  "puesto": "Brand Specialist",
+  "empresa": "La Emilia",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": "Híbrido",
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/brand-specialist-at-motomel-s-a-4496249465",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-01T00:00:00",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
+  "puesto": "Office Manager - Estudio de Abogados",
+  "empresa": "NaonTuduri Recursos Humanos",
+  "zona": "Buenos Aires y alrededores",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/office-manager-estudio-de-abogados-at-naontuduri-recursos-humanos-4494556792",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-01T00:00:00",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
   "puesto": "Content Production Associate",
   "empresa": "Accenture Argentina",
   "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
@@ -1006,6 +1090,20 @@
   "orden_area": 0,
   "fecha": "2026-11-30T14:01:15",
   "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "AUB CRP Intern | Eminence, Media and Digital (EMD)",
+  "empresa": "Deloitte",
+  "zona": "Mar del Plata, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/aub-crp-intern-eminence-media-and-digital-emd-at-deloitte-4489114292",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-12-01T04:36:06"
  },
  {
   "puesto": "Responsable de marketing",
@@ -1414,6 +1512,20 @@
   "evaluado": "2026-11-30T21:01:02"
  },
  {
+  "puesto": "Supervisor de taller metalurgico",
+  "empresa": "Porta Hnos. S.A.",
+  "zona": "Córdoba, Córdoba, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/supervisor-de-taller-metalurgico-at-porta-hnos-s-a-4496554857",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 2,
+  "fecha": "2026-12-01T00:00:00",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
   "puesto": "Analista de datos",
   "empresa": "Importante empresa del sector",
   "zona": "Rosario, Santa Fe",
@@ -1440,6 +1552,34 @@
   "orden_area": 2,
   "fecha": "2026-11-30T01:04:50",
   "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Executive Recruiting Reporting Analyst",
+  "empresa": "Assurant",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/executive-recruiting-reporting-analyst-at-assurant-4496508521",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 2,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
+  "puesto": "Analista Senior de Riesgo de Crédito - Mercado Pago",
+  "empresa": "Mercado Libre",
+  "zona": "Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/analista-senior-de-riesgo-de-cr%C3%A9dito-mercado-pago-at-mercado-libre-4494551200",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 2,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-12-01T04:36:06"
  },
  {
   "puesto": "Quality Analyst",
@@ -1762,6 +1902,48 @@
   "orden_area": 0,
   "fecha": "2026-11-28T21:01:15",
   "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "APM con buen inglés para ejecutivo comercial en Clinical Research",
+  "empresa": "Pirovano, Schneider & Asociados",
+  "zona": "Palermo, Capital Federal",
+  "modalidad": "Híbrido",
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-apm-con-buen-ingles-para-ejecutivo-comercial-en-clinical-research-en-palermo-662C369FE9C3507861373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 1,
+  "fecha": "2026-12-01T01:40:20",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
+  "puesto": "Agent de production F/H",
+  "empresa": "Synergie France",
+  "zona": "Boulogne Sur Mer, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/agent-de-production-f-h-at-synergie-france-4494599064",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 1,
+  "fecha": "2026-12-01T00:00:00",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
+  "puesto": "Ingeniero civil",
+  "empresa": "Cladd I.T.A. S.A. (Grupo Textil)",
+  "zona": "Partido de General San Martín, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/ingeniero-civil-at-cladd-i-t-a-s-a-grupo-textil-4496562463",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 1,
+  "fecha": "2026-12-01T00:00:00",
+  "evaluado": "2026-12-01T04:36:06"
  },
  {
   "puesto": "Operario de tareas generales con experiencia,realizando ensamble en línea de producción continua",
@@ -2098,6 +2280,34 @@
   "orden_area": 3,
   "fecha": "2026-11-29T11:34:05",
   "evaluado": "2026-11-30T17:29:03"
+ },
+ {
+  "puesto": "Operarios/as de Producción Rubro Papelero Zona Pilar",
+  "empresa": "Grupo Gestión",
+  "zona": "Pilar, Buenos Aires",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operariosas-de-produccion-rubro-papelero-zona-pilar-pilar-en-pilar-E17940002B9FD99B61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 4,
+  "fecha": "2026-11-30T23:41:32",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
+  "puesto": "Operario de Producción",
+  "empresa": "SLC ",
+  "zona": "Villa Adelina, Buenos Aires",
+  "modalidad": "Presencial",
+  "portal": "Bumeran",
+  "link": "https://www.bumeran.com.ar/empleos/operario-de-produccion-slc-1118683689.html",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 4,
+  "fecha": "2026-11-30T22:33:46",
+  "evaluado": "2026-12-01T04:36:06"
  },
  {
   "puesto": "Operario calificado tecnico para linea de produccion",
@@ -3150,6 +3360,34 @@
   "evaluado": "2026-11-30T17:07:41"
  },
  {
+  "puesto": "Ejecutivo/a Comercial",
+  "empresa": "Delfos Operador Mayorista SRL",
+  "zona": "Rosario, Santa Fe",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ejecutivoa-comercial-en-rosario-C949EEC58CD2642F61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 1,
+  "fecha": "2026-12-01T01:40:20",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
+  "puesto": "Operarias de producción en línea continua por 2 dias",
+  "empresa": "Pullmen RRHH",
+  "zona": "Grand Bourg, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarias-de-produccion-en-linea-continua-por-2-dias-zona-grand-bourg-en-grand-bourg-595F39B69E965BD761373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 1,
+  "fecha": "2026-12-01T00:41:32",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
   "puesto": "Coordinador/a Comercial / Real Estate / Vaca Muerta",
   "empresa": "Estudio Sanchez Salas y Asoc. S.R.L.",
   "zona": "Neuquen, Neuquén",
@@ -3584,6 +3822,104 @@
   "evaluado": "2026-11-30T21:01:02"
  },
  {
+  "puesto": "Encargado de producción",
+  "empresa": "SANGUCHERIA MIGUITASDOS",
+  "zona": "Florencio Varela, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-encargado-de-produccion-turno-tarde-en-florencio-varela-862D3E123E36EAAD61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-12-01T02:41:32",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
+  "puesto": "Operador Producción / Leones Cordoba",
+  "empresa": "ManpowerGroup",
+  "zona": "Leones, Córdoba",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operador-produccion-leones-cordoba-en-leones-572BC10A46EE1FE461373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-12-01T00:41:32",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
+  "puesto": "Operario de Producción (req214190)  Eventual (General Rodriguez)",
+  "empresa": "ManpowerGroup",
+  "zona": "Gral. Rodríguez, Buenos Aires",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-req214190-eventual-general-rodriguez-en-gral-rodriguez-2A257BF980AB435E61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-12-01T00:41:32",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
+  "puesto": "Operario/a de Producción Planta de Feteados para Guaymallen, Mendoza",
+  "empresa": "Grupo Gestión",
+  "zona": "Guaymallén, Mendoza",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-planta-de-feteados-para-guaymallen-mendoza-en-guaymallen-B3BD6BBAE4CD2CEC61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-12-01T00:41:32",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
+  "puesto": "operarios masculinos de producción en línea zona Merlo",
+  "empresa": "Atlanta Builders",
+  "zona": "Ituzaingó, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/operarios-masculinos-de-producci%C3%B3n-en-l%C3%ADnea-zona-merlo-at-atlanta-builders-4496566301",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-12-01T00:00:00",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
+  "puesto": "Operario/a de producción",
+  "empresa": "Adecco Argentina S.A.",
+  "zona": "Loma Hermosa, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-en-loma-hermosa-A63E40C7B27BE6A061373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T23:41:32",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
+  "puesto": "Operarios/as de producción metalúrgico",
+  "empresa": "Grupo Gestión",
+  "zona": "Quilmes, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operariosas-de-produccion-metalurgico-en-quilmes-6BB00A449EE3FA3061373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T23:41:32",
+  "evaluado": "2026-12-01T04:36:06"
+ },
+ {
   "puesto": "Operario de Produccion",
   "empresa": "Consultores de Empresas",
   "zona": "Argentina",
@@ -3596,6 +3932,20 @@
   "orden_area": 4,
   "fecha": "2026-11-30T23:02:50",
   "evaluado": "2026-11-30T23:57:46"
+ },
+ {
+  "puesto": "Operario/a de producción Rosario Zona Norte",
+  "empresa": "Adecco Argentina S.A.",
+  "zona": "Rosario, Santa Fe",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-rosario-zona-norte-en-rosario-C0EC63A2AA2B08D261373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T22:41:32",
+  "evaluado": "2026-12-01T04:36:06"
  },
  {
   "puesto": "Operario de Produccion  Eventual Trenque Lauquen",
