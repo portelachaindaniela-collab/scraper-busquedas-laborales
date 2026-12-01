@@ -1,0 +1,88 @@
+{
+ "aciertos": 3,
+ "casos": 10,
+ "ia": {
+  "candidatos": 7,
+  "revisados": 0,
+  "va": 0,
+  "no_va": 0,
+  "sin_revision": 7,
+  "limites_429": 0,
+  "tokens_entrada": 0,
+  "tokens_salida": 0,
+  "costo_usd": 0,
+  "modelo": "gemini-3.8-flash"
+ },
+ "detalle": [
+  {
+   "caso": "SportClub Asistente de Comunicación y Marketing",
+   "esperado": "VA",
+   "obtenido": "VA",
+   "semaforo": "AMARILLO",
+   "ok": false
+  },
+  {
+   "caso": "IH Consultora Creativa Estratégica Marketing Digital",
+   "esperado": "VA",
+   "obtenido": "VA",
+   "semaforo": "AMARILLO",
+   "ok": false
+  },
+  {
+   "caso": "Spazios Responsable de Posicionamiento de Marca",
+   "esperado": "VA",
+   "obtenido": "VA",
+   "semaforo": "AMARILLO",
+   "ok": false
+  },
+  {
+   "caso": "Stopcar Asistente de Marketing",
+   "esperado": "VA",
+   "obtenido": "VA",
+   "semaforo": "AMARILLO",
+   "ok": false
+  },
+  {
+   "caso": "Administrativo Jr. de Marketing Vicente López (22 a 35 años)",
+   "esperado": "NO VA",
+   "obtenido": "NO VA",
+   "semaforo": "NEGRO",
+   "ok": true
+  },
+  {
+   "caso": "Ref. 21596 Atención al Cliente, Responsable de Comunicación y Redes",
+   "esperado": "NO VA",
+   "obtenido": "VA",
+   "semaforo": "AMARILLO",
+   "ok": false
+  },
+  {
+   "caso": "Analista de Marketing San Martín (Licenciatura en MKT)",
+   "esperado": "NO VA",
+   "obtenido": "VA",
+   "semaforo": "AMARILLO",
+   "ok": false
+  },
+  {
+   "caso": "Aprendika copywriting de respuesta directa",
+   "esperado": "NO VA",
+   "obtenido": "VA",
+   "semaforo": "AMARILLO",
+   "ok": false
+  },
+  {
+   "caso": "Supervisor de taller metalúrgico",
+   "esperado": "NO VA",
+   "obtenido": "NO VA",
+   "semaforo": "NEGRO",
+   "ok": true
+  },
+  {
+   "caso": "Jefe de Operaciones",
+   "esperado": "NO VA",
+   "obtenido": "NO VA",
+   "semaforo": "NEGRO",
+   "ok": true
+  }
+ ]
+}
