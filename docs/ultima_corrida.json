@@ -1,5 +1,5 @@
 {
- "inicio": "2026-11-30T21:01:02",
+ "inicio": "2026-11-30T23:57:46+00:00",
  "ventana_horas": 48,
  "terminos": [
   "marketing",
@@ -21,11 +21,7 @@
   "bumeran": {
    "estado": "ok",
    "encontrados": 11,
-   "errores": [],
-   "apertura": {
-    "abiertos": 7,
-    "fallidos": 0
-   }
+   "errores": []
   },
   "zonajobs": {
    "estado": "ok",
@@ -34,7 +30,7 @@
   },
   "computrabajo": {
    "estado": "ok",
-   "encontrados": 250,
+   "encontrados": 254,
    "errores": []
   },
   "getonbrd": {
@@ -55,24 +51,24 @@
    ],
    "bloqueado": true,
    "apertura": {
-    "para_abrir": 90,
-    "abiertos": 15,
+    "para_abrir": 85,
+    "abiertos": 28,
     "fallidos": 0,
-    "quedan_pendientes": 75
+    "quedan_pendientes": 57
    }
   }
  },
  "duplicados": {
-  "ya_evaluados": 0,
-  "repetidos_en_la_corrida": 1040
+  "ya_evaluados": 1211,
+  "repetidos_en_la_corrida": 88
  },
- "evaluados": 249,
- "van": 89,
- "no_van": 160,
+ "evaluados": 36,
+ "van": 22,
+ "no_van": 14,
  "planilla": {
   "estado": "ok",
-  "filas_agregadas": 249
+  "filas_agregadas": 36
  },
- "fin": "2026-11-30T21:11:06",
- "detalle_web": "ok (249 avisos)"
+ "fin": "2026-12-01T00:09:33+00:00",
+ "detalle_web": "ok (285 avisos)"
 }
