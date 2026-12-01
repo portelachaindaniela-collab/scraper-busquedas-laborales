@@ -44,6 +44,7 @@ from .portales.indeed import Indeed
 from .portales.linkedin import LinkedIn
 from .portales.weremoto import Weremoto
 from .alertas import Alertas
+from .ubicacion import validar as validar_ubicacion
 from .salida import ENCABEZADO, fila_planilla, registro_detalle, registro_web
 
 
@@ -152,6 +153,7 @@ def main(argv: list[str] | None = None) -> None:
     claves: set[str] = set()
     dup_hist = dup_corrida = viejos = 0
     for a in crudos:
+        validar_ubicacion(a)          # "Afganistán" en un portal argentino -> "Sin dato (…)"
         clave = clave_dedup(a)
         if a.url in historial or clave in claves_vistas:
             dup_hist += 1
@@ -229,13 +231,14 @@ def main(argv: list[str] | None = None) -> None:
 
     # ── 4. evaluación ──
     pares = [(a, ev.evaluar(a)) for a in listos]
-    if evaluador_ia.activo(perfil):
-        ia_log: dict = {}
-        evaluador_ia.revisar(pares, perfil, ia_log)
-        corrida["ia"] = ia_log
     alertas = Alertas(reglas, perfil)
     for a, e in pares:
         e.alertas = alertas.calcular(a, e)
+    # Segundo filtro obligatorio con Haiku sobre los VERDE/AMARILLO (sin key: quedan AMARILLO).
+    ia_log: dict = {}
+    evaluador_ia.revisar(pares, perfil, ia_log)
+    corrida["ia"] = ia_log
+    print(f"Revisión IA: {ia_log}")
     orden = perfil.get("orden_area") or {}
     pares.sort(key=lambda p: (p[1].veredicto != VA, p[1].prioridad, orden.get(p[1].area, 9),
                               -(_ts(p[0].fecha_publicacion))))

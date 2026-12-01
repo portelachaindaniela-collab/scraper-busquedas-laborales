@@ -1,0 +1,45 @@
+name: probar-ia
+
+# Se lanza a mano: Actions -> probar-ia -> Run workflow.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  correr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Probar Haiku con los 10 casos reales
+        env:
+          PERFIL_YML: ${{ secrets.PERFIL_YML }}
+          SHEETS_WEBAPP_URL: ${{ secrets.SHEETS_WEBAPP_URL }}
+          SHEETS_WEBAPP_TOKEN: ${{ secrets.SHEETS_WEBAPP_TOKEN }}
+          SHEETS_WEBAPP_WEB_TOKEN: ${{ secrets.SHEETS_WEBAPP_WEB_TOKEN }}
+          RADAR_WEB_PASSWORD: ${{ secrets.RADAR_WEB_PASSWORD }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -u -m scraper.probar_ia
+      - name: Guardar resultados
+        run: |
+          git config user.name  "scraper-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prueba_ia.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+          else
+            git commit -m "prueba IA $(date -u +%F)"
+            git pull --rebase -X theirs origin main
+            git push
+          fi

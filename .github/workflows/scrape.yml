@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: scraper-diario
+  group: radar          # una corrida a la vez (diaria, re-evaluación o prueba de IA)
   cancel-in-progress: false
 
 jobs:
@@ -41,5 +41,6 @@ jobs:
             echo "Sin cambios."
           else
             git commit -m "avisos $(date -u +%F)"
+            git pull --rebase -X theirs origin main   # si otra corrida subió antes, no falla
             git push
           fi

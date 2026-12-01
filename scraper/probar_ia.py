@@ -1,0 +1,53 @@
+"""Prueba la revisión con Haiku sobre los 10 casos reales de tests/casos_reales.json.
+
+    python -m scraper.probar_ia
+
+Imprime el veredicto y el motivo de cada caso y deja en data/prueba_ia.json SÓLO
+caso / esperado / obtenido / ok (sin motivos: el repo es público). Costo: ~US$0,01.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+
+from . import config, evaluador_ia
+from . import perfil as perfil_mod
+from .alertas import Alertas
+from .almacenamiento import DATA
+from .evaluador import Evaluador
+from .modelo import Aviso
+
+CASOS = pathlib.Path(__file__).resolve().parent.parent / "tests" / "casos_reales.json"
+
+
+def main() -> None:
+    perfil, origen = perfil_mod.cargar()
+    print(f"Perfil: {origen}")
+    if not evaluador_ia.activo():
+        raise SystemExit("Falta ANTHROPIC_API_KEY.")
+    reglas = config.reglas()
+    ev, al = Evaluador(reglas, perfil), Alertas(reglas, perfil)
+    casos = json.loads(CASOS.read_text(encoding="utf-8"))
+    pares = []
+    for c in casos:
+        a = Aviso(**c["aviso"])
+        e = ev.evaluar(a)
+        e.alertas = al.calcular(a, e)
+        pares.append((a, e))
+    log: dict = {}
+    evaluador_ia.revisar(pares, perfil, log)
+
+    resultado, bien = [], 0
+    for c, (a, e) in zip(casos, pares):
+        ok = e.veredicto == c["esperado"] and (c["esperado"] != "VA" or e.revision_ia == "VA")
+        bien += ok
+        resultado.append({"caso": c["caso"], "esperado": c["esperado"], "obtenido": e.veredicto,
+                          "semaforo": e.semaforo, "ok": ok})
+        print(f"{'OK   ' if ok else 'FALLA'} {c['esperado']:5} -> {e.veredicto:5} {e.semaforo:8} | {c['caso']}\n        {e.motivo}\n        alertas: {e.alertas}")
+    resumen = {"aciertos": bien, "casos": len(casos), "ia": log, "detalle": resultado}
+    (DATA / "prueba_ia.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\n{bien}/{len(casos)} casos bien · costo ≈ US${log.get('costo_usd_aprox')}")
+
+
+if __name__ == "__main__":
+    main()

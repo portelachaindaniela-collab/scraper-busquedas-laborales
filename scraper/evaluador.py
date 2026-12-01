@@ -38,11 +38,14 @@ class Evaluacion:
     alertas: list = dataclasses.field(default_factory=list)
     sueldo_neto: Optional[str] = None     # "≈ $X neto estimado" si se convirtió de bruto
     sueldo_rango: Optional[str] = None    # "bajo" | "ok" | "alto" | None (dólares, monotributo, sin dato)
+    revision_ia: Optional[str] = None     # "VA" | "NO VA" | "sin revisión" | None (no se mandó)
 
     @property
     def semaforo(self) -> str:
         if self.veredicto == NO_VA:
             return "NEGRO"
+        if self.revision_ia != VA:
+            return "AMARILLO"          # nunca VERDE sin la revisión de IA
         return "AMARILLO" if self.huecos else "VERDE"
 
     def to_dict(self) -> dict:

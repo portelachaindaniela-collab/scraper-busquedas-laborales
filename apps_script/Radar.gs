@@ -13,6 +13,8 @@
  *   { token, filas: [[...10 columnas...], ...] }        agrega filas a "Radar" sin repetir links
  *   { token, accion: "visto", vistos: [{link, ts}] }      "Va - postular…" -> "Visto dd/mm"
  *   { token, accion: "estado" }                           estados de Radar y Postulaciones por link
+ *   { token, accion: "listar" }                           (sólo token completo) filas de Radar para re-evaluar
+ *   { token, accion: "actualizar", cambios: [...] }       (sólo token completo) Semaforo / Por que / CV / Estado
  *
  * Gmail (solo lectura, servicio avanzado "Gmail API"):
  *   revisarGmail()       cada 1 hora: marca "Postulada dd/mm" según
@@ -51,7 +53,8 @@ function doPost(e) {
   if (!esWeb) return responder_({ ok: false, error: 'token inválido' });
 
   var accion = datos.accion || 'filas';
-  if (accion === 'filas' && !esCompleto) return responder_({ ok: false, error: 'este token no puede agregar filas' });
+  if ((accion === 'filas' || accion === 'listar' || accion === 'actualizar') && !esCompleto)
+    return responder_({ ok: false, error: 'este token no puede hacer eso' });
 
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) return responder_({ ok: false, error: 'la planilla está ocupada, reintentar' });
@@ -59,6 +62,8 @@ function doPost(e) {
     if (accion === 'filas') return responder_(agregarFilas_(datos.filas));
     if (accion === 'visto') return responder_(marcarVistos_(datos.vistos));
     if (accion === 'estado') return responder_(leerEstados_());
+    if (accion === 'listar') return responder_(listar_());
+    if (accion === 'actualizar') return responder_(actualizar_(datos.cambios));
     return responder_({ ok: false, error: 'acción desconocida' });
   } catch (err) {
     return responder_({ ok: false, error: String(err) });
@@ -143,6 +148,53 @@ function leerEstados_() {
     }
   });
   return { ok: true, estados: out };
+}
+
+/** Todas las filas de Radar (para re-evaluarlas). */
+function listar_() {
+  var hoja = obtenerHoja_();
+  var n = hoja.getLastRow() - 1;
+  if (n < 1) return { ok: true, filas: [] };
+  var datos = hoja.getRange(2, 1, n, ENCABEZADO.length).getDisplayValues();
+  return { ok: true, filas: datos.map(function (f) {
+    var o = {};
+    ENCABEZADO.forEach(function (c, i) { o[c] = f[i]; });
+    return o;
+  }) };
+}
+
+/**
+ * Actualiza filas de Radar por link: Semaforo, Por que y CV siempre; Estado sólo si la fila
+ * seguía en "Va - postular…" o "Descartado" (no pisa Visto, Postulada, RECHAZADA ni entrevista).
+ * cambios: [{link, semaforo, por_que, cv, estado}]
+ */
+function actualizar_(cambios) {
+  if (!Array.isArray(cambios)) return { ok: false, error: 'falta "cambios"' };
+  var hoja = obtenerHoja_();
+  var n = hoja.getLastRow() - 1;
+  if (n < 1) return { ok: true, actualizadas: 0 };
+  var rango = hoja.getRange(2, 1, n, ENCABEZADO.length);
+  var datos = rango.getValues();
+  var fila = {};
+  datos.forEach(function (f, i) { var k = clave_(f[COL_LINK - 1]); if (k) fila[k] = i; });
+  var actualizadas = 0, estados = 0;
+  cambios.slice(0, MAX_FILAS).forEach(function (c) {
+    if (!c || typeof c.link !== 'string') return;
+    var i = fila[clave_(c.link)];
+    if (i === undefined) return;
+    var f = datos[i];
+    if (c.semaforo) f[6] = seguro_(c.semaforo);
+    if (typeof c.por_que === 'string') f[7] = seguro_(c.por_que);
+    if (typeof c.cv === 'string') f[9] = seguro_(c.cv);
+    var actual = String(f[COL_ESTADO - 1]);
+    if (c.estado && /^(va - postular|descartado)/i.test(actual) && !PROTEGIDO.test(actual) && actual !== c.estado) {
+      f[COL_ESTADO - 1] = seguro_(c.estado);
+      estados++;
+    }
+    actualizadas++;
+  });
+  if (actualizadas) rango.setValues(datos);
+  return { ok: true, actualizadas: actualizadas, estados_cambiados: estados };
 }
 
 // ───────────────────────────── Gmail ─────────────────────────────

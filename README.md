@@ -94,6 +94,25 @@ RADAR_WEB_PASSWORD=una-clave python -m scraper.web_prueba salida/evaluaciones.js
 python -m http.server 8000 --directory /tmp/web
 ```
 
+### Segundo filtro con IA (Claude Haiku)
+
+Los avisos que las reglas dejan en VERDE o AMARILLO se mandan a Claude Haiku con la
+descripción **completa** y el perfil. Chequea en orden: edad, título excluyente (sin "o
+afines"), años de experiencia, community manager como tarea principal, ventas, cámara y
+rubro; el inglés y la distancia no descartan. Resultado:
+
+| Reglas | Haiku | Final |
+|---|---|---|
+| VERDE | VA | **VERDE** |
+| AMARILLO | VA | AMARILLO |
+| cualquiera | NO VA | **NEGRO** (motivo "Revisión IA: …") |
+| cualquiera | falla / se corta / sin key / tope | AMARILLO ("Sin revisión IA") |
+
+Se prende con el secret `ANTHROPIC_API_KEY`. Tope: `ia.max_avisos_por_corrida` del perfil.
+Workflows manuales: **probar-ia** (10 casos reales, `tests/casos_reales.json`) y
+**reevaluar** (vuelve a abrir y evaluar toda la hoja "Radar"; deja sólo cantidades en
+`data/reevaluacion.json`).
+
 ### Seguimiento: visto y postulado (automático)
 
 - **Visto:** al tocar un aviso en la web, se registra (fecha y hora) y se manda al

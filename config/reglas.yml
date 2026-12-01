@@ -60,7 +60,8 @@ camara:
   - '\bface\s+of\s+the\s+brand\b'
   - '\b(tiktoker|youtuber|influencer\s+de\s+la\s+marca)\b'
 camara_titulo: '\b(conductor[a]?\s+(de\s+)?(tv|television|radio|programa|streaming)|presentador[a]?|host|talento\s+on\s+camera|ugc)\b'
-excepcion_camara: 'avatar'
+# No descarta si quien aparece en cámara es otra gente (el equipo, voceros, expertos, clientes) o un avatar de IA.
+excepcion_camara: '\b(avatar\w*|el\s+equipo|nuestro\s+equipo|voceros?|especialistas|expertos|clientes|influencers?|talentos|creadores)\b'
 
 # ── Puestos de otro rubro (llegan por búsquedas amplias como "producción" o "deportes") ──
 puestos_ajenos:
@@ -77,6 +78,8 @@ puestos_ajenos:
   - '\b(panader\w*|pasteler\w*|reposter\w*|franquer[oa]|gastronomic\w*|chef|cocina|carnicer\w*|heladeri\w*|pizzer\w*)\b'
   - '\b(redes\s+y\s+(tele)?comunicaciones|telecomunicaciones|networking|soporte\s+tecnico|help\s*desk|mesa\s+de\s+ayuda|sysadmin|infraestructura\s+it|ciberseguridad)\b'
   - '\b(mantenimiento|balancin\w*|prensas|matriceri\w*|troquel\w*|infraestructura|soporte)\b'
+  - '\b(taller|metalurgic\w*|metalmecanic\w*|siderurgic\w*|torneria|carpinteria|herreria)\b'
+  - '\b(jefe|jefa|gerente|supervisor[a]?|coordinador[a]?|encargad[oa])\s+(de\s+)?(operaciones(?!\s+(de\s+)?(contenidos?|marketing|comunicacion|medios|editorial\w*|digital\w*))|planta|produccion\s+industrial|logistica|almacen|mantenimiento)\b'
   - '\b(rrhh|recursos\s+humanos|talent\s+acquisition|reclutador[a]?|seleccion\s+de\s+personal|capacitacion\s+y\s+desarrollo)\b'
   - '\b(sub)?encargad[oa]\s+de\s+(local|tienda|sucursal|salon|barra|sector|caja|deposito|turno)\b'
   - '\b(barra|barman|bartender|salon\s+de\s+fiestas|hoteler\w*|cadena\s+hotelera)\b'

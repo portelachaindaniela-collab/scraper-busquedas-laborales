@@ -11,6 +11,7 @@ Hoja.prototype.setFrozenRows = function () {};
 Hoja.prototype.getRange = function (r, c, nr, nc) {
   const h = this;
   return {
+    getDisplayValues() { return this.getValues().map(f => f.map(x => String(x))); },
     getValues() { const o = []; for (let i = 0; i < nr; i++) { const f = []; for (let j = 0; j < nc; j++) f.push((h.d[r - 1 + i] || [])[c - 1 + j] ?? ""); o.push(f); } return o; },
     setValues(v) { v.forEach((f, i) => { h.d[r - 1 + i] = h.d[r - 1 + i] || []; f.forEach((x, j) => h.d[r - 1 + i][c - 1 + j] = x); }); return this; },
     setFontWeight() { return this; },
@@ -55,7 +56,7 @@ let t = cargar({
 let r = t.post({ token: "malo", accion: "visto", vistos: [] });
 ok(!r.ok && r.error === "token inválido", "token incorrecto rechazado");
 r = t.post({ token: "web", filas: [F("x", "y", "https://z", "Va")] });
-ok(!r.ok && /no puede agregar filas/.test(r.error), "el token de la web NO puede agregar filas");
+ok(!r.ok && /no puede/.test(r.error), "el token de la web NO puede agregar filas");
 r = t.post({ token: "web", accion: "visto", vistos: [
   { link: "https://bumeran.com.ar/empleos/a-1.html?utm=x", ts: dia(1, 12) },   // misma clave, otra forma
   { link: "https://x.com/b", ts: dia(1, 12) }, { link: "https://x.com/c", ts: dia(1, 12) }] });
@@ -113,6 +114,28 @@ ok(Number(t.props.GMAIL_DESDE) > 0, "guarda desde cuándo revisar la próxima ve
 t = cargar({ radar: [F("A", "B", "https://x.com/1", "Va")], postulaciones: [], mails: [] });
 r = t.post({ token: "completo", filas: [F("A", "B", "https://x.com/1", "Va"), F("=C()", "D", "https://x.com/2", "Va")] });
 ok(r.ok && r.agregadas === 1 && r.repetidas === 1 && t.hojas.Radar.d[2][1] === "'=C()", "filas: agrega sin repetir y sin fórmulas");
+
+// ── listar / actualizar (re-evaluación) ──
+t = cargar({ radar: [
+  F("A", "B", "https://x.com/1", "Va - postular en Bumeran"), F("C", "D", "https://x.com/2", "Visto 01/12"),
+  F("E", "F", "https://x.com/3", "Descartado"), F("G", "H", "https://x.com/4", "RECHAZADA 02/12")], postulaciones: [], mails: [] });
+r = t.post({ token: "web", accion: "listar" });
+ok(!r.ok, "el token de la web NO puede listar");
+r = t.post({ token: "web", accion: "actualizar", cambios: [] });
+ok(!r.ok, "el token de la web NO puede actualizar");
+r = t.post({ token: "completo", accion: "listar" });
+ok(r.ok && r.filas.length === 4 && r.filas[1]["Estado"] === "Visto 01/12", "listar devuelve las filas con sus columnas");
+r = t.post({ token: "completo", accion: "actualizar", cambios: [
+  { link: "https://x.com/1", semaforo: "NEGRO", por_que: "Revisión IA: venta.", cv: "", estado: "Descartado" },
+  { link: "https://x.com/2", semaforo: "NEGRO", por_que: "Revisión IA: edad.", cv: "", estado: "Descartado" },
+  { link: "https://x.com/3", semaforo: "VERDE", por_que: "ok", cv: "Marketing", estado: "Va - postular en Bumeran" },
+  { link: "https://x.com/4", semaforo: "NEGRO", por_que: "x", cv: "", estado: "Descartado" }] });
+const RR = t.hojas.Radar.d;
+ok(r.ok && r.actualizadas === 4 && r.estados_cambiados === 2, "actualizar: " + JSON.stringify(r));
+ok(RR[1][6] === "NEGRO" && RR[1][8] === "Descartado", "Va - postular -> NEGRO y Descartado");
+ok(RR[2][6] === "NEGRO" && RR[2][8] === "Visto 01/12", "Visto: cambia el semáforo pero NO el estado");
+ok(RR[3][6] === "VERDE" && RR[3][8] === "Va - postular en Bumeran" && RR[3][9] === "Marketing", "Descartado -> Va - postular");
+ok(RR[4][8] === "RECHAZADA 02/12", "RECHAZADA no se toca");
 
 console.log(fallas ? `\n${fallas} falla(s)` : "\nTodo OK");
 process.exit(fallas ? 1 : 0);

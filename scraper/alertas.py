@@ -16,6 +16,7 @@ from typing import Optional
 
 from .evaluador import Evaluacion
 from .modelo import Aviso, normalizar_texto
+from .ubicacion import es_dudosa
 
 
 class Alertas:
@@ -49,7 +50,9 @@ class Alertas:
             alertas.append(f"Temporario / plazo fijo («{m.group(0)}»)")
         if m := self.fines_de_semana.search(texto):
             alertas.append(f"Fines de semana («{m.group(0)}»)")
-        if ev.zona_tipo == "Resto" and normalizar_texto(aviso.modalidad) != "remoto":
+        if es_dudosa(aviso.ubicacion):
+            alertas.append(f"Ubicación dudosa ({aviso.ubicacion.split('«')[-1].rstrip('»)')} según el aviso)")
+        elif ev.zona_tipo == "Resto" and normalizar_texto(aviso.modalidad) != "remoto":
             que = {"presencial": "Presencial", "hibrido": "Híbrido"}.get(normalizar_texto(aviso.modalidad), "Presencial")
             alertas.append(f"{que} lejos ({aviso.ubicacion or 'zona sin dato'})")
         if m := self.comisiones.search(texto):

@@ -91,10 +91,11 @@ experiencia_por_cv:
 # Orden dentro de cada zona: marketing digital/contenidos primero, prensa/medios al final.
 orden_area: {Marketing: 0, IA: 1, Datos: 2, Operativo: 3, Medios: 4}
 
-# Revisión con Claude Haiku de los avisos que pasan las reglas. APAGADA.
-# Para prenderla: activada: true + secret ANTHROPIC_API_KEY en GitHub.
+# Segundo filtro OBLIGATORIO con Claude Haiku sobre los avisos que las reglas dejan en VA.
+# Corre cuando existe el secret ANTHROPIC_API_KEY en GitHub (sin él, los VA quedan AMARILLO
+# con "Sin revisión IA": nunca VERDE). Costo aprox.: US$0,0006 por aviso revisado.
 ia:
-  activada: false
+  esfuerzo: medium            # low | medium | high (más alto = más preciso y un poco más caro)
   modelo: claude-haiku-5-5
   max_avisos_por_corrida: 100
   resumen_perfil: |

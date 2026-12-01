@@ -125,9 +125,21 @@ class Computrabajo:
                         except ValueError:
                             pass
 
-            if not descripcion:
-                cont = soup.select_one("div.box_detail, .detail_of, div.mbB")
-                descripcion = limpiar_html(str(cont)) if cont else None
+            # La descripción real está en el bloque de la oferta (el JSON-LD ya no siempre viene).
+            # Ojo: "div.box_detail" a secas agarra el menú del sitio ("Buscar empresas…").
+            oferta = soup.select_one("div[div-link='oferta']")
+            if oferta:
+                texto = limpiar_html(str(oferta)) or ""
+                for corte in ("\nAptitudes asociadas", "\nPalabras clave", "\nDenunciar empleo", "\nOfertas similares", "\nVer ofertas similares"):
+                    texto = texto.split(corte)[0]      # lo que sigue es del sitio, no del aviso
+                if texto and len(texto) > len(descripcion or ""):
+                    descripcion = texto
+            # Requerimientos estructurados del aviso: "Edad: entre 22 y 35 años", "Educación mínima: …".
+            reqs = [li.get_text(" ", strip=True) for li in soup.select("ul.disc li")]
+            reqs = [r for r in reqs if r and not r.lower().startswith("palabras clave")]
+            faltan = [r for r in reqs if r not in (descripcion or "")]
+            if faltan:
+                descripcion = (descripcion or "") + "\nRequerimientos del aviso:\n" + "\n".join(faltan)
             return descripcion, fecha
         except Exception:  # noqa: BLE001 - el detalle es best-effort
             return None, None
