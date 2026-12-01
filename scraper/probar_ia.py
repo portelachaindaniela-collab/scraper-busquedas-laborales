@@ -44,12 +44,20 @@ def main() -> None:
         ok = e.veredicto == c["esperado"] and (c["esperado"] != "VA" or e.revision_ia == "VA")
         bien += ok
         resultado.append({"caso": c["caso"], "esperado": c["esperado"], "obtenido": e.veredicto,
-                          "semaforo": e.semaforo, "ok": ok})
+                          "semaforo": e.semaforo, "modelo": (e.revisado_por or "reglas").replace("reglas + ", ""),
+                          "ok": ok})
         print(f"{'OK   ' if ok else 'FALLA'} {c['esperado']:5} -> {e.veredicto:5} {e.semaforo:8} | {c['caso']}\n        {e.motivo}\n        alertas: {e.alertas}")
     resumen = {"aciertos": bien, "casos": len(casos), "ia": log, "modelos_flash_disponibles": diagnostico,
                "detalle": resultado}
     (DATA / "prueba_ia.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"\n{bien}/{len(casos)} casos bien · revisión IA: {log}")
+    por_modelo: dict = {}
+    for r in resultado:
+        m = por_modelo.setdefault(r["modelo"], {"bien": 0, "casos": 0})
+        m["casos"] += 1
+        m["bien"] += r["ok"]
+    resumen["aciertos_por_modelo"] = por_modelo
+    (DATA / "prueba_ia.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\n{bien}/{len(casos)} casos bien · por modelo: {por_modelo} · revisión IA: {log}")
 
 
 def _modelos_disponibles() -> list[str] | str:

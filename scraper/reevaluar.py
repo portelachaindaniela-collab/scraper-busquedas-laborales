@@ -155,7 +155,8 @@ def main() -> None:
         "filas_en_radar": len(filas), "reabiertos": len(pares), "no_disponibles": no_disponibles,
         "actualizadas": total_act, "resultado": dict(despues), "cambios": dict(transiciones),
         "ia": {k: ia_log.get(k) for k in ("candidatos", "revisados", "va", "no_va", "sin_revision",
-                                          "limites_429", "tokens_entrada", "tokens_salida", "modelo")},
+                                          "limites_429", "tokens_entrada", "tokens_salida", "modelo", "modelo_lite",
+                                          "por_modelo")},
     }
     (store.DATA / "reevaluacion.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(resumen, ensure_ascii=False, indent=1))

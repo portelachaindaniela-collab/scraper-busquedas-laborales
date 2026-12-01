@@ -109,9 +109,12 @@ rubro; el inglés y la distancia no descartan. Resultado:
 | cualquiera | NO VA | **NEGRO** (motivo "Revisión IA: …") |
 | cualquiera | falla / se corta / 429 / sin key / tope | AMARILLO ("Sin revisión IA") |
 
-Se prende con el secret `GEMINI_API_KEY` (nivel gratis, sin facturación). Un pedido a la vez
-con `ia.pausa_segundos` de pausa; ante un 429 espera y reintenta una vez; con tres 429
-seguidos (cuota del día) el resto queda AMARILLO. Ojo: en el nivel gratis Google puede usar
+Se prende con el secret `GEMINI_API_KEY` (nivel gratis, sin facturación). Reparto para
+entrar en el cupo gratis: los `ia.cupo_flash` (18) mejores avisos del día (VERDE primero,
+CABA/zona norte, remoto, resto) van a Flash (`ia.modelo`, con `ia.modelos_respaldo`), con
+13 s entre pedidos; el resto, y lo que Flash no pudo revisar, a Flash-Lite (`ia.modelo_lite`)
+con 5 s. Ante un 429/503 espera y reintenta una vez; con tres fallas seguidas de Flash-Lite
+(cuota del día) el resto queda AMARILLO. Ojo: en el nivel gratis Google puede usar
 el contenido enviado para mejorar sus productos; por eso el perfil va anónimo.
 Workflows manuales: **probar-ia** (10 casos reales, `tests/casos_reales.json`) y
 **reevaluar** (vuelve a abrir y evaluar toda la hoja "Radar"; deja sólo cantidades en

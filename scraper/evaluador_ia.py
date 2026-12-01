@@ -9,8 +9,9 @@
     NEGRO     si Gemini dice NO VA (con su motivo)
     AMARILLO  si las reglas dicen AMARILLO, o si Gemini falla / se corta / da límite (429) /
               no hay key ("Sin revisión IA"): nunca VERDE sin revisión.
-- Nivel gratis: un pedido a la vez con pausa; ante un 429 espera y reintenta UNA vez; si se
-  repiten los 429 (cuota del día agotada) deja el resto sin revisión. Nunca usa facturación.
+- Nivel gratis (límites por proyecto, AI Studio dic 2026): Flash 5/min y 20/día; Flash-Lite
+  15/min y 500/día. Los mejores 18 del día van a Flash; el resto a Flash-Lite. Un pedido a la vez
+  con pausa; ante un 429/503 espera y reintenta UNA vez. Nunca usa facturación.
 - Key: secret GEMINI_API_KEY. Modelo: GEMINI_MODEL o `ia.modelo` del perfil, si no
   "gemini-3.8-flash" (Flash estable más nuevo con nivel gratis según ai.google.dev, dic 2026).
 """
@@ -26,6 +27,7 @@ from .modelo import Aviso
 
 MODELO_POR_DEFECTO = "gemini-3.8-flash"
 MODELOS_RESPALDO = ["gemini-3.6-flash"]   # estable, nivel gratis (ai.google.dev, dic 2026)
+MODELO_LITE = "gemini-3.5-flash-lite"      # nivel gratis: 15 pedidos/min y 500/día (AI Studio, dic 2026)
 SIN_REVISION = "Sin revisión IA"
 ALERTAS_IA = ["sueldo bajo", "contrato temporal", "fines de semana", "lejos"]
 
@@ -243,10 +245,17 @@ def _anotar(log: dict, detalle: str) -> None:
 
 
 def revisar(pares: list[tuple[Aviso, Evaluacion]], perfil: dict, log: dict, cliente=None, dormir=time.sleep) -> None:
-    """Revisa in-place los avisos que las reglas dejaron en VA. Siempre deja un resultado en cada uno."""
+    """Revisa in-place los avisos que las reglas dejaron en VA. Siempre deja un resultado en cada uno.
+
+    Reparto del nivel gratis (por proyecto: Flash 5/min y 20/día; Flash-Lite 15/min y 500/día):
+      - los `cupo_flash` mejores (VERDE antes que AMARILLO; CABA/zona norte, remoto, resto) -> Flash
+        (principal y, si está saturado, el de respaldo);
+      - el resto, y lo que Flash no pudo revisar -> Flash-Lite;
+      - si también falla -> AMARILLO "Sin revisión IA".
+    """
     candidatos = [(a, e) for a, e in pares if e.veredicto == VA]
     log.update({"candidatos": len(candidatos), "revisados": 0, "va": 0, "no_va": 0, "sin_revision": 0,
-                "limites_429": 0, "tokens_entrada": 0, "tokens_salida": 0, "costo_usd": 0})
+                "limites_429": 0, "tokens_entrada": 0, "tokens_salida": 0, "costo_usd": 0, "por_modelo": {}})
     if not candidatos:
         return
     if cliente is None and not activo():
@@ -257,65 +266,83 @@ def revisar(pares: list[tuple[Aviso, Evaluacion]], perfil: dict, log: dict, clie
         return
 
     ia = perfil.get("ia") or {}
-    modelo = os.environ.get("GEMINI_MODEL", "").strip() or ia.get("modelo") or MODELO_POR_DEFECTO
-    if not str(modelo).startswith("gemini"):
-        modelo = MODELO_POR_DEFECTO          # un "claude-…" viejo en el perfil no aplica
-    # Si el modelo principal está saturado o sin cupo gratis (429/503 aun después de reintentar),
-    # se pasa a estos para el resto de la corrida. Todos con nivel gratis según ai.google.dev.
-    respaldos = [m for m in (ia.get("modelos_respaldo") or MODELOS_RESPALDO) if str(m).startswith("gemini") and m != modelo]
-    tope = int(ia.get("max_avisos_por_corrida") or 100)
-    pausa = float(ia.get("pausa_segundos", 7))
+    principal = os.environ.get("GEMINI_MODEL", "").strip() or ia.get("modelo") or MODELO_POR_DEFECTO
+    if not str(principal).startswith("gemini"):
+        principal = MODELO_POR_DEFECTO          # un "claude-…" viejo en el perfil no aplica
+    flash = [principal] + [m for m in (ia.get("modelos_respaldo") or MODELOS_RESPALDO)
+                           if str(m).startswith("gemini") and m != principal]
+    lite = str(ia.get("modelo_lite") or MODELO_LITE)
+    cupo_flash = int(ia.get("cupo_flash", 18))
+    tope = int(ia.get("max_avisos_por_corrida") or 150)
+    pausa = {"flash": float(ia.get("pausa_flash", 13)), "lite": float(ia.get("pausa_lite", 5))}
     if cliente is None:
         cliente = _cliente_gemini()
     system = _INSTRUCCIONES + "\n\nPERFIL (anónimo) DE LA CANDIDATA:\n" + perfil_para_ia(perfil)
 
-    seguidos_429 = 0
+    # Los mejores primero: así el cupo de Flash va a los que más importan.
+    orden = perfil.get("orden_area") or {}
+    candidatos.sort(key=lambda p: (bool(p[1].huecos), p[1].prioridad, orden.get(p[1].area, 9)))
+
+    estado = {"primera": True, "flash_usados": 0, "lite_429_seguidos": 0}
+
+    def llamar(modelo: str, tipo: str, texto: str):
+        """Un pedido con su pausa; ante 429/503 espera y reintenta UNA vez. None si no se pudo."""
+        if not estado["primera"]:
+            dormir(pausa[tipo])
+        estado["primera"] = False
+        for intento in (1, 2):
+            try:
+                return _pedir(cliente, modelo, system, texto)
+            except Limite as lim:
+                log["limites_429"] += 1
+                _anotar(log, f"{modelo}: {lim.detalle}")
+                if intento == 1:
+                    dormir(min(max(lim.espera or 20, 5), 90))   # sin dato de Google (503): 20 s
+        return None
+
     for n, (aviso, ev) in enumerate(candidatos):
         if n >= tope:
             _sin_revision(ev, f"superó el tope de {tope} avisos por corrida")
             log["sin_revision"] += 1
             continue
-        if seguidos_429 >= 3:
-            _sin_revision(ev, "límite del nivel gratis (429)")
-            log["sin_revision"] += 1
-            continue
-        if n:
-            dormir(pausa)
         texto = _texto_aviso(aviso, ev)
-        try:
-            res, uso = _pedir(cliente, modelo, system, texto)
-        except Limite as l1:
-            log["limites_429"] += 1
-            _anotar(log, l1.detalle)
-            dormir(min(max(l1.espera or 60, 5), 90))          # esperar y reintentar UNA vez
-            try:
-                res, uso = _pedir(cliente, modelo, system, texto)
-            except Limite as l2:
-                log["limites_429"] += 1
-                _anotar(log, l2.detalle)
-                res = None
-                if respaldos:                                  # modelo saturado: pasar al de respaldo
-                    modelo = respaldos.pop(0)
-                    log.setdefault("cambios_de_modelo", []).append(modelo)
-                    try:
-                        res, uso = _pedir(cliente, modelo, system, texto)
-                    except Limite as l3:
-                        log["limites_429"] += 1
-                        _anotar(log, l3.detalle)
-                if res is None:
-                    seguidos_429 += 1
-                    _sin_revision(ev, "límite del nivel gratis (429)")
-                    log["sin_revision"] += 1
-                    continue
-        seguidos_429 = 0
+        res, uso, usado = None, (0, 0), None
+
+        if estado["flash_usados"] < cupo_flash and flash:
+            estado["flash_usados"] += 1
+            while flash and res is None:
+                r = llamar(flash[0], "flash", texto)
+                if r is None:                        # saturado / sin cupo: no se insiste con ese modelo
+                    log.setdefault("cambios_de_modelo", []).append(f"{flash[0]} -> {flash[1] if len(flash) > 1 else lite}")
+                    flash.pop(0)
+                else:
+                    res, uso = r
+                    usado = flash[0]
+
+        if res is None:
+            if estado["lite_429_seguidos"] >= 3:
+                _sin_revision(ev, "límite del nivel gratis (429)")
+                log["sin_revision"] += 1
+                continue
+            r = llamar(lite, "lite", texto)
+            if r is None:
+                estado["lite_429_seguidos"] += 1
+                _sin_revision(ev, "límite del nivel gratis (429)")
+                log["sin_revision"] += 1
+                continue
+            estado["lite_429_seguidos"] = 0
+            res, uso = r
+            usado = lite
+
         log["tokens_entrada"] += uso[0]
         log["tokens_salida"] += uso[1]
         if not isinstance(res, dict):
             _sin_revision(ev, res.split(":")[0])          # en la hoja, sólo el tipo de falla
             log["sin_revision"] += 1
-            _anotar(log, res)
+            _anotar(log, f"{usado}: {res}")
             continue
         log["revisados"] += 1
+        log["por_modelo"][usado] = log["por_modelo"].get(usado, 0) + 1
         _sumar_alertas(ev, res.get("alertas") or [])
         if res["veredicto"] == NO_VA:
             log["no_va"] += 1
@@ -325,5 +352,6 @@ def revisar(pares: list[tuple[Aviso, Evaluacion]], perfil: dict, log: dict, clie
         else:
             log["va"] += 1
             ev.revision_ia = VA
-        ev.revisado_por = f"reglas + {modelo}"
-    log["modelo"] = modelo
+        ev.revisado_por = f"reglas + {usado}"
+    log["modelo"] = principal
+    log["modelo_lite"] = lite

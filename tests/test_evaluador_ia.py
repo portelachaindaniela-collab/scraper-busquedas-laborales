@@ -93,49 +93,95 @@ def test_combinacion_con_las_reglas(perfil):
     assert log["no_va"] == 1 and log["sin_revision"] == 2 and log["costo_usd"] == 0
 
 
+class _PorModelo:
+    """Gemini simulado que decide según (modelo, aviso). `fn(modelo, contents, n)` devuelve
+    (finish_reason, dict) o una excepción; n = número de llamada a ese modelo para ese aviso."""
+    def __init__(self, fn):
+        self.fn, self.llamadas, self._n = fn, [], {}
+        self.models = types.SimpleNamespace(generate_content=self._gen)
+
+    def _gen(self, *, model, contents, config):
+        clave = (model, contents[:60])
+        self._n[clave] = self._n.get(clave, 0) + 1
+        self.llamadas.append((model, contents.split("\n")[1]))
+        r = self.fn(model, contents, self._n[clave])
+        if isinstance(r, Exception):
+            raise r
+        fin, cuerpo = r
+        return types.SimpleNamespace(
+            text=json.dumps(cuerpo), candidates=[types.SimpleNamespace(finish_reason=f"FinishReason.{fin}")],
+            usage_metadata=types.SimpleNamespace(prompt_token_count=2000, candidates_token_count=80, thoughts_token_count=400))
+
+
+_OK = ("STOP", {"veredicto": "VA", "motivo": "ok", "alertas": []})
+_503 = errors.ServerError(503, {"error": {"code": 503, "status": "UNAVAILABLE", "message": "high demand"}})
+
+
+def _ia(perfil, **kw):
+    return {**perfil, "ia": {**(perfil.get("ia") or {}), "modelo": "gemini-3.8-flash",
+                              "modelos_respaldo": ["gemini-3.6-flash"], "modelo_lite": "gemini-3.5-flash-lite", **kw}}
+
+
+def test_reparto_flash_y_lite(perfil):
+    """Los mejores (cupo_flash) van a Flash; el resto a Flash-Lite."""
+    pares = [_evaluar(perfil, _caso(n)) for n in ("SportClub", "IH Consultora", "Stopcar", "Spazios")]
+    g = _PorModelo(lambda m, c, n: _OK)
+    log = {}
+    evaluador_ia.revisar(pares, _ia(perfil, cupo_flash=2), log, cliente=g, dormir=lambda s: None)
+    modelos = [m for m, _ in g.llamadas]
+    assert modelos == ["gemini-3.8-flash"] * 2 + ["gemini-3.5-flash-lite"] * 2
+    assert log["por_modelo"] == {"gemini-3.8-flash": 2, "gemini-3.5-flash-lite": 2}
+    assert all(e.revision_ia == VA for _, e in pares)
+
+
+def test_flash_saturado_pasa_al_respaldo_y_a_lite(perfil):
+    pares = [_evaluar(perfil, _caso(n)) for n in ("SportClub", "IH Consultora")]
+    def fn(m, c, n):
+        if m == "gemini-3.8-flash":
+            return _503
+        if m == "gemini-3.6-flash":
+            return _err429()
+        return ("STOP", {"veredicto": "NO VA" if "IH CONSULTORA" in c else "VA", "motivo": "Chequeo 5: ventas.", "alertas": []})
+    g = _PorModelo(fn)
+    esperas, log = [], {}
+    evaluador_ia.revisar(pares, _ia(perfil, cupo_flash=18), log, cliente=g, dormir=esperas.append)
+    modelos = [m for m, _ in g.llamadas]
+    # 1er aviso: 3.8 x2 (503) -> 3.6 x2 (429) -> Lite; 2do aviso: ya no quedan Flash -> Lite
+    assert modelos == ["gemini-3.8-flash"] * 2 + ["gemini-3.6-flash"] * 2 + ["gemini-3.5-flash-lite"] * 2
+    assert log["cambios_de_modelo"] == ["gemini-3.8-flash -> gemini-3.6-flash", "gemini-3.6-flash -> gemini-3.5-flash-lite"]
+    assert sorted(e.veredicto for _, e in pares) == [NO_VA, VA]
+    assert any("503" in x for x in log["errores"])
+    assert esperas[0] == 20 and 5 in esperas   # 503 sin dato: 20 s; 429 de 1 s: mínimo 5 s
+
+
 def test_429_espera_y_reintenta_una_vez(perfil):
     pares = [_evaluar(perfil, _caso(n)) for n in ("SportClub", "IH Consultora")]
-    g = _Gemini({
-        "SportClub": [_err429("12s"), ("STOP", {"veredicto": "VA", "motivo": "ok", "alertas": []})],   # 429 y después bien
-        "IH CONSULTORA": [_err429(), _err429()],                                                         # 429 dos veces
-    })
+    def fn(m, c, n):
+        if "SportClub" in c:
+            return _err429("12s") if n == 1 else _OK        # 429 y después bien
+        return _err429()                                    # 429 dos veces
+    g = _PorModelo(fn)
     esperas, log = [], {}
-    evaluador_ia.revisar(pares, perfil, log, cliente=g, dormir=esperas.append)
-    (_, sport), (_, ih) = pares
-    assert sport.revision_ia == VA, "después del 429 reintentó y anduvo"
-    assert ih.semaforo == "AMARILLO" and "límite del nivel gratis" in ih.motivo
-    assert 12 in esperas, "respetó el retryDelay que mandó Google"
-    # IH: 429, reintento 429 -> pasa al modelo de respaldo -> 429 otra vez -> AMARILLO
-    assert log["cambios_de_modelo"] == ["gemini-3.6-flash"]
-    assert len(g.llamadas) == 5 and log["limites_429"] == 4
+    evaluador_ia.revisar(pares, _ia(perfil, cupo_flash=0), log, cliente=g, dormir=esperas.append)
+    e = {a.empresa: ev for a, ev in pares}
+    assert e["SportClub"].revision_ia == VA, "después del 429 reintentó y anduvo"
+    assert e["IH CONSULTORA"].semaforo == "AMARILLO" and "límite del nivel gratis" in e["IH CONSULTORA"].motivo
+    assert 12 in esperas and len(g.llamadas) == 4
 
 
 def test_tres_429_seguidos_cortan(perfil):
     pares = [_evaluar(perfil, _caso(n)) for n in ("SportClub", "IH Consultora", "Spazios", "Stopcar")]
-    g = _Gemini({k: [_err429()] for k in ("SportClub", "IH CONSULTORA", "Spazios", "Stopcar")})
-    evaluador_ia.revisar(pares, perfil, {}, cliente=g, dormir=lambda s: None)
-    assert len(g.llamadas) == 7, "1º aviso: 2 intentos + 1 con el respaldo; 2º y 3º: 2 c/u; el 4º ya no se manda"
+    g = _PorModelo(lambda m, c, n: _err429())
+    evaluador_ia.revisar(pares, _ia(perfil, cupo_flash=0), {}, cliente=g, dormir=lambda s: None)
+    assert len(g.llamadas) == 6, "3 avisos x 2 intentos; el 4º ya no se manda"
     assert all(e.semaforo == "AMARILLO" for _, e in pares)
 
 
-def test_modelo_saturado_pasa_al_respaldo(perfil):
-    pares = [_evaluar(perfil, _caso(n)) for n in ("SportClub", "IH Consultora")]
-    err503 = errors.ServerError(503, {"error": {"code": 503, "status": "UNAVAILABLE", "message": "high demand"}})
-    usados = []
-    class G(_Gemini):
-        def _gen(self, *, model, contents, config):
-            usados.append(model)
-            if model == "gemini-3.8-flash":
-                raise err503
-            return super()._gen(model=model, contents=contents, config=config)
-    g = G({"SportClub": [("STOP", {"veredicto": "VA", "motivo": "ok", "alertas": []})],
-           "IH CONSULTORA": [("STOP", {"veredicto": "NO VA", "motivo": "Chequeo 5: ventas.", "alertas": []})]})
-    log = {}
-    evaluador_ia.revisar(pares, {**perfil, "ia": {**(perfil.get("ia") or {}), "modelo": "gemini-3.8-flash"}}, log,
-                         cliente=g, dormir=lambda s: None)
-    assert usados == ["gemini-3.8-flash", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.6-flash"]
-    assert pares[0][1].revision_ia == VA and pares[1][1].veredicto == NO_VA
-    assert log["modelo"] == "gemini-3.6-flash" and any("503" in e for e in log["errores"])
+def test_pausas_por_modelo(perfil):
+    pares = [_evaluar(perfil, _caso(n)) for n in ("SportClub", "IH Consultora", "Stopcar")]
+    esperas = []
+    evaluador_ia.revisar(pares, _ia(perfil, cupo_flash=2), {}, cliente=_PorModelo(lambda m, c, n: _OK), dormir=esperas.append)
+    assert esperas == [13, 5], "13 s entre pedidos a Flash (5/min) y 5 s a Flash-Lite (15/min)"
 
 
 def test_sin_key_nunca_verde(perfil, monkeypatch):
@@ -148,10 +194,9 @@ def test_sin_key_nunca_verde(perfil, monkeypatch):
 
 def test_tope_por_corrida(perfil):
     pares = [_evaluar(perfil, _caso(n)) for n in ("SportClub", "IH Consultora", "Stopcar")]
-    perfil2 = {**perfil, "ia": {**(perfil.get("ia") or {}), "max_avisos_por_corrida": 1}}
-    g = _Gemini({"SportClub": [("STOP", {"veredicto": "VA", "motivo": "ok", "alertas": []})]})
-    evaluador_ia.revisar(pares, perfil2, {}, cliente=g, dormir=lambda s: None)
-    assert len(g.llamadas) == 1 and all("tope" in e.motivo for _, e in pares[1:])
+    g = _PorModelo(lambda m, c, n: _OK)
+    evaluador_ia.revisar(pares, _ia(perfil, max_avisos_por_corrida=1), {}, cliente=g, dormir=lambda s: None)
+    assert len(g.llamadas) == 1 and sum("tope" in e.motivo for _, e in pares) == 2
 
 
 def test_privacidad_perfil_anonimo(perfil):

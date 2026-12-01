@@ -95,9 +95,13 @@ orden_area: {Marketing: 0, IA: 1, Datos: 2, Operativo: 3, Medios: 4}
 # Corre cuando existe el secret GEMINI_API_KEY (sin él, los VA quedan AMARILLO "Sin revisión IA").
 # A Gemini SÓLO le llega un perfil anónimo: edad, años, formación, herramientas, sueldo + resumen_anonimo.
 ia:
-  modelo: gemini-3.8-flash
-  max_avisos_por_corrida: 100
-  pausa_segundos: 7
+  modelo: gemini-3.8-flash            # Flash: los mejores avisos del día (5 por minuto, 20 por día gratis)
+  modelos_respaldo: [gemini-3.6-flash] # si el Flash principal está saturado o sin cupo
+  cupo_flash: 18                       # cuántos avisos por corrida van a Flash
+  modelo_lite: gemini-3.5-flash-lite   # el resto (15 por minuto, 500 por día gratis)
+  pausa_flash: 13                      # segundos entre pedidos a Flash
+  pausa_lite: 5                        # segundos entre pedidos a Flash-Lite
+  max_avisos_por_corrida: 150
   resumen_anonimo: |
     (Tu experiencia y estudios SIN tu nombre, mail, teléfono, dirección ni nombres de empresas.)
   resumen_perfil: |
