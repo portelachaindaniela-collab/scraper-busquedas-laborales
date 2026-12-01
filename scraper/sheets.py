@@ -51,6 +51,17 @@ def escribir(filas: list[list[str]]) -> int:
     return agregadas
 
 
+def config_web() -> dict:
+    """URL + token que usa la web (dentro del paquete cifrado) para marcar «visto» y leer estados.
+
+    Usa SHEETS_WEBAPP_WEB_TOKEN si existe (recomendado: sólo puede marcar vistos y leer
+    estados, no agregar filas); si no, el mismo SHEETS_WEBAPP_TOKEN. Vacío si falta algo."""
+    url = normalizar_url(os.environ.get("SHEETS_WEBAPP_URL", ""))
+    token = (os.environ.get("SHEETS_WEBAPP_WEB_TOKEN", "").strip()
+             or os.environ.get("SHEETS_WEBAPP_TOKEN", "").strip()).strip('"\'`')
+    return {"url": url, "token": token} if url.startswith("https://") and token else {}
+
+
 def normalizar_url(valor: str) -> str:
     """Tolera lo que se suele pegar de más en el secret: espacios, comillas, "URL:",
     o sólo el ID de implementación (AKfy...) en lugar de la URL completa."""

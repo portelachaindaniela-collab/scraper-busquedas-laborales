@@ -85,9 +85,13 @@ def guardar_corrida(corrida: dict) -> None:
     _escribir(DOCS / "ultima_corrida.json", corrida)
 
 
-def guardar_detalle(nuevos: dict[str, dict], vigentes: set[str], contrasena: str) -> str:
+def guardar_detalle(nuevos: dict[str, dict], vigentes: set[str], contrasena: str,
+                    app: dict | None = None) -> str:
     """Suma el detalle nuevo al publicado (descifrándolo), deja sólo los links vigentes y lo cifra.
 
+    El sobre cifrado tiene la forma {"avisos": {link: detalle}, "app": {...}}. "app" lleva la
+    URL de la aplicación web de Apps Script y el token de la web (para marcar «visto» y leer
+    los estados): por eso va adentro del cifrado y nunca en texto plano.
     Devuelve un texto corto para el log. Sin contraseña no escribe nada."""
     from . import cifrado  # import tardío: la dependencia sólo hace falta si hay contraseña
 
@@ -99,13 +103,15 @@ def guardar_detalle(nuevos: dict[str, dict], vigentes: set[str], contrasena: str
     if sobre:
         try:
             previo = cifrado.descifrar(sobre, contrasena)
+            if isinstance(previo, dict) and isinstance(previo.get("avisos"), dict):
+                previo = previo["avisos"]           # formato nuevo
         except cifrado.ContrasenaIncorrecta:
             estado = "la contraseña cambió: se rehízo el detalle sólo con esta corrida"
         except (KeyError, ValueError):
             estado = "detalle anterior ilegible: se rehízo"
-    detalle = {k: v for k, v in {**previo, **nuevos}.items() if k in vigentes}
-    _escribir(DOCS / "detalle.json", cifrado.cifrar(detalle, contrasena))
-    return f"{estado} ({len(detalle)} avisos)"
+    avisos = {k: v for k, v in {**previo, **nuevos}.items() if k in vigentes}
+    _escribir(DOCS / "detalle.json", cifrado.cifrar({"avisos": avisos, "app": app or {}}, contrasena))
+    return f"{estado} ({len(avisos)} avisos{', con conexión a la planilla' if app else ''})"
 
 
 def _neg(s: str) -> str:

@@ -94,6 +94,23 @@ RADAR_WEB_PASSWORD=una-clave python -m scraper.web_prueba salida/evaluaciones.js
 python -m http.server 8000 --directory /tmp/web
 ```
 
+### Seguimiento: visto y postulado (automático)
+
+- **Visto:** al tocar un aviso en la web, se registra (fecha y hora) y se manda al
+  Apps Script: en la hoja "Radar", «Va - postular…» pasa a «Visto dd/mm». Sin conexión
+  queda en cola y se manda solo después. En la web los vistos se ven atenuados.
+- **Postulado (Gmail, cada 1 hora):** el Apps Script lee tus mails de LinkedIn «Tu
+  solicitud para el puesto de X en Y» y tus mails enviados a contactos de Radar o
+  Postulaciones, y marca «Postulada dd/mm». Nunca pisa RECHAZADA ni entrevista.
+  Usa Gmail en **solo lectura** (y sólo los encabezados: asunto y destinatarios).
+- **Web:** postulados en celeste (de Radar y, por link, de Postulaciones: postulada,
+  rechazada o entrevista). Filtro «Sin ver / Vistos / Postulados».
+
+La URL de la aplicación web y su token viajan **dentro** del detalle cifrado: la web
+los obtiene sólo después de poner la contraseña. Recomendado: un token aparte sólo
+para la web (`SHEETS_WEBAPP_WEB_TOKEN` en GitHub = `RADAR_WEB_TOKEN` en el script),
+que puede marcar vistos y leer estados pero no agregar filas.
+
 ### Planilla de Google (sin cuenta de servicio)
 
 La planilla se escribe con un **Google Apps Script** que vive dentro de la propia

@@ -52,7 +52,12 @@ def main(argv: list[str]) -> None:
     destino.mkdir(parents=True, exist_ok=True)
     shutil.copy(DOCS / "index.html", destino / "index.html")
     (destino / "avisos.json").write_text(json.dumps(publicos, ensure_ascii=False), encoding="utf-8")
-    (destino / "detalle.json").write_text(json.dumps(cifrado.cifrar(detalle, contrasena)), encoding="utf-8")
+    from .sheets import config_web
+    app = config_web()   # en la prueba, SHEETS_WEBAPP_URL puede apuntar a un servidor local falso
+    if not app and os.environ.get("SHEETS_WEBAPP_URL", "").startswith("http://localhost"):
+        app = {"url": os.environ["SHEETS_WEBAPP_URL"], "token": os.environ.get("SHEETS_WEBAPP_TOKEN", "")}
+    (destino / "detalle.json").write_text(
+        json.dumps(cifrado.cifrar({"avisos": detalle, "app": app}, contrasena)), encoding="utf-8")
     corrida.setdefault("fin", ahora.isoformat(timespec="seconds"))
     (destino / "ultima_corrida.json").write_text(json.dumps(corrida, ensure_ascii=False), encoding="utf-8")
     van = sum(r["veredicto"] == VA for r in publicos)

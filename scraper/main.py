@@ -282,7 +282,7 @@ def main(argv: list[str] | None = None) -> None:
     vigentes = store.guardar_web([registro_web(a, e, orden, ahora) for a, e in pares], corrida)
     # Detalle privado, cifrado con RADAR_WEB_PASSWORD (la web lo descifra en el navegador).
     estado = store.guardar_detalle({a.url: registro_detalle(a, e) for a, e in pares}, vigentes,
-                                   os.environ.get("RADAR_WEB_PASSWORD", ""))
+                                   os.environ.get("RADAR_WEB_PASSWORD", ""), sheets.config_web())
     corrida["detalle_web"] = estado
     store.guardar_corrida(corrida)
     print(f"Detalle de la web: {estado}")

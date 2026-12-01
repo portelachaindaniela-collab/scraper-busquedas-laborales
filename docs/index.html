@@ -23,6 +23,7 @@
     --ink: #1b1f24; --ink-soft: #5b636e; --ink-faint: #8b93a0;
     --accent: #2f6f8f; --ok: #2f7f4f; --ok-bg: #e6f3eb; --warn: #9a6512; --warn-bg: #fbf0dc;
     --err: #b63e2a; --err-bg: #fbe9e5; --black: #2a2f36; --focus: #2f6f8f;
+    --info: #1f7fbf; --info-bg: #eaf5fd;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -30,6 +31,7 @@
       --ink: #e7eaee; --ink-soft: #a3acb8; --ink-faint: #6f7987;
       --accent: #6fb3cf; --ok: #5cc27f; --ok-bg: #16281e; --warn: #e0ad55; --warn-bg: #2c2414;
       --err: #e2765f; --err-bg: #2e1a16; --black: #8b93a0; --focus: #6fb3cf;
+      --info: #5bb6ee; --info-bg: #142634;
     }
   }
   :root[data-theme="dark"] {
@@ -37,6 +39,7 @@
     --ink: #e7eaee; --ink-soft: #a3acb8; --ink-faint: #6f7987;
     --accent: #6fb3cf; --ok: #5cc27f; --ok-bg: #16281e; --warn: #e0ad55; --warn-bg: #2c2414;
     --err: #e2765f; --err-bg: #2e1a16; --black: #8b93a0; --focus: #6fb3cf;
+    --info: #5bb6ee; --info-bg: #142634;
   }
 
   * { box-sizing: border-box; }
@@ -100,7 +103,7 @@
     background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px; font-size: 16px; min-height: 42px;
   }
   .controles input[type="search"] { flex: 1 1 100%; min-width: 0; }
-  .controles select { flex: 1 1 0; min-width: 0; }
+  .controles select { flex: 1 1 calc(50% - 4px); min-width: 0; }   /* de a dos por fila en el celular */
   @media (min-width: 640px) { .controles input[type="search"] { flex: 1 1 260px; } .controles select { flex: 0 0 auto; } }
 
   /* ── lista ── */
@@ -124,6 +127,15 @@
     border-radius: 12px; padding: 10px 12px; min-width: 0; display: flex; flex-direction: column; gap: 6px;
   }
   .aviso.AMARILLO { border-left-color: var(--warn); }
+  /* seguimiento: visto (atenuado) y postulado (celeste) */
+  .aviso.visto { opacity: .55; }
+  .aviso.visto:hover, .aviso.visto:focus-within { opacity: .85; }
+  .aviso.postulado { border-left-color: var(--info); background: var(--info-bg); }
+  .seguimiento { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .seguimiento.visto { background: var(--surface-2); color: var(--ink-soft); }
+  .seguimiento.postulado { background: var(--info); color: var(--bg); }
+  details.novan li.postulado a { color: var(--info); font-weight: 600; }
+  .sync { font-size: 12px; color: var(--ink-faint); }
   .arriba { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .semaforo, .cv, .badge {
     font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .03em;
@@ -204,7 +216,7 @@
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
     </form>
     <div class="abierto" id="abierto" hidden>
-      <span><b>Análisis visible.</b> <span id="recordado"></span></span>
+      <span><b>Análisis visible.</b> <span id="recordado"></span> <span class="sync" id="sync"></span></span>
       <button class="btn sec" id="olvidar" type="button">Bloquear y olvidar</button>
     </div>
   </section>
@@ -216,6 +228,12 @@
       <option value="">Verde y amarillo</option>
       <option value="VERDE">Sólo verde</option>
       <option value="AMARILLO">Sólo amarillo</option>
+    </select>
+    <select id="seguimiento" aria-label="Seguimiento" hidden>
+      <option value="">Todos</option>
+      <option value="pendiente">Sin ver</option>
+      <option value="visto">Vistos</option>
+      <option value="postulado">Postulados</option>
     </select>
   </div>
 
@@ -249,7 +267,7 @@
     del(k) { try { localStorage.removeItem(k); } catch (e) {} },
   };
 
-  let avisos = [], sobre = null, detalle = null;
+  let avisos = [], sobre = null, detalle = null, app = null;
 
   // ── descifrado: PBKDF2-SHA256 -> AES-256-GCM (mismo esquema que scraper/cifrado.py) ──
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -266,7 +284,10 @@
     const btn = $("btn-pass"), msg = $("msg");
     btn.disabled = true; msg.className = "msg"; msg.textContent = "Descifrando…";
     try {
-      detalle = await descifrar(sobre, pass);
+      const paquete = await descifrar(sobre, pass);
+      // formato nuevo: {avisos, app}; el viejo era directamente {link: detalle}
+      detalle = paquete && paquete.avisos ? paquete.avisos : paquete;
+      app = paquete && paquete.app && paquete.app.url ? paquete.app : null;
     } catch (e) {
       detalle = null; btn.disabled = false;
       msg.className = "msg err"; msg.textContent = "Contraseña incorrecta.";
@@ -277,15 +298,17 @@
     const guardada = recordar && ls.set(CLAVE_LS, pass);
     if (!recordar) ls.del(CLAVE_LS);
     $("recordado").textContent = guardada ? "La contraseña queda guardada en este dispositivo." : "No se guardó la contraseña.";
-    $("form-pass").hidden = true; $("abierto").hidden = false; $("semaforo").hidden = false;
+    $("form-pass").hidden = true; $("abierto").hidden = false; $("semaforo").hidden = false; $("seguimiento").hidden = false;
     $("pass").value = "";
     pintar();
+    sincronizar();
     return true;
   }
 
   function bloquear() {
-    ls.del(CLAVE_LS); detalle = null;
+    ls.del(CLAVE_LS); detalle = null; app = null;
     $("form-pass").hidden = false; $("abierto").hidden = true; $("semaforo").hidden = true; $("semaforo").value = "";
+    $("seguimiento").hidden = true; $("seguimiento").value = "";
     pintar();
   }
 
@@ -310,8 +333,84 @@
 
   const det = a => (detalle && detalle[a.link]) || null;
 
-  function coincide(a, q, portal, sem) {
+  // ── seguimiento: visto / postulado ──
+  // Clave de un link (igual que clave_() del Apps Script): sin https, www, parámetros ni "/" final.
+  const clave = l => String(l || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "")
+    .split("#")[0].split("?")[0].replace(/\/+$/, "");
+  const leerJSON = (k, def) => { try { return JSON.parse(ls.get(k) || "null") ?? def; } catch (e) { return def; } };
+  let vistosLocales = leerJSON("radar.vistos", {});     // clave -> timestamp (lo que abriste en este dispositivo)
+  let cola = leerJSON("radar.cola", []);                // [{link, ts}] pendientes de mandar a la planilla
+  let estadosPlanilla = leerJSON("radar.estados", {});  // clave -> {estado, hoja} (último leído de la planilla)
+  const ddmm = ts => { const d = new Date(ts); return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0"); };
+
+  function seguimientoDe(a) {
+    const k = clave(a.link), s = estadosPlanilla[k];
+    if (s && /postulad|rechaz|entrevist/i.test(s.estado))
+      return { tipo: "postulado", texto: s.estado.replace(/\s+-\s+sin respuesta/i, "").replace(/^POSTULADA/i, "Postulada") };
+    if (s && /^visto/i.test(s.estado)) return { tipo: "visto", texto: s.estado.replace(/^visto\s*/i, "Visto el ") };
+    if (vistosLocales[k]) return { tipo: "visto", texto: "Visto el " + ddmm(vistosLocales[k]) };
+    return null;
+  }
+
+  function registrarVisto(link) {
+    const k = clave(link);
+    if (vistosLocales[k] || (estadosPlanilla[k] && /postulad|rechaz|entrevist|^visto/i.test(estadosPlanilla[k].estado))) return;
+    const ts = Date.now();
+    vistosLocales[k] = ts; ls.set("radar.vistos", JSON.stringify(vistosLocales));
+    cola.push({ link, ts }); ls.set("radar.cola", JSON.stringify(cola));
+    pintar();
+    enviarCola();
+  }
+
+  // Apps Script: POST con cuerpo de texto (sin preflight CORS). El resultado viene en JSON.
+  async function llamar(cuerpo) {
+    const r = await fetch(app.url, { method: "POST", body: JSON.stringify(Object.assign({ token: app.token }, cuerpo)) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "error");
+    return j;
+  }
+
+  let enviando = false;
+  const avisarCola = () => {
+    $("sync").textContent = cola.length ? "(" + cola.length + " visto/s sin enviar: se mandan solos al volver la conexión)" : "";
+  };
+  async function enviarCola() {
+    if (!cola.length) { avisarCola(); return; }
+    if (!app || enviando || !navigator.onLine) { avisarCola(); return; }
+    enviando = true;
+    try {
+      const lote = cola.slice(0, 200);
+      const r = await llamar({ accion: "visto", vistos: lote });
+      const recibidos = new Set(r.recibidos || []);
+      cola = cola.filter(v => !recibidos.has(v.link)); ls.set("radar.cola", JSON.stringify(cola));
+    } catch (e) { /* se reintenta: al volver la conexión, al volver a la app o cada 30 s */ }
+    finally { enviando = false; avisarCola(); }
+  }
+
+  async function leerEstados() {
+    if (!app || !navigator.onLine) return;
+    try {
+      const r = await llamar({ accion: "estado" });
+      estadosPlanilla = r.estados || {}; ls.set("radar.estados", JSON.stringify(estadosPlanilla));
+      pintar();
+    } catch (e) { /* sin conexión o planilla ocupada: queda lo último leído */ }
+  }
+
+  async function sincronizar() { await enviarCola(); await leerEstados(); }
+
+  // Al tocar un aviso (título o link de "No van") se registra como visto.
+  document.addEventListener("click", ev => {
+    const a = ev.target.closest && ev.target.closest("a[data-aviso]");
+    if (a) registrarVisto(a.getAttribute("href"));
+  });
+  // Volver a la app (después de leer el aviso) o recuperar la conexión: sincroniza.
+  window.addEventListener("online", sincronizar);
+  setInterval(() => { if (cola.length) enviarCola(); }, 30000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && detalle) sincronizar(); });
+
+  function coincide(a, q, portal, sem, seg) {
     if (portal && a.portal !== portal) return false;
+    if (seg) { const s = seguimientoDe(a); if ((s ? s.tipo : "pendiente") !== seg) return false; }
     if (sem && (!det(a) || det(a).semaforo !== sem)) return false;
     return !q || (a.puesto + " " + (a.empresa || "") + " " + (a.zona || "")).toLowerCase().includes(q);
   }
@@ -321,12 +420,14 @@
   function tarjeta(a) {
     const d = det(a);
     const cuando = fmtRel(a.fecha);
-    let h = '<article class="aviso ' + (d ? esc(d.semaforo) : "") + '">';
+    const s = seguimientoDe(a);
+    let h = '<article class="aviso ' + (d ? esc(d.semaforo) : "") + (s ? " " + s.tipo : "") + '">';
     h += '<div class="arriba">' +
+      (s ? '<span class="seguimiento ' + s.tipo + '">' + esc(s.texto) + '</span>' : "") +
       (d ? '<span class="semaforo ' + esc(d.semaforo) + '">' + esc(d.semaforo) + '</span>' : '<span class="semaforo">VA</span>') +
       (d && d.cv ? '<span class="cv">CV ' + esc(d.cv) + '</span>' : "") +
       '<span class="badge">' + esc(a.portal) + (cuando ? " · " + cuando : "") + '</span></div>';
-    h += '<h2><a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.puesto) + '</a></h2>';
+    h += '<h2><a data-aviso href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.puesto) + '</a></h2>';
     h += '<div class="empresa">' + esc(a.empresa || "Confidencial") + '</div>';
 
     // Las dos aristas: zona y sueldo, siempre a la vista.
@@ -358,11 +459,11 @@
   }
 
   function pintar() {
-    const q = $("q").value.toLowerCase().trim(), portal = $("portal").value, sem = $("semaforo").value;
-    const van = avisos.filter(a => a.veredicto === "VA" && coincide(a, q, portal, sem));
-    const novan = avisos.filter(a => a.veredicto !== "VA" && coincide(a, q, portal, ""));
+    const q = $("q").value.toLowerCase().trim(), portal = $("portal").value, sem = $("semaforo").value, seg = $("seguimiento").value;
+    const van = avisos.filter(a => a.veredicto === "VA" && coincide(a, q, portal, sem, seg));
+    const novan = avisos.filter(a => a.veredicto !== "VA" && coincide(a, q, portal, "", seg));
     const grupos = [1, 2, 3].map(z => [z, van.filter(a => a.prioridad === z)]).filter(([, l]) => l.length);
-    const buscando = Boolean(q || portal || sem);
+    const buscando = Boolean(q || portal || sem || seg);
     $("van").innerHTML = grupos.length
       ? grupos.map(([z, l]) => '<details class="grupo" data-z="' + z + '"' + (buscando || zonaAbierta(z) ? " open" : "") + '>' +
           '<summary class="zona">' + ZONAS[z] + ' <span class="n">· ' + l.length + '</span></summary>' +
@@ -371,9 +472,10 @@
     if (!buscando) $("van").querySelectorAll("details.grupo").forEach(g => g.addEventListener("toggle", () => guardarZona(g.dataset.z, g.open)));
     $("novan-titulo").textContent = "No van (" + novan.length + ")";
     $("novan").innerHTML = novan.map(a => {
-      const d = det(a);
-      return '<li><a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.puesto) + '</a> — ' +
+      const d = det(a), s = seguimientoDe(a);
+      return '<li' + (s ? ' class="' + s.tipo + '"' : "") + '><a data-aviso href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.puesto) + '</a> — ' +
         esc(a.empresa || "Confidencial") + ' <span class="portal">' + esc(a.portal) + '</span>' +
+        (s ? ' <span class="seguimiento ' + s.tipo + '">' + esc(s.texto) + '</span>' : "") +
         (d ? '<span class="por">' + esc(d.motivo) + '</span>' : "") + '</li>';
     }).join("");
   }
@@ -395,7 +497,7 @@
     [...new Set(avisos.map(a => a.portal))].sort().forEach(p => sel.insertAdjacentHTML("beforeend", '<option>' + esc(p) + '</option>'));
     pintarCabecera(run);
     pintar();
-    ["q", "portal", "semaforo"].forEach(id => $(id).addEventListener(id === "q" ? "input" : "change", pintar));
+    ["q", "portal", "semaforo", "seguimiento"].forEach(id => $(id).addEventListener(id === "q" ? "input" : "change", pintar));
 
     if (sobre && window.crypto && crypto.subtle) {
       $("candado").hidden = false;
