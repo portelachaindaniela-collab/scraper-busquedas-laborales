@@ -7,14 +7,19 @@
   "va": 0,
   "no_va": 0,
   "sin_revision": 7,
-  "limites_429": 7,
+  "limites_429": 9,
   "tokens_entrada": 0,
   "tokens_salida": 0,
   "costo_usd": 0,
   "errores": [
-   "error 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+   "429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+   "503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "error 504 DEADLINE_EXCEEDED: Deadline expired before operation could complete."
   ],
-  "modelo": "gemini-3.8-flash"
+  "cambios_de_modelo": [
+   "gemini-3.6-flash"
+  ],
+  "modelo": "gemini-3.6-flash"
  },
  "modelos_flash_disponibles": [
   "gemini-2.5-flash",
