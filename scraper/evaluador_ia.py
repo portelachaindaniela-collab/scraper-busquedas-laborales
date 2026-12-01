@@ -25,6 +25,7 @@ from .evaluador import NO_VA, VA, Evaluacion
 from .modelo import Aviso
 
 MODELO_POR_DEFECTO = "gemini-3.8-flash"
+MODELOS_RESPALDO = ["gemini-3.6-flash"]   # estable, nivel gratis (ai.google.dev, dic 2026)
 SIN_REVISION = "Sin revisión IA"
 ALERTAS_IA = ["sueldo bajo", "contrato temporal", "fines de semana", "lejos"]
 
@@ -162,10 +163,12 @@ def _sumar_alertas(ev: Evaluacion, alertas_ia: list[str]) -> None:
 
 
 class Limite(Exception):
-    """429 del nivel gratis. `espera` = segundos sugeridos por Google (si los dio)."""
-    def __init__(self, espera: float | None = None):
-        super().__init__("429")
+    """429 (límite del nivel gratis) o 503 (modelo saturado): conviene esperar y reintentar.
+    `espera` = segundos sugeridos por Google (si los dio)."""
+    def __init__(self, espera: float | None = None, detalle: str = ""):
+        super().__init__(detalle or "429")
         self.espera = espera
+        self.detalle = detalle
 
 
 def _cliente_gemini():
@@ -207,8 +210,8 @@ def _pedir(cliente, modelo: str, system: str, texto: str) -> tuple[dict | str, t
             ),
         )
     except errors.APIError as e:
-        if getattr(e, "code", None) == 429:
-            raise Limite(_espera_429(e)) from None
+        if getattr(e, "code", None) in (429, 503):
+            raise Limite(_espera_429(e), f"{e.code}: " + re.sub(r"\s+", " ", str(getattr(e, "message", "") or e))[:200]) from None
         msg = re.sub(r"\s+", " ", str(getattr(e, "message", "") or e))[:200]
         return f"error {getattr(e, 'code', '')} {getattr(e, 'status', '') or ''}: {msg}".strip(), (0, 0)
     except Exception as e:  # noqa: BLE001 - red, timeout: queda sin revisión
@@ -232,6 +235,13 @@ def _pedir(cliente, modelo: str, system: str, texto: str) -> tuple[dict | str, t
     return data, uso
 
 
+def _anotar(log: dict, detalle: str) -> None:
+    """Guarda hasta 4 errores distintos (sin datos personales) para diagnosticar."""
+    errores = log.setdefault("errores", [])
+    if detalle and detalle not in errores and len(errores) < 4:
+        errores.append(detalle)
+
+
 def revisar(pares: list[tuple[Aviso, Evaluacion]], perfil: dict, log: dict, cliente=None, dormir=time.sleep) -> None:
     """Revisa in-place los avisos que las reglas dejaron en VA. Siempre deja un resultado en cada uno."""
     candidatos = [(a, e) for a, e in pares if e.veredicto == VA]
@@ -250,6 +260,9 @@ def revisar(pares: list[tuple[Aviso, Evaluacion]], perfil: dict, log: dict, clie
     modelo = os.environ.get("GEMINI_MODEL", "").strip() or ia.get("modelo") or MODELO_POR_DEFECTO
     if not str(modelo).startswith("gemini"):
         modelo = MODELO_POR_DEFECTO          # un "claude-…" viejo en el perfil no aplica
+    # Si el modelo principal está saturado o sin cupo gratis (429/503 aun después de reintentar),
+    # se pasa a estos para el resto de la corrida. Todos con nivel gratis según ai.google.dev.
+    respaldos = [m for m in (ia.get("modelos_respaldo") or MODELOS_RESPALDO) if str(m).startswith("gemini") and m != modelo]
     tope = int(ia.get("max_avisos_por_corrida") or 100)
     pausa = float(ia.get("pausa_segundos", 7))
     if cliente is None:
@@ -273,24 +286,34 @@ def revisar(pares: list[tuple[Aviso, Evaluacion]], perfil: dict, log: dict, clie
             res, uso = _pedir(cliente, modelo, system, texto)
         except Limite as l1:
             log["limites_429"] += 1
+            _anotar(log, l1.detalle)
             dormir(min(max(l1.espera or 60, 5), 90))          # esperar y reintentar UNA vez
             try:
                 res, uso = _pedir(cliente, modelo, system, texto)
-            except Limite:
+            except Limite as l2:
                 log["limites_429"] += 1
-                seguidos_429 += 1
-                _sin_revision(ev, "límite del nivel gratis (429)")
-                log["sin_revision"] += 1
-                continue
+                _anotar(log, l2.detalle)
+                res = None
+                if respaldos:                                  # modelo saturado: pasar al de respaldo
+                    modelo = respaldos.pop(0)
+                    log.setdefault("cambios_de_modelo", []).append(modelo)
+                    try:
+                        res, uso = _pedir(cliente, modelo, system, texto)
+                    except Limite as l3:
+                        log["limites_429"] += 1
+                        _anotar(log, l3.detalle)
+                if res is None:
+                    seguidos_429 += 1
+                    _sin_revision(ev, "límite del nivel gratis (429)")
+                    log["sin_revision"] += 1
+                    continue
         seguidos_429 = 0
         log["tokens_entrada"] += uso[0]
         log["tokens_salida"] += uso[1]
         if not isinstance(res, dict):
             _sin_revision(ev, res.split(":")[0])          # en la hoja, sólo el tipo de falla
             log["sin_revision"] += 1
-            errores = log.setdefault("errores", [])
-            if res not in errores and len(errores) < 3:
-                errores.append(res)                        # el detalle, para diagnosticar
+            _anotar(log, res)
             continue
         log["revisados"] += 1
         _sumar_alertas(ev, res.get("alertas") or [])

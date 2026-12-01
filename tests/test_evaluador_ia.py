@@ -105,15 +105,37 @@ def test_429_espera_y_reintenta_una_vez(perfil):
     assert sport.revision_ia == VA, "después del 429 reintentó y anduvo"
     assert ih.semaforo == "AMARILLO" and "límite del nivel gratis" in ih.motivo
     assert 12 in esperas, "respetó el retryDelay que mandó Google"
-    assert len(g.llamadas) == 4 and log["limites_429"] == 3
+    # IH: 429, reintento 429 -> pasa al modelo de respaldo -> 429 otra vez -> AMARILLO
+    assert log["cambios_de_modelo"] == ["gemini-3.6-flash"]
+    assert len(g.llamadas) == 5 and log["limites_429"] == 4
 
 
 def test_tres_429_seguidos_cortan(perfil):
     pares = [_evaluar(perfil, _caso(n)) for n in ("SportClub", "IH Consultora", "Spazios", "Stopcar")]
     g = _Gemini({k: [_err429()] for k in ("SportClub", "IH CONSULTORA", "Spazios", "Stopcar")})
     evaluador_ia.revisar(pares, perfil, {}, cliente=g, dormir=lambda s: None)
-    assert len(g.llamadas) == 6, "3 avisos x 2 intentos; el 4º ya no se manda"
+    assert len(g.llamadas) == 7, "1º aviso: 2 intentos + 1 con el respaldo; 2º y 3º: 2 c/u; el 4º ya no se manda"
     assert all(e.semaforo == "AMARILLO" for _, e in pares)
+
+
+def test_modelo_saturado_pasa_al_respaldo(perfil):
+    pares = [_evaluar(perfil, _caso(n)) for n in ("SportClub", "IH Consultora")]
+    err503 = errors.ServerError(503, {"error": {"code": 503, "status": "UNAVAILABLE", "message": "high demand"}})
+    usados = []
+    class G(_Gemini):
+        def _gen(self, *, model, contents, config):
+            usados.append(model)
+            if model == "gemini-3.8-flash":
+                raise err503
+            return super()._gen(model=model, contents=contents, config=config)
+    g = G({"SportClub": [("STOP", {"veredicto": "VA", "motivo": "ok", "alertas": []})],
+           "IH CONSULTORA": [("STOP", {"veredicto": "NO VA", "motivo": "Chequeo 5: ventas.", "alertas": []})]})
+    log = {}
+    evaluador_ia.revisar(pares, {**perfil, "ia": {**(perfil.get("ia") or {}), "modelo": "gemini-3.8-flash"}}, log,
+                         cliente=g, dormir=lambda s: None)
+    assert usados == ["gemini-3.8-flash", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.6-flash"]
+    assert pares[0][1].revision_ia == VA and pares[1][1].veredicto == NO_VA
+    assert log["modelo"] == "gemini-3.6-flash" and any("503" in e for e in log["errores"])
 
 
 def test_sin_key_nunca_verde(perfil, monkeypatch):
