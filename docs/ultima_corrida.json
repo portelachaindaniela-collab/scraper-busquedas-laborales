@@ -1,5 +1,5 @@
 {
- "inicio": "2026-12-02T08:34:58+00:00",
+ "inicio": "2026-12-03T13:11:02+00:00",
  "ventana_horas": 48,
  "terminos": [
   "marketing",
@@ -20,16 +20,16 @@
  "portales": {
   "bumeran": {
    "estado": "ok",
-   "encontrados": 28,
+   "encontrados": 23,
    "errores": [],
    "apertura": {
-    "abiertos": 14,
+    "abiertos": 7,
     "fallidos": 0
    }
   },
   "zonajobs": {
    "estado": "ok",
-   "encontrados": 28,
+   "encontrados": 23,
    "errores": []
   },
   "computrabajo": {
@@ -39,65 +39,65 @@
   },
   "getonbrd": {
    "estado": "ok",
-   "encontrados": 15,
+   "encontrados": 11,
    "errores": []
   },
   "weremoto": {
    "estado": "ok",
-   "encontrados": 962,
+   "encontrados": 949,
    "errores": []
   },
   "linkedin": {
-   "estado": "parcial",
-   "encontrados": 50,
+   "estado": "ok",
+   "encontrados": 130,
    "errores": [
-    "prensa: LinkedIn bloqueó (HTTP 429)"
+    "abrir: LinkedIn bloqueó (HTTP 429)"
    ],
    "bloqueado": true,
    "apertura": {
-    "para_abrir": 74,
-    "abiertos": 0,
+    "para_abrir": 150,
+    "abiertos": 7,
     "fallidos": 0,
-    "quedan_pendientes": 74
+    "quedan_pendientes": 143
    }
   }
  },
  "duplicados": {
-  "ya_evaluados": 1103,
-  "repetidos_en_la_corrida": 64
+  "ya_evaluados": 1070,
+  "repetidos_en_la_corrida": 124
  },
  "ia": {
-  "candidatos": 22,
-  "revisados": 19,
-  "va": 6,
-  "no_va": 13,
-  "sin_revision": 3,
-  "limites_429": 4,
-  "tokens_entrada": 31993,
-  "tokens_salida": 15275,
+  "candidatos": 16,
+  "revisados": 16,
+  "va": 2,
+  "no_va": 14,
+  "sin_revision": 0,
+  "limites_429": 8,
+  "tokens_entrada": 27892,
+  "tokens_salida": 1037,
   "costo_usd": 0,
   "por_modelo": {
-   "gemini-3.6-flash": 15,
-   "gemini-3.5-flash-lite": 4
+   "gemini-3.5-flash-lite": 16
   },
   "errores": [
    "gemini-3.8-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-   "gemini-3.6-flash: error 504 DEADLINE_EXCEEDED: Deadline expired before operation could complete.",
-   "gemini-3.6-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+   "gemini-3.6-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "gemini-3.5-flash-lite: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   ],
   "cambios_de_modelo": [
-   "gemini-3.8-flash -> gemini-3.6-flash"
+   "gemini-3.8-flash -> gemini-3.6-flash",
+   "gemini-3.6-flash -> gemini-3.5-flash-lite"
   ],
   "modelo": "gemini-3.8-flash",
   "modelo_lite": "gemini-3.5-flash-lite"
  },
- "evaluados": 115,
- "van": 9,
- "no_van": 106,
+ "evaluados": 89,
+ "van": 2,
+ "no_van": 87,
  "planilla": {
   "estado": "ok",
-  "filas_agregadas": 115
+  "filas_agregadas": 89
  },
- "fin": "2026-12-02T09:03:42+00:00",
- "detalle_web": "ok (426 avisos, con conexión a la planilla)"
+ "fin": "2026-12-03T13:24:12+00:00",
+ "detalle_web": "ok (515 avisos, con conexión a la planilla)"
 }
