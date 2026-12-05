@@ -1,5 +1,5 @@
 {
- "inicio": "2026-12-04T19:39:15+00:00",
+ "inicio": "2026-12-05T19:09:15+00:00",
  "ventana_horas": 48,
  "terminos": [
   "marketing",
@@ -20,21 +20,21 @@
  "portales": {
   "bumeran": {
    "estado": "ok",
-   "encontrados": 21,
+   "encontrados": 16,
    "errores": [],
    "apertura": {
-    "abiertos": 13,
+    "abiertos": 1,
     "fallidos": 0
    }
   },
   "zonajobs": {
    "estado": "ok",
-   "encontrados": 21,
+   "encontrados": 16,
    "errores": []
   },
   "computrabajo": {
    "estado": "ok",
-   "encontrados": 234,
+   "encontrados": 225,
    "errores": []
   },
   "getonbrd": {
@@ -44,59 +44,54 @@
   },
   "weremoto": {
    "estado": "ok",
-   "encontrados": 1014,
+   "encontrados": 1040,
    "errores": []
   },
   "linkedin": {
-   "estado": "error",
-   "encontrados": 0,
+   "estado": "parcial",
+   "encontrados": 50,
    "errores": [
-    "marketing: LinkedIn bloqueó (HTTP 429)"
+    "prensa: LinkedIn bloqueó (HTTP 429)"
    ],
    "bloqueado": true,
    "apertura": {
-    "para_abrir": 142,
+    "para_abrir": 167,
     "abiertos": 0,
     "fallidos": 0,
-    "quedan_pendientes": 142
+    "quedan_pendientes": 167
    }
   }
  },
  "duplicados": {
-  "ya_evaluados": 1051,
-  "repetidos_en_la_corrida": 115
+  "ya_evaluados": 1110,
+  "repetidos_en_la_corrida": 118
  },
  "ia": {
-  "candidatos": 12,
-  "revisados": 10,
-  "va": 5,
-  "no_va": 5,
+  "candidatos": 9,
+  "revisados": 7,
+  "va": 4,
+  "no_va": 3,
   "sin_revision": 2,
-  "limites_429": 3,
-  "tokens_entrada": 17427,
-  "tokens_salida": 9699,
+  "limites_429": 0,
+  "tokens_entrada": 10806,
+  "tokens_salida": 7677,
   "costo_usd": 0,
   "por_modelo": {
-   "gemini-3.8-flash": 1,
-   "gemini-3.6-flash": 9
+   "gemini-3.8-flash": 7
   },
   "errores": [
-   "gemini-3.8-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
    "gemini-3.8-flash: error 504 DEADLINE_EXCEEDED: Deadline expired before operation could complete."
-  ],
-  "cambios_de_modelo": [
-   "gemini-3.8-flash -> gemini-3.6-flash"
   ],
   "modelo": "gemini-3.8-flash",
   "modelo_lite": "gemini-3.5-flash-lite"
  },
- "evaluados": 92,
- "van": 7,
- "no_van": 85,
+ "evaluados": 61,
+ "van": 6,
+ "no_van": 55,
  "planilla": {
   "estado": "ok",
-  "filas_agregadas": 92
+  "filas_agregadas": 61
  },
- "fin": "2026-12-04T19:56:29+00:00",
- "detalle_web": "ok (607 avisos, con conexión a la planilla)"
+ "fin": "2026-12-05T19:27:39+00:00",
+ "detalle_web": "ok (668 avisos, con conexión a la planilla)"
 }
