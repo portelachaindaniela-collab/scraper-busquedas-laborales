@@ -1,5 +1,5 @@
 {
- "inicio": "2026-12-05T19:09:15+00:00",
+ "inicio": "2026-12-06T19:07:11+00:00",
  "ventana_horas": 48,
  "terminos": [
   "marketing",
@@ -20,78 +20,67 @@
  "portales": {
   "bumeran": {
    "estado": "ok",
-   "encontrados": 16,
-   "errores": [],
-   "apertura": {
-    "abiertos": 1,
-    "fallidos": 0
-   }
+   "encontrados": 0,
+   "errores": []
   },
   "zonajobs": {
    "estado": "ok",
-   "encontrados": 16,
+   "encontrados": 0,
    "errores": []
   },
   "computrabajo": {
    "estado": "ok",
-   "encontrados": 225,
+   "encontrados": 230,
    "errores": []
   },
   "getonbrd": {
    "estado": "ok",
-   "encontrados": 3,
+   "encontrados": 2,
    "errores": []
   },
   "weremoto": {
    "estado": "ok",
-   "encontrados": 1040,
+   "encontrados": 1066,
    "errores": []
   },
   "linkedin": {
    "estado": "parcial",
-   "encontrados": 50,
+   "encontrados": 70,
    "errores": [
-    "prensa: LinkedIn bloqueó (HTTP 429)"
+    "asistente de marketing: LinkedIn bloqueó (HTTP 429)"
    ],
    "bloqueado": true,
    "apertura": {
-    "para_abrir": 167,
+    "para_abrir": 196,
     "abiertos": 0,
     "fallidos": 0,
-    "quedan_pendientes": 167
+    "quedan_pendientes": 196
    }
   }
  },
  "duplicados": {
-  "ya_evaluados": 1110,
-  "repetidos_en_la_corrida": 118
+  "ya_evaluados": 1198,
+  "repetidos_en_la_corrida": 72
  },
  "ia": {
-  "candidatos": 9,
-  "revisados": 7,
-  "va": 4,
-  "no_va": 3,
-  "sin_revision": 2,
+  "candidatos": 0,
+  "revisados": 0,
+  "va": 0,
+  "no_va": 0,
+  "sin_revision": 0,
   "limites_429": 0,
-  "tokens_entrada": 10806,
-  "tokens_salida": 7677,
+  "tokens_entrada": 0,
+  "tokens_salida": 0,
   "costo_usd": 0,
-  "por_modelo": {
-   "gemini-3.8-flash": 7
-  },
-  "errores": [
-   "gemini-3.8-flash: error 504 DEADLINE_EXCEEDED: Deadline expired before operation could complete."
-  ],
-  "modelo": "gemini-3.8-flash",
-  "modelo_lite": "gemini-3.5-flash-lite"
+  "por_modelo": {}
  },
- "evaluados": 61,
- "van": 6,
- "no_van": 55,
+ "evaluados": 32,
+ "van": 0,
+ "no_van": 32,
  "planilla": {
   "estado": "ok",
-  "filas_agregadas": 61
+  "filas_agregadas": 32
  },
- "fin": "2026-12-05T19:27:39+00:00",
- "detalle_web": "ok (668 avisos, con conexión a la planilla)"
+ "fin": "2026-12-06T19:14:05+00:00",
+ "detalle_web": "ok (700 avisos, con conexión a la planilla)"
 }
