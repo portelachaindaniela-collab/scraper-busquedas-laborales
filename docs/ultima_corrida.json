@@ -1,5 +1,5 @@
 {
- "inicio": "2026-12-06T19:07:11+00:00",
+ "inicio": "2026-12-08T00:23:50+00:00",
  "ventana_horas": 48,
  "terminos": [
   "marketing",
@@ -20,22 +20,26 @@
  "portales": {
   "bumeran": {
    "estado": "ok",
-   "encontrados": 0,
-   "errores": []
+   "encontrados": 18,
+   "errores": [],
+   "apertura": {
+    "abiertos": 4,
+    "fallidos": 0
+   }
   },
   "zonajobs": {
    "estado": "ok",
-   "encontrados": 0,
+   "encontrados": 18,
    "errores": []
   },
   "computrabajo": {
    "estado": "ok",
-   "encontrados": 230,
+   "encontrados": 237,
    "errores": []
   },
   "getonbrd": {
    "estado": "ok",
-   "encontrados": 2,
+   "encontrados": 5,
    "errores": []
   },
   "weremoto": {
@@ -44,43 +48,53 @@
    "errores": []
   },
   "linkedin": {
-   "estado": "parcial",
-   "encontrados": 70,
+   "estado": "error",
+   "encontrados": 0,
    "errores": [
-    "asistente de marketing: LinkedIn bloqueó (HTTP 429)"
+    "marketing: LinkedIn bloqueó (HTTP 429)"
    ],
    "bloqueado": true,
    "apertura": {
-    "para_abrir": 196,
+    "para_abrir": 167,
     "abiertos": 0,
     "fallidos": 0,
-    "quedan_pendientes": 196
+    "quedan_pendientes": 167
    }
   }
  },
  "duplicados": {
-  "ya_evaluados": 1198,
-  "repetidos_en_la_corrida": 72
+  "ya_evaluados": 1188,
+  "repetidos_en_la_corrida": 82
  },
  "ia": {
-  "candidatos": 0,
-  "revisados": 0,
-  "va": 0,
-  "no_va": 0,
+  "candidatos": 7,
+  "revisados": 7,
+  "va": 4,
+  "no_va": 3,
   "sin_revision": 0,
-  "limites_429": 0,
-  "tokens_entrada": 0,
-  "tokens_salida": 0,
+  "limites_429": 2,
+  "tokens_entrada": 11590,
+  "tokens_salida": 7651,
   "costo_usd": 0,
-  "por_modelo": {}
+  "por_modelo": {
+   "gemini-3.6-flash": 7
+  },
+  "errores": [
+   "gemini-3.8-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  ],
+  "cambios_de_modelo": [
+   "gemini-3.8-flash -> gemini-3.6-flash"
+  ],
+  "modelo": "gemini-3.8-flash",
+  "modelo_lite": "gemini-3.5-flash-lite"
  },
- "evaluados": 32,
- "van": 0,
- "no_van": 32,
+ "evaluados": 40,
+ "van": 4,
+ "no_van": 36,
  "planilla": {
   "estado": "ok",
-  "filas_agregadas": 32
+  "filas_agregadas": 40
  },
- "fin": "2026-12-06T19:14:05+00:00",
- "detalle_web": "ok (700 avisos, con conexión a la planilla)"
+ "fin": "2026-12-08T00:34:37+00:00",
+ "detalle_web": "ok (740 avisos, con conexión a la planilla)"
 }
