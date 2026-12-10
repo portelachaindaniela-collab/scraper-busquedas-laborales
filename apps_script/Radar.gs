@@ -599,7 +599,8 @@ var INSTRUCCIONES_PAQUETE = [
   '  podés reformularlos para usar el vocabulario del aviso, conservando cada número tal cual. Máximo 4 en el puesto',
   '  más relevante y 2 en los demás; cada bullet en una sola línea si se puede (máximo 20 palabras).',
   '- proyectos: los del CV base que sumen para este aviso (0 a 2), una línea cada uno.',
-  '- competencias: 3 o 4 grupos; sólo habilidades que figuren en el CV base, primero las que pide el aviso.',
+  '- competencias: 3 o 4 grupos; SÓLO habilidades escritas tal cual en el CV base (no agregues herramientas ni',
+  '  habilidades nuevas aunque el aviso las pida: esas van a "huecos"), primero las que pide el aviso.',
   '- educacion e idiomas: tal cual el CV base.',
   '- Tiene que entrar en UNA página A4: perfil de 3 oraciones, todo el CV en 380 a 460 palabras. Priorizá.',
   '- cambios: 3 a 6 líneas cortas para la candidata (con voseo) diciendo qué cambiaste y por qué.',
@@ -809,6 +810,12 @@ function verificarHechos_(cv, baseTexto) {
     textos = textos.concat(e.bullets || []);
   });
   (cv.proyectos || []).forEach(function (p) { textos.push(p.texto); });
+  (cv.competencias || []).forEach(function (g) {
+    (g.items || []).forEach(function (it) {
+      var n = norm_(it).replace(/\b(avanzado|basico|intermedio)\b/g, '').trim();
+      if (n && base.indexOf(n) < 0) anotar('La competencia "' + it + '" no figura en tu CV base: sacala o confirmá que la tenés.');
+    });
+  });
   textos.forEach(function (t) {
     (sinFechas(t).match(/\d[\d.,]*/g) || []).forEach(function (n) {
       var dig = n.replace(/\D/g, '');
