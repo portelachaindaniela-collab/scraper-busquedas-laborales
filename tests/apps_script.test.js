@@ -30,9 +30,9 @@ function cargar({ radar, postulaciones, mails, props }) {
     Utilities: { formatDate: (d, tz, f) => { const p = new Intl.DateTimeFormat("es-AR", { timeZone: tz, day: "2-digit", month: "2-digit" }).formatToParts(d); return p.find(x => x.type === "day").value.padStart(2, "0") + "/" + p.find(x => x.type === "month").value.padStart(2, "0"); } },
     ScriptApp: { getProjectTriggers: () => [], newTrigger: () => ({ timeBased: () => ({ everyHours: () => ({ create() {} }) }) }) },
     Gmail: { Users: { Messages: {
-      list: (u, o) => ({ messages: mails.filter(m => o.q.includes(m.tipo === "linkedin" ? "from:linkedin.com" : "in:sent")).map((m, i) => ({ id: m.tipo + i })) }),
+      list: (u, o) => ({ messages: mails.filter(m => o.q.includes(m.tipo === "linkedin" ? "from:linkedin.com" : m.tipo === "portal" ? "from:computrabajo.com" : "in:sent")).map(m => ({ id: m.tipo + mails.filter(x => x.tipo === m.tipo).indexOf(m) })) }),
       get: (u, id) => { const tipo = id.replace(/\d+$/, ""), m = mails.filter(x => x.tipo === tipo)[+id.match(/\d+$/)[0]];
-        return { internalDate: String(m.fecha), payload: { headers: Object.entries(m.headers).map(([name, value]) => ({ name, value })) } }; },
+        return { internalDate: String(m.fecha), snippet: m.snippet || "", payload: { headers: Object.entries(m.headers).map(([name, value]) => ({ name, value })) } }; },
     } } },
     JSON, Date, String, Number, Array, Math, Object, RegExp, Intl, Error, encodeURIComponent,
   };
@@ -238,6 +238,27 @@ ok(/^Postulada 01\/12 · seguimiento 09\/12$/.test(t.hojas.Radar.d[1][8]), "mail
 ok(t.hojas.Radar.d[2][8] === "Postulada 01/12", "mail al día siguiente no cuenta como seguimiento");
 t.ctx.revisarGmail();
 ok(t.hojas.Radar.d[1][8].split("seguimiento").length === 2, "no se anota dos veces el mismo seguimiento");
+
+
+// ── mails de los portales al postularte ──
+t = cargar({
+  radar: [
+    ["01/12/2026", "Analista de Marketing – Marketing Distribución", "DIFFUPAR S.A.", "CABA", "Bumeran", "https://www.bumeran.com.ar/empleos/x-1118694360.html", "VERDE", "", "Va - postular en Bumeran", "Marketing"],
+    ["01/12/2026", "Asistente de Marketing", "Stopcar", "Morón", "Computrabajo", "https://ar.computrabajo.com/ofertas-de-trabajo/x-1", "AMARILLO", "", "Va - postular en Computrabajo", "Marketing"],
+    ["01/12/2026", "Asistente de Marketing", "Otra", "CABA", "Bumeran", "https://www.bumeran.com.ar/empleos/y-2.html", "VERDE", "", "Va - postular en Bumeran", "Marketing"],
+    ["01/12/2026", "Jefa de Comunicación", "Z", "CABA", "LinkedIn", "https://ar.linkedin.com/jobs/view/1", "VERDE", "", "Va - postular en LinkedIn", "Marketing"],
+  ], postulaciones: [], mails: [
+    { tipo: "portal", fecha: dia(10, 12), headers: { Subject: "Ya recibieron tu postulación", From: "Bumeran <no_reply@bumeran.com>" },
+      snippet: "bumeran Ya estás un paso más cerca de tu nuevo trabajo Te postulaste a Analista de Marketing – Marketing Distribución Ver postulación Te acercamos" },
+    { tipo: "portal", fecha: dia(9, 12), headers: { Subject: "Seguimiento de tu postulación para el puesto Asistente de Marketing", From: "postulaciones@computrabajo.com" } },
+    { tipo: "portal", fecha: dia(9, 12), headers: { Subject: "Postulación en Indeed: Jefa de Comunicación", From: "indeedapply@indeed.com" } },
+  ],
+});
+t.ctx.revisarGmail();
+ok(/^Postulada 10\/12$/.test(t.hojas.Radar.d[1][8]), "Bumeran: «Te postulaste a…» marca Postulada");
+ok(/^Postulada 09\/12$/.test(t.hojas.Radar.d[2][8]), "Computrabajo: «Seguimiento de tu postulación para el puesto…» marca Postulada");
+ok(/^Va - postular/.test(t.hojas.Radar.d[3][8]), "el mismo puesto en OTRO portal no se toca");
+ok(/^Va - postular/.test(t.hojas.Radar.d[4][8]), "Indeed no marca un aviso de LinkedIn con el mismo título");
 
 console.log(fallas ? `\n${fallas} falla(s)` : "\nTodo OK");
 process.exit(fallas ? 1 : 0);
