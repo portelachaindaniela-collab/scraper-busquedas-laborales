@@ -45,7 +45,7 @@ from .portales.linkedin import LinkedIn
 from .portales.weremoto import Weremoto
 from .alertas import Alertas
 from .ubicacion import validar as validar_ubicacion
-from .salida import ENCABEZADO, fila_planilla, registro_detalle, registro_web
+from .salida import ENCABEZADO, fila_planilla, registro_detalle, registro_texto, registro_web
 
 
 def _construir_portales(bq: dict, solo: set[str] | None) -> dict:
@@ -287,6 +287,9 @@ def main(argv: list[str] | None = None) -> None:
     estado = store.guardar_detalle({a.url: registro_detalle(a, e) for a, e in pares}, vigentes,
                                    os.environ.get("RADAR_WEB_PASSWORD", ""), sheets.config_web())
     corrida["detalle_web"] = estado
+    # Texto completo de los que van (cifrado): la web lo usa para preparar la postulación.
+    corrida["textos_web"] = store.guardar_textos({a.url: registro_texto(a) for a, e in pares if e.veredicto == VA},
+                                                 vigentes, os.environ.get("RADAR_WEB_PASSWORD", ""))
     store.guardar_corrida(corrida)
     print(f"Detalle de la web: {estado}")
 

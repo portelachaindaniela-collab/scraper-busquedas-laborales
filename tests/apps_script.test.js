@@ -34,7 +34,7 @@ function cargar({ radar, postulaciones, mails, props }) {
       get: (u, id) => { const tipo = id.replace(/\d+$/, ""), m = mails.filter(x => x.tipo === tipo)[+id.match(/\d+$/)[0]];
         return { internalDate: String(m.fecha), payload: { headers: Object.entries(m.headers).map(([name, value]) => ({ name, value })) } }; },
     } } },
-    JSON, Date, String, Number, Array, Math, Object, RegExp, Intl,
+    JSON, Date, String, Number, Array, Math, Object, RegExp, Intl, Error, encodeURIComponent,
   };
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "apps_script", "Radar.gs"), "utf8"), ctx);
@@ -136,6 +136,83 @@ ok(RR[1][6] === "NEGRO" && RR[1][8] === "Descartado", "Va - postular -> NEGRO y 
 ok(RR[2][6] === "NEGRO" && RR[2][8] === "Visto 01/12", "Visto: cambia el semáforo pero NO el estado");
 ok(RR[3][6] === "VERDE" && RR[3][8] === "Va - postular en Bumeran" && RR[3][9] === "Marketing", "Descartado -> Va - postular");
 ok(RR[4][8] === "RECHAZADA 02/12", "RECHAZADA no se toca");
+
+
+// ── marcar (lo que marcás vos desde la web) ──
+t = cargar({
+  radar: [
+    F("Analista de Marketing", "Acme", "https://www.bumeran.com.ar/empleos/a-1.html", "Visto 01/12"),
+    F("Redactora", "Delta", "https://x.com/d", "RECHAZADA 02/12"),
+  ],
+  postulaciones: [["01/11/2026", "Coordinadora", "Epsilon", "", "Mail", "rrhh@epsilon.com", "", "", "POSTULADA - sin respuesta", ""]],
+  mails: [],
+});
+r = t.post({ token: "web", accion: "marcar", link: "https://bumeran.com.ar/empleos/a-1.html?x=1", estado: "postulada" });
+ok(r.ok && /^Postulada \d\d\/\d\d$/.test(t.hojas.Radar.d[1][8]), "marcar postulada por link (sin www ni parámetros)");
+r = t.post({ token: "web", accion: "marcar", link: "https://www.bumeran.com.ar/empleos/a-1.html", estado: "seguimiento" });
+ok(r.ok && /^Postulada \d\d\/\d\d · seguimiento \d\d\/\d\d$/.test(t.hojas.Radar.d[1][8]), "seguimiento se agrega al estado");
+r = t.post({ token: "web", accion: "marcar", link: "https://x.com/d", estado: "seguimiento" });
+ok(!r.ok, "no se puede hacer seguimiento de una rechazada");
+r = t.post({ token: "web", accion: "marcar", link: "https://x.com/d", estado: "entrevista" });
+ok(r.ok && /^Entrevista/.test(t.hojas.Radar.d[2][8]), "marcar a mano pisa RECHAZADA (lo decidís vos)");
+r = t.post({ token: "web", accion: "marcar", hoja: "Postulaciones", fila: 2, puesto: "Coordinadora", estado: "oferta" });
+ok(r.ok && /^Oferta/.test(t.hojas.Postulaciones.d[1][8]), "fila sin link: por hoja + fila + puesto");
+r = t.post({ token: "web", accion: "marcar", hoja: "Postulaciones", fila: 2, puesto: "Otra cosa", estado: "oferta" });
+ok(!r.ok, "si el puesto de esa fila no coincide, no toca nada");
+r = t.post({ token: "web", accion: "marcar", link: "https://nuevo.com/z", estado: "postulada", aviso: { puesto: "Nuevo", empresa: "Zeta", portal: "LinkedIn" } });
+ok(r.ok && r.agregada && t.hojas.Postulaciones.d[2][1] === "Nuevo" && t.hojas.Postulaciones.d[2][5] === "https://nuevo.com/z", "link desconocido: se agrega en Postulaciones");
+r = t.post({ token: "web", accion: "marcar", link: "https://x.com/d", estado: "cualquiera" });
+ok(!r.ok, "estado desconocido rechazado");
+r = t.post({ token: "web", accion: "estado" });
+ok(r.ok && r.postulaciones.length === 4 && r.postulaciones.some(p => p.puesto === "Coordinadora" && !p.link), "estado: lista Mis postulaciones (con y sin link)");
+ok(r.estados["x.com/d"] && /^Entrevista/.test(r.estados["x.com/d"].estado), "estado: entrevista por link");
+
+// ── preparar (Gemini y Docs simulados) ──
+const CV = ["DANIELA EJEMPLO", "MARKETING · CONTENIDOS", "Vicente López · dani@mail.com · +54 11 1234-5678 · linkedin.com/in/dani",
+  "PERFIL", "Marketing con 8 años.", "EXPERIENCIA", "CLUB X | Responsable de Comunicación 04/2016 – 06/2019",
+  "Alcance +170% (165.400 cuentas)", "Equipo de 7 personas", "OTRA | Analista 07/2024 – 05/2026"].join("\n");
+const paqueteOk = {
+  idioma: "es",
+  cv: { titular: "Marketing", perfil: "Marketing con 8 años y 99 campañas.", experiencia: [
+    { empresa: "CLUB X", cargo: "Responsable de Comunicación", fechas: "04/2016 – 06/2019", bullets: ["Alcance +170% (165.400 cuentas)"] },
+    { empresa: "Zeta SA", cargo: "Gerente", fechas: "2020", bullets: ["Hice 05 campañas"] }],
+    proyectos: [], competencias: [], educacion: [], idiomas: "Inglés" },
+  cambios: ["x"], carta: "Hola", respuestas: [], entrevista: { preguntas: [], huecos: [], para_preguntar: [] }, seguimiento: "s",
+};
+let enviados = [], respuestasGemini = [];
+t = cargar({ radar: [], postulaciones: [], mails: [], props: { GEMINI_API_KEY: "k", CV_DOCS: JSON.stringify({ Marketing: "https://docs.google.com/document/d/ABCDEFGHIJKLMNOPQRSTUVWX/edit", Datos: "ZZZZZZZZZZZZZZZZZZZZZZZZ" }) } });
+t.ctx.DocumentApp = { openById: id => ({ getBody: () => ({ getText: () => (id === "ABCDEFGHIJKLMNOPQRSTUVWX" ? CV : "") }) }) };
+t.ctx.UrlFetchApp = { fetch: (url, o) => {
+  enviados.push({ url, cuerpo: JSON.parse(o.payload) });
+  const [codigo, datos] = respuestasGemini.shift();
+  return { getResponseCode: () => codigo, getContentText: () => JSON.stringify(codigo === 200 ? { candidates: [{ finishReason: "STOP", content: { parts: [{ text: JSON.stringify(datos) }] } }] } : { error: { message: "x" } }) };
+} };
+t.ctx.crearDocCV_ = (cv, base) => { t.base = base; return { id: "DOC1234567890ABCDEFGHIJK", url: "https://docs.google.com/document/d/DOC1234567890ABCDEFGHIJK/edit", pdf: "https://docs.google.com/document/d/DOC1234567890ABCDEFGHIJK/export?format=pdf" }; };
+const aviso = { puesto: "Analista", empresa: "Acme", descripcion: "Buscamos analista de marketing con experiencia en redes y contenidos para marca deportiva. ".repeat(3) };
+respuestasGemini = [[429, null], [200, paqueteOk]];
+r = t.post({ token: "web", accion: "preparar", link: "https://a.com/1", cv: "marketing", aviso });
+ok(r.ok && !r.guardado && r.modelo === "gemini-3.6-flash", "preparar: ante 429 pasa al modelo siguiente");
+const mandado = enviados[1].cuerpo.contents[0].parts[0].text;
+ok(!/DANIELA|EJEMPLO|dani@mail|1234-5678|linkedin\.com\/in/i.test(mandado) && /165\.400/.test(mandado), "a Gemini NO van nombre, mail, teléfono ni LinkedIn (sí los logros)");
+ok(t.base.nombre === "DANIELA EJEMPLO" && /dani@mail\.com/.test(t.base.contacto), "nombre y contacto quedan para armar el Doc");
+ok(r.paquete.advertencias.some(a => /"99"/.test(a)) && r.paquete.advertencias.some(a => /Zeta SA/.test(a)) && !r.paquete.advertencias.some(a => /165/.test(a)) && r.paquete.advertencias.some(a => /"05"/.test(a)),
+  "chequeo de hechos: avisa números y empresas que no están en el CV base");
+ok(t.hojas["Preparación"] && t.hojas["Preparación"].d.length === 2, "se guarda en la hoja Preparación");
+r = t.post({ token: "web", accion: "preparar", link: "https://a.com/1?utm=x", cv: "marketing", aviso });
+ok(r.ok && r.guardado && r.doc.id === "DOC1234567890ABCDEFGHIJK" && enviados.length === 2, "la segunda vez devuelve lo guardado sin llamar a Gemini");
+r = t.post({ token: "web", accion: "estado" });
+ok(r.preparados["a.com/1"] && /DOC1234567890ABCDEFGHIJK/.test(r.preparados["a.com/1"].doc), "estado: marca los avisos ya preparados");
+respuestasGemini = [[200, { respuestas: [{ pregunta: "¿Pretensión?", respuesta: "[COMPLETAR: monto]" }] }]];
+r = t.post({ token: "web", accion: "responder", link: "https://a.com/1", preguntas: "¿Pretensión?" });
+ok(r.ok && r.paquete.respuestas[0].formulario && t.hojas["Preparación"].d.length === 2, "responder: suma respuestas al mismo paquete");
+r = t.post({ token: "web", accion: "preparar", link: "https://a.com/2", cv: "marketing", aviso: { puesto: "x", descripcion: "corta" } });
+ok(!r.ok && /descripción/.test(r.error), "sin descripción del aviso no prepara");
+respuestasGemini = [[429, null], [429, null], [503, null]];
+r = t.post({ token: "web", accion: "preparar", link: "https://a.com/3", cv: "marketing", aviso });
+ok(!r.ok && /no pudo/.test(r.error), "sin cupo en ningún modelo: error claro");
+t.props.GEMINI_API_KEY = "";
+r = t.post({ token: "web", accion: "preparar", link: "https://a.com/4", cv: "marketing", aviso });
+ok(!r.ok && /GEMINI_API_KEY/.test(r.error), "sin key: lo dice");
 
 console.log(fallas ? `\n${fallas} falla(s)` : "\nTodo OK");
 process.exit(fallas ? 1 : 0);

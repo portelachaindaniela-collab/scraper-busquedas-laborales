@@ -23,7 +23,7 @@
     --ink: #1b1f24; --ink-soft: #5b636e; --ink-faint: #8b93a0;
     --accent: #2f6f8f; --ok: #2f7f4f; --ok-bg: #e6f3eb; --warn: #9a6512; --warn-bg: #fbf0dc;
     --err: #b63e2a; --err-bg: #fbe9e5; --black: #2a2f36; --focus: #2f6f8f;
-    --info: #1f7fbf; --info-bg: #eaf5fd;
+    --info: #1f7fbf; --info-bg: #eaf5fd; --violeta: #6b4bb8; --violeta-bg: #f1ecfb;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -31,7 +31,7 @@
       --ink: #e7eaee; --ink-soft: #a3acb8; --ink-faint: #6f7987;
       --accent: #6fb3cf; --ok: #5cc27f; --ok-bg: #16281e; --warn: #e0ad55; --warn-bg: #2c2414;
       --err: #e2765f; --err-bg: #2e1a16; --black: #8b93a0; --focus: #6fb3cf;
-      --info: #5bb6ee; --info-bg: #142634;
+      --info: #5bb6ee; --info-bg: #142634; --violeta: #b49cf0; --violeta-bg: #221b33;
     }
   }
   :root[data-theme="dark"] {
@@ -39,7 +39,7 @@
     --ink: #e7eaee; --ink-soft: #a3acb8; --ink-faint: #6f7987;
     --accent: #6fb3cf; --ok: #5cc27f; --ok-bg: #16281e; --warn: #e0ad55; --warn-bg: #2c2414;
     --err: #e2765f; --err-bg: #2e1a16; --black: #8b93a0; --focus: #6fb3cf;
-    --info: #5bb6ee; --info-bg: #142634;
+    --info: #5bb6ee; --info-bg: #142634; --violeta: #b49cf0; --violeta-bg: #221b33;
   }
 
   * { box-sizing: border-box; }
@@ -194,6 +194,72 @@
   details.novan .por { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
   details.novan .portal { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--ink-faint); }
 
+  /* estados que marcás vos */
+  .aviso.entrevista { border-left-color: var(--violeta); background: var(--violeta-bg); }
+  .aviso.oferta { border-left-color: var(--ok); background: var(--ok-bg); }
+  .aviso.rechazada, .aviso.descartada { opacity: .55; }
+  .seguimiento.entrevista { background: var(--violeta); color: var(--bg); }
+  .seguimiento.oferta { background: var(--ok); color: var(--bg); }
+  .seguimiento.rechazada { background: var(--err-bg); color: var(--err); }
+  .seguimiento.descartada { background: var(--surface-2); color: var(--ink-faint); }
+  .toca { font-size: 11.5px; padding: 2px 8px; border-radius: 7px; background: var(--warn-bg); color: var(--warn); font-weight: 600; white-space: nowrap; }
+  .preparada { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--accent); font-family: "IBM Plex Mono", monospace; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .acciones .btn { flex: 1 1 150px; padding: 8px 10px; min-height: 40px; font-size: 14px; }
+  .acciones select, .misposts select {
+    flex: 1 1 130px; min-width: 0; min-height: 40px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface); padding: 6px 8px; font-size: 14px;
+  }
+
+  /* Mis postulaciones */
+  details.misposts { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px 12px; margin: 10px 0 4px; }
+  details.misposts > summary { cursor: pointer; list-style: none; padding: 10px 0; min-height: 44px; font-weight: 600; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  details.misposts > summary::-webkit-details-marker { display: none; }
+  details.misposts > summary .n { font-weight: 400; color: var(--ink-soft); font-size: 13px; }
+  .misposts ul { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 0; }
+  .misposts li { padding: 10px 0; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+  .misposts .fila1 { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 14px; overflow-wrap: anywhere; }
+  .misposts .fila1 b { font-weight: 600; }
+  .misposts .fila2 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .misposts .btn.sec { min-height: 40px; }
+  .misposts .fria { font-size: 12px; color: var(--ink-faint); }
+
+  /* panel de la postulación preparada */
+  dialog.panel {
+    width: min(760px, 100vw); max-width: 100vw; max-height: 100dvh; margin: auto; padding: 0;
+    border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--ink);
+  }
+  @media (max-width: 640px) { dialog.panel { width: 100vw; height: 100dvh; border-radius: 0; border: 0; } }
+  dialog.panel::backdrop { background: rgba(10, 12, 16, .55); }
+  .panel .cab { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: calc(12px + env(safe-area-inset-top)) 14px 0; }
+  .panel .cab h3 { margin: 0 34px 2px 0; font-size: 16px; line-height: 1.3; }
+  .panel .cab .sub { font-size: 12.5px; color: var(--ink-soft); }
+  .panel .cerrar { position: absolute; right: 8px; top: calc(6px + env(safe-area-inset-top)); width: 40px; height: 40px; border: 0; background: transparent; font-size: 22px; cursor: pointer; color: var(--ink-soft); }
+  .tabs { display: flex; gap: 2px; overflow-x: auto; margin-top: 8px; scrollbar-width: none; }
+  .tabs button { flex: none; border: 0; background: transparent; padding: 9px 8px; min-height: 42px; font-weight: 600; font-size: 14px; color: var(--ink-soft); border-bottom: 2px solid transparent; cursor: pointer; }
+  .tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .panel .cuerpo { padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+  .panel .cuerpo h4 { margin: 8px 0 0; font-size: 13px; font-family: "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); }
+  .panel .texto { white-space: pre-wrap; background: var(--surface-2); border-radius: 10px; padding: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+  .panel .aviso-ia { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+  .panel .aviso-ia ul, .panel ul.listap { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+  .panel .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .panel .links a { flex: 1 1 160px; text-align: center; text-decoration: none; }
+  .panel .cvprev { border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
+  .panel .cvprev .exp b { font-weight: 600; }
+  .panel .cvprev ul { margin: 2px 0 0; padding-left: 18px; }
+  .panel details.q { border-top: 1px solid var(--border); padding: 8px 0; }
+  .panel details.q summary { cursor: pointer; font-weight: 600; }
+  .panel details.q p { margin: 6px 0 0; }
+  .panel .qa { border-top: 1px solid var(--border); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .panel textarea { width: 100%; min-height: 110px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg); padding: 10px; font: inherit; font-size: 16px; }
+  .panel .pie { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px calc(18px + env(safe-area-inset-bottom)); }
+  .panel .cargando { padding: 30px 14px; text-align: center; color: var(--ink-soft); }
+  .copiar { align-self: flex-start; }
+  .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50;
+    background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; max-width: 92vw; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+
   .nota { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-faint); line-height: 1.6; }
   [hidden] { display: none !important; }
 </style>
@@ -234,8 +300,13 @@
       <option value="pendiente">Sin ver</option>
       <option value="visto">Vistos</option>
       <option value="postulado">Postulados</option>
+      <option value="seguir">Hacer seguimiento</option>
+      <option value="entrevista">Entrevistas</option>
+      <option value="cerrado">Rechazados / descartados</option>
     </select>
   </div>
+
+  <details class="misposts" id="misposts" hidden></details>
 
   <div id="van"></div>
 
@@ -248,6 +319,9 @@
   El análisis (semáforo, motivo, huecos, CV, sueldo y alertas) se publica cifrado y se descifra
   en este navegador con la contraseña. Orden: CABA y zona norte, después remoto, después el resto.</p>
 </div>
+
+<dialog class="panel" id="panel" aria-labelledby="panel-titulo"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
   const CLAVE_LS = "radar.pass";
@@ -267,7 +341,7 @@
     del(k) { try { localStorage.removeItem(k); } catch (e) {} },
   };
 
-  let avisos = [], sobre = null, detalle = null, app = null;
+  let avisos = [], sobre = null, detalle = null, app = null, passActual = null;
 
   // ── descifrado: PBKDF2-SHA256 -> AES-256-GCM (mismo esquema que scraper/cifrado.py) ──
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -285,6 +359,7 @@
     btn.disabled = true; msg.className = "msg"; msg.textContent = "Descifrando…";
     try {
       const paquete = await descifrar(sobre, pass);
+      passActual = pass;
       // formato nuevo: {avisos, app}; el viejo era directamente {link: detalle}
       detalle = paquete && paquete.avisos ? paquete.avisos : paquete;
       app = paquete && paquete.app && paquete.app.url ? paquete.app : null;
@@ -306,7 +381,7 @@
   }
 
   function bloquear() {
-    ls.del(CLAVE_LS); detalle = null; app = null;
+    ls.del(CLAVE_LS); detalle = null; app = null; passActual = null; textos = null;
     $("form-pass").hidden = false; $("abierto").hidden = true; $("semaforo").hidden = true; $("semaforo").value = "";
     $("seguimiento").hidden = true; $("seguimiento").value = "";
     pintar();
@@ -349,10 +424,15 @@
     return base.charAt(0).toUpperCase() + base.slice(1).toLowerCase();
   };
 
+  // Tipo de un estado de la planilla.
+  const tipoEstado = e => /rechaz/i.test(e) ? "rechazada" : /oferta/i.test(e) ? "oferta" : /entrevist/i.test(e) ? "entrevista"
+    : /descartada/i.test(e) ? "descartada" : /postulad/i.test(e) ? "postulado" : /^visto/i.test(e) ? "visto" : null;
+
   function seguimientoDe(a) {
     const k = clave(a.link), s = estadosPlanilla[k];
-    if (s && /postulad|rechaz|entrevist/i.test(s.estado))
-      return { tipo: "postulado", texto: etiquetaCorta(s.estado), completo: s.estado };
+    const tipo = s && tipoEstado(s.estado);
+    if (tipo && tipo !== "visto")
+      return { tipo, texto: etiquetaCorta(s.estado), completo: s.estado, toca: tocaSeguimiento(s.estado) };
     if (s && /^visto/i.test(s.estado)) return { tipo: "visto", texto: s.estado.replace(/^visto\s*/i, "Visto el ") };
     if (vistosLocales[k]) return { tipo: "visto", texto: "Visto el " + ddmm(vistosLocales[k]) };
     return null;
@@ -360,7 +440,7 @@
 
   function registrarVisto(link) {
     const k = clave(link);
-    if (vistosLocales[k] || (estadosPlanilla[k] && /postulad|rechaz|entrevist|^visto/i.test(estadosPlanilla[k].estado))) return;
+    if (vistosLocales[k] || (estadosPlanilla[k] && tipoEstado(estadosPlanilla[k].estado))) return;
     const ts = Date.now();
     vistosLocales[k] = ts; ls.set("radar.vistos", JSON.stringify(vistosLocales));
     cola.push({ link, ts }); ls.set("radar.cola", JSON.stringify(cola));
@@ -398,6 +478,9 @@
     try {
       const r = await llamar({ accion: "estado" });
       estadosPlanilla = r.estados || {}; ls.set("radar.estados", JSON.stringify(estadosPlanilla));
+      misPostulaciones = r.postulaciones || []; ls.set("radar.postulaciones", JSON.stringify(misPostulaciones));
+      rechazadas = r.rechazadas || 0;
+      preparados = r.preparados || {}; ls.set("radar.preparados", JSON.stringify(preparados));
       pintar();
     } catch (e) { /* sin conexión o planilla ocupada: queda lo último leído */ }
   }
@@ -416,7 +499,13 @@
 
   function coincide(a, q, portal, sem, seg) {
     if (portal && a.portal !== portal) return false;
-    if (seg) { const s = seguimientoDe(a); if ((s ? s.tipo : "pendiente") !== seg) return false; }
+    if (seg) {
+      const s = seguimientoDe(a), t = s ? s.tipo : "pendiente";
+      const pasa = seg === "postulado" ? ["postulado", "entrevista", "oferta"].includes(t)
+        : seg === "seguir" ? Boolean(s && s.toca && s.toca.debe)
+        : seg === "cerrado" ? ["rechazada", "descartada"].includes(t) : t === seg;
+      if (!pasa) return false;
+    }
     if (sem && (!det(a) || det(a).semaforo !== sem)) return false;
     return !q || (a.puesto + " " + (a.empresa || "") + " " + (a.zona || "")).toLowerCase().includes(q);
   }
@@ -430,6 +519,8 @@
     let h = '<article class="aviso ' + (d ? esc(d.semaforo) : "") + (s ? " " + s.tipo : "") + '">';
     h += '<div class="arriba">' +
       (s ? '<span class="seguimiento ' + s.tipo + '"' + (s.completo ? ' title="' + esc(s.completo) + '"' : "") + '>' + esc(s.texto) + '</span>' : "") +
+      (s && s.toca && s.toca.debe ? '<span class="toca">Hacer seguimiento</span>' : "") +
+      (preparados[clave(a.link)] ? '<span class="preparada">postulación lista</span>' : "") +
       (d ? '<span class="semaforo ' + esc(d.semaforo) + '">' + esc(d.semaforo) + '</span>' : '<span class="semaforo">VA</span>') +
       (d && d.cv ? '<span class="cv">CV ' + esc(d.cv) + '</span>' : "") +
       '<span class="badge">' + esc(a.portal) + (cuando ? " · " + cuando : "") + '</span></div>';
@@ -460,11 +551,13 @@
       if (d.alertas && d.alertas.length)
         h += '<ul class="alertas-det">' + d.alertas.map(x => '<li>⚠ ' + esc(x) + '</li>').join("") + '</ul>';
       h += '</details>';
+      if (app) h += acciones(a, s);
     }
     return h + '</article>';
   }
 
   function pintar() {
+    pintarMisPostulaciones();
     const q = $("q").value.toLowerCase().trim(), portal = $("portal").value, sem = $("semaforo").value, seg = $("seguimiento").value;
     const van = avisos.filter(a => a.veredicto === "VA" && coincide(a, q, portal, sem, seg));
     const novan = avisos.filter(a => a.veredicto !== "VA" && coincide(a, q, portal, "", seg));
@@ -485,6 +578,276 @@
         (d ? '<span class="por">' + esc(d.motivo) + '</span>' : "") + '</li>';
     }).join("");
   }
+
+  // ── Mis postulaciones, estados que marcás vos y seguimiento ──
+  let misPostulaciones = leerJSON("radar.postulaciones", []);   // [{hoja, fila, puesto, empresa, estado, link}]
+  let preparados = leerJSON("radar.preparados", {});            // clave -> {fecha, doc}
+  let rechazadas = 0;
+  let textos = null;                                            // link -> texto completo del aviso (descifrado)
+  const paquetes = {};                                          // clave -> respuesta de "preparar"
+  let panelActual = null;
+
+  // "dd/mm" -> fecha (este año, o el anterior si quedaría en el futuro)
+  function fechaDDMM(dd, mm) {
+    const hoy = new Date();
+    const d = new Date(hoy.getFullYear(), mm - 1, dd);
+    if (d - hoy > 2 * 864e5) d.setFullYear(d.getFullYear() - 1);
+    return d;
+  }
+
+  // Cadencia de seguimiento (como career-ops): postulada -> a los 7 días; entrevista -> a los 5.
+  // Cuenta desde la última fecha del estado ("Postulada 01/12 · seguimiento 09/12").
+  // Después de 2 seguimientos sin respuesta a una postulación, no insiste más.
+  function tocaSeguimiento(estado) {
+    const e = String(estado || ""), t = tipoEstado(e);
+    if (t !== "postulado" && t !== "entrevista") return null;
+    const fechas = [...e.matchAll(/\b(\d{1,2})\/(\d{1,2})\b/g)];
+    if (!fechas.length) return null;
+    const ult = fechas[fechas.length - 1];
+    const dias = Math.floor((Date.now() - fechaDDMM(+ult[1], +ult[2])) / 864e5);
+    const seguimientos = (e.match(/seguimiento/gi) || []).length;
+    if (dias < (t === "entrevista" ? 5 : 7)) return { debe: false, dias };
+    if (t === "postulado" && seguimientos >= 2) return { debe: false, fria: true, dias };
+    return { debe: true, dias, seguimientos };
+  }
+
+  function selectorEstado(ref, tipo) {
+    const ops = [["", "Marcar…"], ["postulada", "Me postulé"], ["entrevista", "Entrevista"], ["rechazada", "Me rechazaron"],
+                 ["oferta", "Oferta"], ["descartada", "No me interesa"]];
+    if (tipo === "postulado" || tipo === "entrevista") ops.splice(1, 0, ["seguimiento", "Hice seguimiento"]);
+    return '<select aria-label="Marcar estado" data-marcar="' + esc(JSON.stringify(ref)) + '">' +
+      ops.map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join("") + '</select>';
+  }
+
+  function acciones(a, s) {
+    const listo = preparados[clave(a.link)];
+    return '<div class="acciones"><button class="btn sec" type="button" data-preparar="' + esc(a.link) + '">' +
+      (listo ? "Ver postulación" : "Preparar postulación") + '</button>' + selectorEstado({ link: a.link }, s ? s.tipo : null) + '</div>';
+  }
+
+  function itemPostulacion(p) {
+    const ref = p.link ? { link: p.link } : { hoja: p.hoja, fila: p.fila, puesto: p.puesto };
+    const k = clave(p.link);
+    return '<li><div class="fila1">' +
+      (p.link ? '<a data-aviso href="' + esc(p.link) + '" target="_blank" rel="noopener"><b>' + esc(p.puesto) + '</b></a>' : '<b>' + esc(p.puesto) + '</b>') +
+      '<span>— ' + esc(p.empresa || "Confidencial") + '</span>' +
+      '<span class="seguimiento ' + p.tipo + '" title="' + esc(p.estado) + '">' + esc(etiquetaCorta(p.estado)) + '</span></div>' +
+      '<div class="fila2">' +
+      (p.toca && p.toca.debe ? '<span class="toca">Hacer seguimiento · hace ' + p.toca.dias + ' días</span>'
+        : p.toca && p.toca.fria ? '<span class="fria">Sin respuesta después de 2 seguimientos: no insistas más.</span>' : "") +
+      (k && (preparados[k] || avisos.some(a => clave(a.link) === k && a.veredicto === "VA"))
+        ? '<button class="btn sec" type="button" data-preparar="' + esc(p.link) + '">' + (preparados[k] ? "Ver postulación" : "Preparar postulación") + '</button>' : "") +
+      selectorEstado(ref, p.tipo) + '</div></li>';
+  }
+
+  function pintarMisPostulaciones() {
+    const box = $("misposts");
+    if (!detalle || !app || !misPostulaciones.length) { box.hidden = true; return; }
+    const lista = misPostulaciones.map(p => Object.assign({}, p, { toca: tocaSeguimiento(p.estado), tipo: tipoEstado(p.estado) || "postulado" }));
+    const peso = p => p.toca && p.toca.debe ? 0 : p.tipo === "oferta" ? 1 : p.tipo === "entrevista" ? 2 : 3;
+    lista.sort((a, b) => peso(a) - peso(b) || b.fila - a.fila);
+    const deben = lista.filter(p => p.toca && p.toca.debe).length;
+    const entrevistas = lista.filter(p => p.tipo === "entrevista").length;
+    box.innerHTML = '<summary>Mis postulaciones <span class="n">· ' + lista.length + (lista.length === 1 ? " activa" : " activas") +
+      (entrevistas ? " · " + entrevistas + " en entrevista" : "") + (rechazadas ? " · " + rechazadas + " rechazos" : "") + '</span>' +
+      (deben ? '<span class="toca">' + deben + ' para hacer seguimiento</span>' : "") + '</summary>' +
+      '<ul>' + lista.map(itemPostulacion).join("") + '</ul>';
+    const g = ls.get("radar.misposts");
+    box.open = g === null ? deben > 0 : g === "1";
+    box.hidden = false;
+  }
+  $("misposts").addEventListener("toggle", () => ls.set("radar.misposts", $("misposts").open ? "1" : "0"));
+
+  let toastT = null;
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3500);
+  }
+
+  async function marcar(ref, estado) {
+    if (!estado) return;
+    if (!app) { toast("Poné la contraseña para marcar."); return; }
+    if (!navigator.onLine) { toast("Sin conexión: probá de nuevo cuando vuelva."); pintar(); return; }
+    const av = ref.link ? avisos.find(x => clave(x.link) === clave(ref.link)) : null;
+    const d = av ? det(av) : null;
+    const extra = av ? { aviso: { puesto: av.puesto, empresa: av.empresa, zona: av.zona, portal: av.portal,
+                                  semaforo: d && d.semaforo, cv: d && d.cv } } : {};
+    try {
+      const r = await llamar(Object.assign({ accion: "marcar", estado }, ref, extra));
+      if (ref.link) { estadosPlanilla[clave(ref.link)] = { estado: r.estado, hoja: r.hoja }; ls.set("radar.estados", JSON.stringify(estadosPlanilla)); }
+      const i = misPostulaciones.findIndex(p => (ref.link ? clave(p.link) === clave(ref.link) : p.hoja === ref.hoja && p.fila === ref.fila));
+      if (i >= 0) misPostulaciones[i].estado = r.estado;
+      toast(estado === "seguimiento" ? "Seguimiento anotado." : "Listo: " + etiquetaCorta(r.estado));
+      pintar();
+      if (panelActual && panelActual.r) pintarPanel();
+      leerEstados();
+    } catch (e) {
+      toast("No se pudo marcar: " + e.message);
+      pintar();
+    }
+  }
+
+  // ── Postulación preparada (CV adaptado, carta, respuestas, entrevista, seguimiento) ──
+  async function cargarTextos() {
+    if (textos) return textos;
+    const sob = await fetch("textos.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+    textos = sob && sob.datos && passActual ? await descifrar(sob, passActual).catch(() => ({})) : {};
+    return textos;
+  }
+
+  const cabPanel = (info, sub) => '<div class="cab"><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>' +
+    '<h3 id="panel-titulo">' + esc(info.puesto) + '</h3><div class="sub">' + esc(info.empresa || "Confidencial") + (sub ? " · " + esc(sub) : "") + '</div>';
+
+  function infoDe(link) {
+    const k = clave(link);
+    const av = avisos.find(x => clave(x.link) === k), p = misPostulaciones.find(x => clave(x.link) === k);
+    return { av, info: av ? { puesto: av.puesto, empresa: av.empresa } : p ? { puesto: p.puesto, empresa: p.empresa } : { puesto: "Aviso", empresa: "" } };
+  }
+
+  async function abrirPanel(link, rehacer) {
+    const k = clave(link), { av, info } = infoDe(link);
+    panelActual = { link, info, tab: panelActual && panelActual.link === link ? panelActual.tab : "cv" };
+    const dlg = $("panel");
+    const nuevo = rehacer || !preparados[k];
+    dlg.innerHTML = cabPanel(info) + '</div><div class="cargando">' +
+      (nuevo ? "Preparando tu postulación con IA… puede tardar un minuto. No cierres la app." : "Abriendo…") + '</div>';
+    if (!dlg.open) dlg.showModal();
+    try {
+      let r = !rehacer && paquetes[k];
+      if (!r) {
+        if (!app) throw new Error("poné la contraseña para usar esto");
+        if (!navigator.onLine) throw new Error("sin conexión");
+        const cuerpo = { accion: "preparar", link, rehacer: Boolean(rehacer) };
+        if (av) {
+          const t = await cargarTextos(), d = det(av);
+          cuerpo.cv = d && d.cv;
+          cuerpo.aviso = { puesto: av.puesto, empresa: av.empresa, zona: av.zona, modalidad: av.modalidad, descripcion: t[av.link] || "" };
+        }
+        r = await llamar(cuerpo);
+        paquetes[k] = r;
+        preparados[k] = { fecha: r.fecha, doc: r.doc ? r.doc.url : "" };
+        ls.set("radar.preparados", JSON.stringify(preparados));
+        pintar();
+      }
+      if (!panelActual || panelActual.link !== link) return;   // la cerraste y abriste otra
+      panelActual.r = r;
+      pintarPanel();
+    } catch (e) {
+      const m = String(e.message || e);
+      dlg.innerHTML = cabPanel(info) + '</div><div class="cuerpo"><div class="aviso-ia">No se pudo: ' + esc(m) + '</div>' +
+        (/GEMINI_API_KEY|CV_DOCS|acción desconocida/.test(m) ? '<p>Falta terminar de configurar el Apps Script de la planilla (ver el README, sección «Preparar postulación»).</p>' : "") +
+        '</div>';
+    }
+  }
+
+  function cvPrevia(cv) {
+    if (!cv) return "";
+    let h = '<div class="cvprev"><div><b>' + esc(cv.titular) + '</b></div><div>' + esc(cv.perfil) + '</div>';
+    (cv.experiencia || []).forEach(e => {
+      h += '<div class="exp"><b>' + esc(e.empresa) + '</b> | ' + esc(e.cargo) + ' <span class="dim">' + esc(e.fechas) + '</span>' +
+        (e.bullets && e.bullets.length ? '<ul>' + e.bullets.map(b => '<li>' + esc(b) + '</li>').join("") + '</ul>' : "") + '</div>';
+    });
+    (cv.proyectos || []).forEach(x => { h += '<div><b>' + esc(x.nombre) + ':</b> ' + esc(x.texto) + '</div>'; });
+    (cv.competencias || []).forEach(g => { h += '<div><b>' + esc(g.grupo) + ':</b> ' + esc((g.items || []).join(" · ")) + '</div>'; });
+    (cv.educacion || []).forEach(x => { h += '<div><b>' + esc(x.titulo) + ':</b> ' + esc(x.lugar) + (x.fechas ? " · " + esc(x.fechas) : "") + '</div>'; });
+    if (cv.idiomas) h += '<div>' + esc(cv.idiomas) + '</div>';
+    return h + '</div>';
+  }
+
+  const bloqueCopiable = (id, texto, boton) => '<div class="texto" id="' + id + '">' + esc(texto) + '</div>' +
+    '<button class="btn sec copiar" type="button" data-copiar="' + id + '">' + (boton || "Copiar") + '</button>';
+
+  function cuerpoTab(tab, r, pq) {
+    const est = estadosPlanilla[clave(panelActual.link)];
+    if (tab === "cv") {
+      let h = "";
+      if (pq.advertencias && pq.advertencias.length)
+        h += '<div class="aviso-ia"><b>Revisá antes de mandar:</b><ul>' + pq.advertencias.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>';
+      if (r.doc) h += '<div class="links"><a class="btn" href="' + esc(r.doc.pdf) + '" target="_blank" rel="noopener">Bajar PDF</a>' +
+        '<a class="btn sec" href="' + esc(r.doc.url) + '" target="_blank" rel="noopener">Editar en Google Docs</a></div>';
+      if (pq.cambios && pq.cambios.length) h += '<h4>Qué cambió</h4><ul class="listap">' + pq.cambios.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>';
+      return h + '<h4>Vista previa</h4>' + cvPrevia(pq.cv) +
+        '<p class="dim">Lo armó la IA a partir de tu CV base, sin inventar. Leelo antes de mandarlo.</p>';
+    }
+    if (tab === "carta") return bloqueCopiable("t-carta", pq.carta, "Copiar carta");
+    if (tab === "respuestas") {
+      return (pq.respuestas || []).map((x, i) => '<div class="qa"><b>' + esc(x.pregunta) + '</b>' + bloqueCopiable("t-r" + i, x.respuesta) + '</div>').join("") +
+        '<h4>Preguntas del formulario</h4><textarea id="preguntas" placeholder="Pegá acá las preguntas del formulario, una por línea"></textarea>' +
+        '<button class="btn" type="button" data-responder>Responder estas preguntas</button>';
+    }
+    if (tab === "entrevista") {
+      const en = pq.entrevista || {};
+      return '<h4>Preguntas probables</h4>' + (en.preguntas || []).map(q => '<details class="q"><summary>' + esc(q.pregunta) + '</summary>' +
+          '<p><b>Por qué la harían:</b> ' + esc(q.por_que) + '</p><p><b>Qué contar:</b> ' + esc(q.como_responder) + '</p></details>').join("") +
+        ((en.huecos || []).length ? '<h4>Lo que te falta y cómo encararlo</h4><ul class="listap">' + en.huecos.map(x => '<li><b>' + esc(x.hueco) + ':</b> ' + esc(x.como_encararlo) + '</li>').join("") + '</ul>' : "") +
+        ((en.para_preguntar || []).length ? '<h4>Para preguntarles vos</h4><ul class="listap">' + en.para_preguntar.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>' : "");
+    }
+    // seguimiento
+    const m = est && String(est.estado).match(/\b\d{1,2}\/\d{1,2}\b/);
+    const toca = est && tocaSeguimiento(est.estado);
+    const tipo = est && tipoEstado(est.estado);
+    return (toca && toca.debe ? '<div class="aviso-ia">Te postulaste hace ' + toca.dias + ' días: es buen momento para mandarlo.</div>' : "") +
+      bloqueCopiable("t-seg", String(pq.seguimiento || "").replace(/\[FECHA\]/g, m ? "el " + m[0] : "[FECHA]"), "Copiar mensaje") +
+      (tipo === "postulado" || tipo === "entrevista" ? '<button class="btn" type="button" data-seguimiento>Ya lo mandé</button>'
+        : '<p class="dim">Cuando te postules, marcalo y en 7 días te aviso para mandar esto.</p>');
+  }
+
+  function pintarPanel() {
+    const { r, info, tab } = panelActual, pq = r.paquete || {};
+    const est = estadosPlanilla[clave(panelActual.link)], tipo = est && tipoEstado(est.estado);
+    const tabs = [["cv", "CV"], ["carta", "Carta"], ["respuestas", "Respuestas"], ["entrevista", "Entrevista"], ["seguimiento", "Seguimiento"]];
+    $("panel").innerHTML = cabPanel(info, r.fecha ? "preparada el " + r.fecha : "") +
+      '<div class="tabs" role="tablist">' + tabs.map(([v, t]) => '<button type="button" role="tab" data-tab="' + v + '" aria-selected="' + (v === tab) + '">' + t + '</button>').join("") + '</div></div>' +
+      '<div class="cuerpo">' + cuerpoTab(tab, r, pq) + '</div>' +
+      '<div class="pie">' + (!tipo || tipo === "visto" ? '<button class="btn" type="button" data-postule>Me postulé</button>' : "") +
+      '<button class="btn sec" type="button" data-rehacer>Rehacer con IA</button></div>';
+  }
+
+  async function responderFormulario(btn) {
+    const txt = $("preguntas").value.trim();
+    if (!txt) { toast("Pegá al menos una pregunta."); return; }
+    btn.disabled = true; btn.textContent = "Respondiendo… (hasta un minuto)";
+    try {
+      const r = await llamar({ accion: "responder", link: panelActual.link, preguntas: txt });
+      panelActual.r.paquete = r.paquete;
+      paquetes[clave(panelActual.link)] = panelActual.r;
+      pintarPanel();
+      toast("Listo: las respuestas nuevas quedaron arriba.");
+    } catch (e) {
+      btn.disabled = false; btn.textContent = "Responder estas preguntas";
+      toast("No se pudo: " + e.message);
+    }
+  }
+
+  document.addEventListener("change", ev => {
+    const sel = ev.target.closest && ev.target.closest("select[data-marcar]");
+    if (sel) marcar(JSON.parse(sel.getAttribute("data-marcar")), sel.value);
+  });
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest && ev.target.closest("[data-preparar]");
+    if (b) abrirPanel(b.getAttribute("data-preparar"));
+  });
+  $("panel").addEventListener("click", async ev => {
+    const dlg = $("panel");
+    if (ev.target === dlg) { dlg.close(); return; }                 // clic afuera
+    const t = ev.target.closest("button");
+    if (!t || !panelActual) return;
+    if (t.hasAttribute("data-cerrar")) dlg.close();
+    else if (t.dataset.tab) { panelActual.tab = t.dataset.tab; pintarPanel(); dlg.scrollTop = 0; }
+    else if (t.hasAttribute("data-rehacer")) {
+      if (confirm("¿Rehacer todo con IA? Usa un pedido del cupo gratis de Gemini y crea un Doc nuevo.")) abrirPanel(panelActual.link, true);
+    }
+    else if (t.hasAttribute("data-postule")) marcar({ link: panelActual.link }, "postulada");
+    else if (t.hasAttribute("data-seguimiento")) marcar({ link: panelActual.link }, "seguimiento");
+    else if (t.hasAttribute("data-responder")) responderFormulario(t);
+    else if (t.dataset.copiar) {
+      const texto = $(t.dataset.copiar).innerText;
+      try { await navigator.clipboard.writeText(texto); toast("Copiado."); }
+      catch (e) { toast("No pude copiar: mantené apretado el texto para copiarlo."); }
+    }
+  });
+  $("panel").addEventListener("close", () => { panelActual = null; });
 
   // ── modo app: service worker (sin conexión muestra lo último que cargó) ──
   if ("serviceWorker" in navigator) {
