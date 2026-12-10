@@ -1,5 +1,5 @@
 {
- "inicio": "2026-12-10T14:18:47+00:00",
+ "inicio": "2026-12-10T22:54:44+00:00",
  "ventana_horas": 48,
  "terminos": [
   "marketing",
@@ -20,31 +20,31 @@
  "portales": {
   "bumeran": {
    "estado": "ok",
-   "encontrados": 19,
+   "encontrados": 32,
    "errores": [],
    "apertura": {
-    "abiertos": 8,
+    "abiertos": 3,
     "fallidos": 0
    }
   },
   "zonajobs": {
    "estado": "ok",
-   "encontrados": 19,
+   "encontrados": 32,
    "errores": []
   },
   "computrabajo": {
    "estado": "ok",
-   "encontrados": 238,
+   "encontrados": 229,
    "errores": []
   },
   "getonbrd": {
    "estado": "ok",
-   "encontrados": 15,
+   "encontrados": 19,
    "errores": []
   },
   "weremoto": {
    "estado": "ok",
-   "encontrados": 1027,
+   "encontrados": 1001,
    "errores": []
   },
   "linkedin": {
@@ -55,53 +55,67 @@
    ],
    "bloqueado": true,
    "apertura": {
-    "para_abrir": 155,
-    "abiertos": 3,
+    "para_abrir": 168,
+    "abiertos": 11,
     "fallidos": 0,
-    "quedan_pendientes": 152
+    "quedan_pendientes": 157
    }
   }
  },
  "duplicados": {
-  "ya_evaluados": 1225,
-  "repetidos_en_la_corrida": 124
+  "ya_evaluados": 1255,
+  "repetidos_en_la_corrida": 126
  },
  "ia": {
-  "candidatos": 13,
-  "revisados": 13,
-  "va": 6,
-  "no_va": 7,
+  "candidatos": 12,
+  "revisados": 12,
+  "va": 2,
+  "no_va": 10,
   "sin_revision": 0,
-  "limites_429": 3,
-  "tokens_entrada": 22652,
-  "tokens_salida": 12022,
+  "limites_429": 5,
+  "tokens_entrada": 22811,
+  "tokens_salida": 5430,
   "costo_usd": 0,
   "por_modelo": {
-   "gemini-3.6-flash": 13
+   "gemini-3.8-flash": 3,
+   "gemini-3.6-flash": 1,
+   "gemini-3.5-flash-lite": 8
   },
   "errores": [
-   "gemini-3.8-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-   "gemini-3.6-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+   "gemini-3.8-flash: 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+   "gemini-3.6-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "gemini-3.6-flash: 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
   ],
   "cambios_de_modelo": [
-   "gemini-3.8-flash -> gemini-3.6-flash"
+   "gemini-3.8-flash -> gemini-3.6-flash",
+   "gemini-3.6-flash -> gemini-3.5-flash-lite"
   ],
   "modelo": "gemini-3.8-flash",
   "modelo_lite": "gemini-3.5-flash-lite"
  },
- "evaluados": 41,
- "van": 6,
- "no_van": 35,
+ "evaluados": 23,
+ "van": 2,
+ "no_van": 21,
  "planilla": {
   "estado": "ok",
-  "filas_agregadas": 12
+  "filas_agregadas": 23
  },
- "fin": "2026-12-10T14:32:34+00:00",
- "detalle_web": "ok (856 avisos, con conexión a la planilla)",
- "textos_web": "ok (6 avisos)",
+ "fin": "2026-12-10T23:10:27+00:00",
+ "vigencia": {
+  "cerrados": 60,
+  "abiertos": 90,
+  "sin_dato": 18,
+  "planilla": {
+   "ok": true,
+   "actualizadas": 60,
+   "estados_cambiados": 46
+  }
+ },
+ "detalle_web": "ok (819 avisos, con conexión a la planilla)",
+ "textos_web": "ok (80 avisos)",
  "textos_rellenados": {
-  "faltaban": 162,
-  "completados": 102,
-  "fallidos": 29
+  "faltaban": 30,
+  "completados": 3,
+  "fallidos": 1
  }
 }
