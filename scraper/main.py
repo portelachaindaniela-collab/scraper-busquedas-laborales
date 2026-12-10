@@ -290,8 +290,11 @@ def main(argv: list[str] | None = None) -> None:
     # Texto completo de los que van (cifrado): la web lo usa para preparar la postulación.
     corrida["textos_web"] = store.guardar_textos({a.url: registro_texto(a) for a, e in pares if e.veredicto == VA},
                                                  vigentes, os.environ.get("RADAR_WEB_PASSWORD", ""))
+    # Avisos que van y quedaron sin texto (cargados antes, o que no se pudieron abrir): se reintentan.
+    from . import rellenar_textos
+    corrida["textos_rellenados"] = rellenar_textos.completar(os.environ.get("RADAR_WEB_PASSWORD", ""), tope=150)
     store.guardar_corrida(corrida)
-    print(f"Detalle de la web: {estado}")
+    print(f"Detalle de la web: {estado}. Textos rellenados: {corrida['textos_rellenados']}")
 
     print("\nResumen por portal:")
     for nombre, info in corrida["portales"].items():
