@@ -596,11 +596,12 @@ var INSTRUCCIONES_PAQUETE = [
   '- perfil: 3 o 4 oraciones, con las palabras clave del aviso que ella SÍ tiene, en orden de relevancia.',
   '- experiencia: TODAS las del CV base, en orden cronológico inverso (la más reciente primero). empresa, cargo y',
   '  fechas copiados EXACTAMENTE del CV base. bullets: los del CV base, reordenados por relevancia para el aviso;',
-  '  podés reformularlos para usar el vocabulario del aviso, conservando cada número tal cual. Máximo 5 por puesto.',
-  '- proyectos: los del CV base que sumen para este aviso (0 a 3).',
+  '  podés reformularlos para usar el vocabulario del aviso, conservando cada número tal cual. Máximo 4 en el puesto',
+  '  más relevante y 2 en los demás; cada bullet en una sola línea si se puede (máximo 20 palabras).',
+  '- proyectos: los del CV base que sumen para este aviso (0 a 2), una línea cada uno.',
   '- competencias: 3 o 4 grupos; sólo habilidades que figuren en el CV base, primero las que pide el aviso.',
   '- educacion e idiomas: tal cual el CV base.',
-  '- Tiene que entrar en una página: priorizá.',
+  '- Tiene que entrar en UNA página A4: perfil de 3 oraciones, todo el CV en 380 a 460 palabras. Priorizá.',
   '- cambios: 3 a 6 líneas cortas para la candidata (con voseo) diciendo qué cambiaste y por qué.',
   '',
   'CARTA ("carta"): 200 a 300 palabras, para mandar por mail o pegar en el formulario. Saludo genérico si no hay',
@@ -860,7 +861,7 @@ function crearDocCV_(cv, base, aviso, idioma) {
   var titulo = 'CV · ' + (aviso.puesto || 'Aviso') + ' · ' + (aviso.empresa || 'Confidencial');
   var doc = DocumentApp.create(titulo.slice(0, 120));
   var body = doc.getBody();
-  body.setMarginTop(42).setMarginBottom(42).setMarginLeft(50).setMarginRight(50);
+  body.setMarginTop(34).setMarginBottom(30).setMarginLeft(42).setMarginRight(42);
   var estilo = {};
   estilo[DocumentApp.Attribute.FONT_FAMILY] = 'Arial';
   estilo[DocumentApp.Attribute.FONT_SIZE] = 10;
@@ -872,28 +873,32 @@ function crearDocCV_(cv, base, aviso, idioma) {
     p.setLineSpacing(1.05);
     var t = p.editAsText();
     if (texto) {
-      t.setFontSize(opciones && opciones.tam || 10).setBold(Boolean(opciones && opciones.negrita));
-      if (opciones && opciones.color) t.setForegroundColor(opciones.color);
+      // color y formato SIEMPRE explícitos: si no, cada párrafo hereda los del anterior (el título)
+      t.setFontFamily('Arial').setFontSize(opciones && opciones.tam || 10).setBold(Boolean(opciones && opciones.negrita))
+        .setItalic(false).setForegroundColor(opciones && opciones.color || '#000000');
     }
     return p;
   };
-  var seccion = function (nombre) { parrafo(nombre.toUpperCase(), { negrita: true, tam: 11, antes: 10, despues: 4, color: '#1f4e5f' }); };
+  var seccion = function (nombre) { parrafo(nombre.toUpperCase(), { negrita: true, tam: 11, antes: 7, despues: 2 }); };
 
-  parrafo(base.nombre, { negrita: true, tam: 18, despues: 2 });
-  parrafo(cv.titular, { tam: 11, color: '#444444' });
-  parrafo(base.contacto, { tam: 9, despues: 6, color: '#444444' });
+  parrafo(base.nombre, { negrita: true, tam: 16, despues: 1 });
+  parrafo(String(cv.titular || '').toUpperCase(), { tam: 10 });
+  parrafo(base.contacto, { tam: 9, despues: 2, color: '#333333' });
 
   seccion(en ? 'Profile' : 'Perfil');
   parrafo(cv.perfil, { despues: 2 });
 
   seccion(en ? 'Experience' : 'Experiencia');
   (cv.experiencia || []).forEach(function (e) {
-    var cab = e.empresa + ' | ' + e.cargo + '   ' + e.fechas;
-    var p = parrafo(cab, { antes: 5, despues: 1 });
-    p.editAsText().setBold(0, String(e.empresa).length - 1, true);
+    var empresa = String(e.empresa), cargo = String(e.cargo);
+    var p = parrafo(empresa + ' | ' + cargo + ' ' + e.fechas, { antes: 4, despues: 0 });
+    var t = p.editAsText();
+    t.setBold(0, empresa.length - 1, true);
+    t.setItalic(empresa.length + 3, empresa.length + 3 + cargo.length - 1, true);
     (e.bullets || []).forEach(function (b) {
       var li = body.appendListItem(String(b)).setGlyphType(DocumentApp.GlyphType.BULLET);
-      li.setSpacingAfter(1).editAsText().setFontSize(10).setBold(false);
+      li.setSpacingBefore(0).setSpacingAfter(0).setLineSpacing(1.0);
+      li.editAsText().setFontFamily('Arial').setFontSize(10).setBold(false).setItalic(false).setForegroundColor('#000000');
     });
   });
 
