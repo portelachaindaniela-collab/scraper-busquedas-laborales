@@ -157,7 +157,7 @@ function leerEstados_() {
   // Ojo: "Va - postular en …" NO es estar postulada (por eso "postulad", no "postul").
   var postulaciones = [];          // todas las postulaciones activas, tengan link o no (para "Mis postulaciones")
   var rechazadas = 0;
-  [[HOJA, /^visto|postulad|rechaz|entrevist|oferta|descartada/i], [HOJA_POSTULACIONES, /postulad|rechaz|entrevist|oferta|descartada/i]].forEach(function (par) {
+  [[HOJA, /^visto|postulad|rechaz|entrevist|oferta|descartad[ao]|^cerrad|^duplicad/i], [HOJA_POSTULACIONES, /postulad|rechaz|entrevist|oferta|descartad[ao]|^cerrad|^duplicad/i]].forEach(function (par) {
     var hoja = libro.getSheetByName(par[0]);
     if (!hoja || hoja.getLastRow() < 2) return;
     var n = hoja.getLastRow() - 1;
@@ -276,7 +276,29 @@ function revisarGmail() {
       res.marcadas += marcarPostulada_(radar, filasPorPuestoEmpresa_(radar, p.puesto, p.empresa), m.fecha);
     });
 
-    // 2) Enviados: destinatario que coincida con un contacto de Radar o Postulaciones
+    // 2) Mails de los portales al postularte: Bumeran / ZonaJobs, Computrabajo, Indeed (sólo traen el puesto)
+    var consultaPortales = '(from:bumeran.com OR from:bumeran.com.ar OR from:zonajobs.com.ar OR from:computrabajo.com OR from:indeed.com) ' +
+      '(subject:"recibieron tu postulación" OR subject:"Seguimiento de tu postulación" OR subject:"Postulación en Indeed" OR subject:"solicitantes del empleo") after:' + desdeQ;
+    buscarMensajes_(consultaPortales, ['Subject', 'From']).forEach(function (m) {
+      var p = puestoDeMailPortal_(m.headers.Subject || '', m.snippet, m.headers.From || '');
+      if (!p) return;
+      res.portales = (res.portales || 0) + 1;
+      // Un mail = una postulación: si hay varios avisos con el mismo título en ese portal, sólo el más
+      // reciente que todavía no esté postulado (los títulos genéricos se repiten mucho).
+      var elegido = null;
+      [radar, post].forEach(function (h) {
+        filasPorPuestoPortal_(h, p.puesto, p.portal).forEach(function (i) {
+          var est = String(h.datos[i][COL_ESTADO - 1]);
+          if (PROTEGIDO.test(est) || YA_POSTULADO.test(est)) return;
+          var f = fechaFila_(h.datos[i][0]);
+          if (f && f > m.fecha) return;                                  // el aviso apareció después del mail
+          if (!elegido || (f || 0) >= (elegido.f || 0)) elegido = { h: h, i: i, f: f };
+        });
+      });
+      if (elegido) res.marcadas += marcarPostulada_(elegido.h, [elegido.i], m.fecha);
+    });
+
+    // 3) Enviados: destinatario que coincida con un contacto de Radar o Postulaciones
     var porMail = [mailsDeContacto_(radar), mailsDeContacto_(post)];
     buscarMensajes_('in:sent after:' + desdeQ, ['To', 'Cc']).forEach(function (m) {
       var dests = extraerMails_((m.headers.To || '') + ' ' + (m.headers.Cc || ''));
@@ -304,6 +326,49 @@ function revisarGmail() {
   }
 }
 
+/**
+ * Puesto y portal de un mail de postulación de un portal:
+ *   Bumeran/ZonaJobs  "Ya recibieron tu postulación" + "Te postulaste a <puesto> Ver postulación"
+ *   Computrabajo      "Seguimiento de tu postulación para el puesto <puesto>" / "...solicitantes del empleo <puesto>"
+ *   Indeed            "Postulación en Indeed: <puesto>"
+ */
+function puestoDeMailPortal_(asunto, snippet, from) {
+  var f = String(from).toLowerCase(), m;
+  if (/bumeran|zonajobs/.test(f)) {
+    m = /te postulaste a\s+(.+?)\s+ver postulaci/i.exec(String(snippet));
+    return m ? { puesto: m[1].trim(), portal: /zonajobs/.test(f) ? 'zonajobs' : 'bumeran' } : null;
+  }
+  if (/computrabajo/.test(f)) {
+    m = /(?:para el puesto|del empleo)\s+(.+)$/i.exec(String(asunto).trim());
+    return m ? { puesto: m[1].trim(), portal: 'computrabajo' } : null;
+  }
+  if (/indeed/.test(f)) {
+    m = /postulaci[oó]n en indeed:\s*(.+)$/i.exec(String(asunto).trim());
+    return m ? { puesto: m[1].trim(), portal: 'indeed' } : null;
+  }
+  return null;
+}
+
+function fechaFila_(v) {
+  if (v instanceof Date) return v;
+  var m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(v || ''));
+  return m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])) : null;
+}
+
+/** Filas con ese puesto (igual o casi igual) de ese portal (por la columna Fuente o por el link). */
+function filasPorPuestoPortal_(h, puesto, portal) {
+  var p = norm_(puesto), out = [];
+  if (p.length < 5) return out;
+  var mismoPortal = portal === 'bumeran' || portal === 'zonajobs' ? /bumeran|zonajobs/ : new RegExp(portal);
+  h.datos.forEach(function (f, i) {
+    var fuente = norm_(f[4]) + ' ' + String(f[COL_LINK - 1]).toLowerCase();
+    if (!mismoPortal.test(fuente)) return;
+    var fp = norm_(f[COL_PUESTO - 1]);
+    if (fp === p || (Math.min(fp.length, p.length) >= 12 && (fp.indexOf(p) >= 0 || p.indexOf(fp) >= 0))) out.push(i);
+  });
+  return out;
+}
+
 /** "Tu solicitud para el puesto de Analista de Marketing en Acme fue enviada" -> {puesto, empresa} */
 function puestoEmpresaLinkedIn_(asunto) {
   var m = /tu solicitud (?:para el puesto de|al puesto de|para) (.+?) en (.+?)(?:\s+(?:fue|se ha|ha sido)\b.*)?$/i.exec(String(asunto).trim());
@@ -320,7 +385,7 @@ function buscarMensajes_(q, cabeceras) {
       var msg = Gmail.Users.Messages.get('me', ref.id, { format: 'metadata', metadataHeaders: cabeceras });
       var h = {};
       ((msg.payload && msg.payload.headers) || []).forEach(function (x) { h[x.name] = x.value; });
-      out.push({ headers: h, fecha: new Date(Number(msg.internalDate)) });
+      out.push({ headers: h, fecha: new Date(Number(msg.internalDate)), snippet: String(msg.snippet || '') });
     });
     token = lista.nextPageToken;
   } while (token && ++vueltas < 5);
@@ -1005,4 +1070,12 @@ function autorizar() {
   });
   UrlFetchApp.fetch('https://generativelanguage.googleapis.com/', { muteHttpExceptions: true });
   Logger.log('Listo. CVs: ' + nombres.join(' | '));
+}
+
+/** Ejecutar a mano si hace falta: vuelve a revisar el Gmail de los últimos 60 días (postulaciones viejas). */
+function revisarGmail60dias() {
+  PropertiesService.getScriptProperties().setProperty('GMAIL_DESDE', String(Math.floor(Date.now() / 1000) - 60 * 24 * 3600));
+  var r = revisarGmail();
+  Logger.log(JSON.stringify(r));
+  return r;
 }
