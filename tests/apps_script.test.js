@@ -259,6 +259,25 @@ ok(/^Postulada 10\/12$/.test(t.hojas.Radar.d[1][8]), "Bumeran: «Te postulaste a
 ok(/^Postulada 09\/12$/.test(t.hojas.Radar.d[2][8]), "Computrabajo: «Seguimiento de tu postulación para el puesto…» marca Postulada");
 ok(/^Va - postular/.test(t.hojas.Radar.d[3][8]), "el mismo puesto en OTRO portal no se toca");
 ok(/^Va - postular/.test(t.hojas.Radar.d[4][8]), "Indeed no marca un aviso de LinkedIn con el mismo título");
+t = cargar({
+  radar: [
+    ["01/12/2026", "Responsable de Marketing", "A", "", "Computrabajo", "https://ar.computrabajo.com/a", "VERDE", "", "Va - postular", "Marketing"],
+    ["05/12/2026", "Responsable de Marketing", "B", "", "Computrabajo", "https://ar.computrabajo.com/b", "VERDE", "", "Visto 06/12", "Marketing"],
+    ["09/12/2026", "Responsable de Marketing", "C", "", "Computrabajo", "https://ar.computrabajo.com/c", "VERDE", "", "Va - postular", "Marketing"],
+  ], postulaciones: [], mails: [
+    { tipo: "portal", fecha: dia(7, 12), headers: { Subject: "Seguimiento de tu postulación para el puesto Responsable de Marketing", From: "postulaciones@computrabajo.com" } },
+  ],
+});
+t.ctx.revisarGmail();
+ok(t.hojas.Radar.d.slice(1).map(f => f[8]).join("|") === "Va - postular|Postulada 07/12|Va - postular", "título repetido: marca uno solo, el más reciente anterior al mail");
+
+
+// ── estados descartados que escribe la planilla ──
+t = cargar({ radar: [
+  F("A", "X", "https://x.com/des", "Descartado"), F("B", "X", "https://x.com/cer", "Cerrado 05/12"), F("C", "X", "https://x.com/dup", "Duplicado de fila 3"),
+], postulaciones: [], mails: [] });
+r = t.post({ token: "web", accion: "estado" });
+ok(["x.com/des", "x.com/cer", "x.com/dup"].every(k => r.estados[k]), "estado: manda Descartado, Cerrado y Duplicado a la web");
 
 console.log(fallas ? `\n${fallas} falla(s)` : "\nTodo OK");
 process.exit(fallas ? 1 : 0);

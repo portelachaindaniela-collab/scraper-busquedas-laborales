@@ -157,7 +157,7 @@ function leerEstados_() {
   // Ojo: "Va - postular en …" NO es estar postulada (por eso "postulad", no "postul").
   var postulaciones = [];          // todas las postulaciones activas, tengan link o no (para "Mis postulaciones")
   var rechazadas = 0;
-  [[HOJA, /^visto|postulad|rechaz|entrevist|oferta|descartada/i], [HOJA_POSTULACIONES, /postulad|rechaz|entrevist|oferta|descartada/i]].forEach(function (par) {
+  [[HOJA, /^visto|postulad|rechaz|entrevist|oferta|descartad[ao]|^cerrad|^duplicad/i], [HOJA_POSTULACIONES, /postulad|rechaz|entrevist|oferta|descartad[ao]|^cerrad|^duplicad/i]].forEach(function (par) {
     var hoja = libro.getSheetByName(par[0]);
     if (!hoja || hoja.getLastRow() < 2) return;
     var n = hoja.getLastRow() - 1;
@@ -283,9 +283,19 @@ function revisarGmail() {
       var p = puestoDeMailPortal_(m.headers.Subject || '', m.snippet, m.headers.From || '');
       if (!p) return;
       res.portales = (res.portales || 0) + 1;
+      // Un mail = una postulación: si hay varios avisos con el mismo título en ese portal, sólo el más
+      // reciente que todavía no esté postulado (los títulos genéricos se repiten mucho).
+      var elegido = null;
       [radar, post].forEach(function (h) {
-        res.marcadas += marcarPostulada_(h, filasPorPuestoPortal_(h, p.puesto, p.portal), m.fecha);
+        filasPorPuestoPortal_(h, p.puesto, p.portal).forEach(function (i) {
+          var est = String(h.datos[i][COL_ESTADO - 1]);
+          if (PROTEGIDO.test(est) || YA_POSTULADO.test(est)) return;
+          var f = fechaFila_(h.datos[i][0]);
+          if (f && f > m.fecha) return;                                  // el aviso apareció después del mail
+          if (!elegido || (f || 0) >= (elegido.f || 0)) elegido = { h: h, i: i, f: f };
+        });
       });
+      if (elegido) res.marcadas += marcarPostulada_(elegido.h, [elegido.i], m.fecha);
     });
 
     // 3) Enviados: destinatario que coincida con un contacto de Radar o Postulaciones
@@ -337,6 +347,12 @@ function puestoDeMailPortal_(asunto, snippet, from) {
     return m ? { puesto: m[1].trim(), portal: 'indeed' } : null;
   }
   return null;
+}
+
+function fechaFila_(v) {
+  if (v instanceof Date) return v;
+  var m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(v || ''));
+  return m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])) : null;
 }
 
 /** Filas con ese puesto (igual o casi igual) de ese portal (por la columna Fuente o por el link). */
