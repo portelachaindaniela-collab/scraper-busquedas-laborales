@@ -282,7 +282,14 @@ def main(argv: list[str] | None = None) -> None:
     ])
 
     corrida["fin"] = dt.datetime.now().astimezone().isoformat(timespec="seconds")  # con zona horaria: la web la pasa a hora local
-    vigentes = store.guardar_web([registro_web(a, e, orden, ahora) for a, e in pares], corrida)
+    # Avisos que van y ya cerraron: salen de la web y en la planilla quedan «Cerrado dd/mm».
+    from . import vigencia
+    rev = vigencia.revisar(vigencia.publicados())
+    corrida["vigencia"] = {"cerrados": len(rev["cerrados"]), "abiertos": rev["abiertos"], "sin_dato": rev["sin_dato"]}
+    if rev["cerrados"]:
+        corrida["vigencia"]["planilla"] = sheets.marcar_cerrados(rev["cerrados"], ahora.strftime("%d/%m"))
+    print(f"Vigencia: {corrida['vigencia']}")
+    vigentes = store.guardar_web([registro_web(a, e, orden, ahora) for a, e in pares], corrida, set(rev["cerrados"]))
     # Detalle privado, cifrado con RADAR_WEB_PASSWORD (la web lo descifra en el navegador).
     estado = store.guardar_detalle({a.url: registro_detalle(a, e) for a, e in pares}, vigentes,
                                    os.environ.get("RADAR_WEB_PASSWORD", ""), sheets.config_web())
