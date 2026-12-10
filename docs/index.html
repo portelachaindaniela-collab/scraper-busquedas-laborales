@@ -500,7 +500,7 @@
 
   // Tipo de un estado de la planilla.
   const tipoEstado = e => /rechaz/i.test(e) ? "rechazada" : /oferta/i.test(e) ? "oferta" : /entrevist/i.test(e) ? "entrevista"
-    : /descartada/i.test(e) ? "descartada" : /postulad/i.test(e) ? "postulado" : /^visto/i.test(e) ? "visto" : null;
+    : /descartad[ao]/i.test(e) || /^cerrad/i.test(e) || /^duplicad/i.test(e) ? "descartada" : /postulad/i.test(e) ? "postulado" : /^visto/i.test(e) ? "visto" : null;
 
   function seguimientoDe(a) {
     const k = clave(a.link), s = estadosPlanilla[k];
