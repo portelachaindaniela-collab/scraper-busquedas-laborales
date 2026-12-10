@@ -137,20 +137,18 @@ los obtiene sólo después de poner la contraseña. Recomendado: un token aparte
 para la web (`SHEETS_WEBAPP_WEB_TOKEN` en GitHub = `RADAR_WEB_TOKEN` en el script),
 que puede marcar vistos y leer estados pero no agregar filas.
 
-### Mis postulaciones: lo que marcás vos y el seguimiento
+### Mis postulaciones y seguimiento
 
-En cada aviso que va (con la contraseña puesta) hay un menú **Marcar…**: *Me postulé*,
-*Entrevista*, *Me rechazaron*, *Oferta*, *No me interesa* y, si ya te postulaste,
-*Hice seguimiento*. Escribe en la planilla `Postulada dd/mm`, `Entrevista dd/mm`,
-`RECHAZADA dd/mm`, `Oferta dd/mm`, `Descartada dd/mm` o agrega ` · seguimiento dd/mm`.
-Lo que marcás vos pisa lo automático; el Gmail nunca pisa una entrevista, rechazo u oferta.
+Los estados salen **sólo de la planilla**: lo que marca el Gmail (Postulada) y lo que escribís
+vos en la columna Estado (Entrevista, RECHAZADA, Oferta…). La web no los cambia.
 
 Arriba de la lista, **Mis postulaciones** junta todas las activas de las hojas «Radar» y
 «Postulaciones» (tengan link o no). Cadencia de seguimiento (tomada de career-ops):
 a los **7 días** de postularte, o a los **5** de una entrevista sin novedades, aparece
-**Hacer seguimiento**. Cuenta desde la última fecha del estado; después de 2 seguimientos
-sin respuesta a una postulación, deja de insistir. Filtros nuevos: *Hacer seguimiento*,
-*Entrevistas* y *Rechazados / descartados*.
+**Hacer seguimiento**. Si mandás un mail a ese contacto 3 días o más después, el Gmail lo
+anota solo (` · seguimiento dd/mm`) y el contador vuelve a cero; después de 2 seguimientos
+sin respuesta deja de insistir. Filtros: *Hacer seguimiento*, *Entrevistas* y
+*Rechazados / descartados*.
 
 ### Preparar postulación (CV adaptado, carta, respuestas, entrevista)
 

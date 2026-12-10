@@ -214,5 +214,20 @@ t.props.GEMINI_API_KEY = "";
 r = t.post({ token: "web", accion: "preparar", link: "https://a.com/4", cv: "marketing", aviso });
 ok(!r.ok && /GEMINI_API_KEY/.test(r.error), "sin key: lo dice");
 
+
+// ── seguimiento automático por mail enviado ──
+t = cargar({
+  radar: [F("Analista", "Rho", "rrhh@rho.com", "Postulada 01/12"), F("Asistente", "Tau", "tau@tau.com", "Postulada 01/12")],
+  postulaciones: [], mails: [
+    { tipo: "enviado", fecha: dia(9, 12), headers: { To: "rrhh@rho.com" } },
+    { tipo: "enviado", fecha: dia(2, 12), headers: { To: "tau@tau.com" } },
+  ],
+});
+t.ctx.revisarGmail();
+ok(/^Postulada 01\/12 · seguimiento 09\/12$/.test(t.hojas.Radar.d[1][8]), "mail enviado 8 días después = seguimiento");
+ok(t.hojas.Radar.d[2][8] === "Postulada 01/12", "mail al día siguiente no cuenta como seguimiento");
+t.ctx.revisarGmail();
+ok(t.hojas.Radar.d[1][8].split("seguimiento").length === 2, "no se anota dos veces el mismo seguimiento");
+
 console.log(fallas ? `\n${fallas} falla(s)` : "\nTodo OK");
 process.exit(fallas ? 1 : 0);

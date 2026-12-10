@@ -30,6 +30,7 @@
  *   revisarGmail()       cada 1 hora: marca "Postulada dd/mm" según
  *                        - mails de LinkedIn "Tu solicitud para el puesto de X en Y"
  *                        - mails ENVIADOS a un contacto que figure en Radar o Postulaciones
+ *                        y, si ya estaba postulada, un mail enviado 3+ días después suma " · seguimiento dd/mm"
  *                        Nunca toca una fila con RECHAZADA o entrevista.
  *   instalarDisparador() ejecutarla UNA vez a mano para crear el disparador de cada hora.
  */
@@ -277,7 +278,11 @@ function revisarGmail() {
       [radar, post].forEach(function (h, j) {
         dests.forEach(function (d) {
           var filas = porMail[j][d];
-          if (filas) { hubo = true; res.marcadas += marcarPostulada_(h, filas, m.fecha); }
+          if (filas) {
+            hubo = true;
+            res.marcadas += marcarPostulada_(h, filas, m.fecha);
+            res.seguimientos = (res.seguimientos || 0) + marcarSeguimiento_(h, filas, m.fecha);
+          }
         });
       });
       if (hubo) res.enviados++;
@@ -328,6 +333,30 @@ function guardarHoja_(h) {
   if (!h.cambios || !h.n) return;
   var col = h.datos.map(function (f) { return [f[COL_ESTADO - 1]]; });
   h.hoja.getRange(2, COL_ESTADO, h.n, 1).setValues(col);   // sólo la columna Estado
+}
+
+/**
+ * Mail ENVIADO a un contacto de una fila ya postulada o en entrevista, 3 días o más después de la última
+ * fecha del estado: es un seguimiento -> agrega " · seguimiento dd/mm". Devuelve cuántas cambió.
+ */
+function marcarSeguimiento_(h, filas, fecha) {
+  var n = 0;
+  (filas || []).forEach(function (i) {
+    var actual = String(h.datos[i][COL_ESTADO - 1]);
+    if (!/postulad|entrevist/i.test(actual) || /rechaz|oferta|descartad/i.test(actual)) return;
+    var fechas = actual.match(/\b\d{1,2}\/\d{1,2}\b/g);
+    if (!fechas) return;
+    var ult = fechas[fechas.length - 1].split('/');
+    var desde = new Date(fecha.getFullYear(), Number(ult[1]) - 1, Number(ult[0]));
+    if (desde > fecha) desde.setFullYear(desde.getFullYear() - 1);
+    if (fecha - desde < 3 * 864e5) return;            // el mismo mail de la postulación, o uno de esos días
+    var dia = Utilities.formatDate(fecha, ZONA, 'dd/MM');
+    if (actual.indexOf(dia) >= 0) return;             // ya anotado (el Gmail se revisa con una hora de margen)
+    h.datos[i][COL_ESTADO - 1] = actual.trim() + ' · seguimiento ' + dia;
+    h.cambios = true;
+    n++;
+  });
+  return n;
 }
 
 /** Cambia a "Postulada dd/mm" salvo RECHAZADA / entrevista / ya postulada. Devuelve cuántas cambió. */
