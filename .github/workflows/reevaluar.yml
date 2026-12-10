@@ -46,6 +46,6 @@ jobs:
             echo "Sin cambios."
           else
             git commit -m "re-evaluación $(date -u +%F)"
-            git pull --rebase -X theirs origin main
-            git push
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
