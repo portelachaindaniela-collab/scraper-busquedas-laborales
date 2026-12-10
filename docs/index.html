@@ -260,6 +260,94 @@
   .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50;
     background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; max-width: 92vw; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
 
+  /* ── plantillas por CV ── */
+  details.portales { margin-top: 6px; }
+  details.portales > summary { cursor: pointer; font-size: 12px; color: var(--ink-faint); list-style: none; }
+  details.portales > summary::-webkit-details-marker { display: none; }
+  details.portales > summary::after { content: " ▾"; }
+  .candado.chico { background: transparent; border: 0; padding: 0; margin: 4px 0 0; }
+  .candado.chico .abierto { font-size: 12px; }
+  .candado.chico .abierto #recordado { display: none; }
+  .candado.chico .btn.sec { min-height: 28px; padding: 3px 10px; font-size: 12px; }
+
+  .cvtabs { display: flex; gap: 6px; overflow-x: auto; padding: 12px 0 2px; scrollbar-width: thin; }
+  .cvtabs button {
+    flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 8px 14px; min-height: 48px; text-align: left;
+  }
+  .cvtabs button .nom { font-weight: 600; font-size: 14px; }
+  .cvtabs button .cnt { font-size: 11.5px; color: var(--ink-faint); font-family: "IBM Plex Mono", monospace; }
+  .cvtabs button[aria-selected="true"] { border-color: var(--accent); background: var(--surface-2); box-shadow: inset 0 -2px 0 var(--accent); }
+  .cvtabs button[aria-selected="true"] .nom { color: var(--accent); }
+
+  .bloque { margin-top: 14px; }
+  h2.sec { font-size: 13px; font-family: "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft);
+    margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 600; }
+  h2.sec .n { background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 0 8px; font-size: 12px; }
+  .tabla { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .fila {
+    display: grid; grid-template-columns: 12px minmax(0, 2.6fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 12px; align-items: center; padding: 9px 12px; border-top: 1px solid var(--border); font-size: 13.5px;
+  }
+  .tabla > .fila:first-child { border-top: 0; }
+  .fila.ya { grid-template-columns: 92px minmax(0, 3fr) 60px minmax(0, 1fr) auto; }
+  .fila:hover { background: var(--surface-2); }
+  .fila.vista { opacity: .6; }
+  .fila.abierta { background: var(--surface-2); }
+  .fila .tit { min-width: 0; display: flex; flex-direction: column; }
+  .fila .tit a, .fila .tit b { color: var(--ink); font-weight: 600; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fila .tit a:hover { color: var(--accent); text-decoration: underline; }
+  .fila .emp { font-size: 12.5px; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fila .col { min-width: 0; font-size: 12.5px; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fila .col.sueldo { color: var(--ink); }
+  .fila .col.sueldo.bajo { color: var(--err); }
+  .fila .col.meta { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-faint); }
+  .fila .al { color: var(--err); }
+  .fila .seguimiento { justify-self: start; }
+  .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); }
+  .punto.AMARILLO { background: var(--warn); }
+  .acc { display: flex; gap: 6px; justify-content: flex-end; }
+  .mini { border: 1px solid var(--border); background: var(--surface); color: var(--ink-soft); border-radius: 8px; padding: 4px 10px;
+    min-height: 32px; min-width: 32px; cursor: pointer; font-size: 13px; font-weight: 600; }
+  .mini.prep { color: var(--accent); }
+  .mini.prep.listo { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .analisis-fila { padding: 4px 14px 12px 36px; background: var(--surface-2); border-top: 1px dashed var(--border); display: flex; flex-direction: column; gap: 6px; }
+  .cvtabs button.todas { margin-left: auto; border-style: dashed; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+  .chipf { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 4px 12px; min-height: 32px; cursor: pointer; font-size: 13px; color: var(--ink-soft); }
+  .chipf span { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-faint); }
+  .chipf[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--surface-2); }
+  .tabla.todas .fila { grid-template-columns: 92px minmax(0, 2.6fr) minmax(0, .8fr) 86px minmax(0, 1.4fr) minmax(0, 1fr) auto; }
+  .tabla.todas .fila.cab { font-family: "IBM Plex Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-faint); background: var(--surface-2); }
+  .tabla.todas .fila.cab:hover { background: var(--surface-2); }
+  .fila .col.resp.si { color: var(--ok); font-weight: 600; }
+  @media (max-width: 760px) {
+    .tabla.todas .fila { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "t a" "s r"; }
+    .tabla.todas .fila.cab { display: none; }
+    .tabla.todas .fila .seguimiento { grid-area: s; }
+    .tabla.todas .fila .tit { grid-area: t; }
+    .tabla.todas .fila .acc { grid-area: a; }
+    .tabla.todas .fila .col.resp { grid-area: r; justify-self: end; }
+    .tabla.todas .fila .col:not(.resp) { display: none; }
+  }
+  .vermas { margin-top: 8px; width: 100%; border: 1px dashed var(--border); background: transparent; color: var(--accent);
+    border-radius: 10px; padding: 9px; min-height: 40px; cursor: pointer; font-weight: 600; }
+  @media (max-width: 760px) {
+    .fila { grid-template-columns: 10px minmax(0, 1fr) auto; grid-template-areas: "p t a" "p z a"; row-gap: 2px; }
+    .fila .punto { grid-area: p; }
+    .fila .tit { grid-area: t; }
+    .fila .acc { grid-area: a; }
+    .fila .col.lugar { grid-area: z; }
+    .fila .col.sueldo, .fila .col.meta { display: none; }
+    .fila.ya { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "t a" "s g"; }
+    .fila.ya .seguimiento { grid-area: s; }
+    .fila.ya .tit { grid-area: t; }
+    .fila.ya .acc { grid-area: a; }
+    .fila.ya .col.seg { grid-area: g; justify-self: end; }
+    .fila.ya .col.meta { display: none; }
+    .analisis-fila { padding-left: 14px; }
+  }
+
   .nota { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-faint); line-height: 1.6; }
   [hidden] { display: none !important; }
 </style>
@@ -269,7 +357,7 @@
   <header>
     <h1>Radar Laboral</h1>
     <div class="resumen mono" id="resumen">Cargando…</div>
-    <div class="estado" id="estado"></div>
+    <details class="portales"><summary>Estado de los portales</summary><div class="estado" id="estado"></div></details>
   </header>
 
   <section class="candado" id="candado" hidden>
@@ -287,6 +375,8 @@
     </div>
   </section>
 
+  <nav class="cvtabs" id="cvtabs" role="tablist" aria-label="Plantillas por CV"></nav>
+
   <div class="controles">
     <input type="search" id="q" placeholder="Buscar puesto, empresa o zona…" aria-label="Buscar">
     <select id="portal" aria-label="Portal"><option value="">Todos los portales</option></select>
@@ -295,29 +385,13 @@
       <option value="VERDE">Sólo verde</option>
       <option value="AMARILLO">Sólo amarillo</option>
     </select>
-    <select id="seguimiento" aria-label="Seguimiento" hidden>
-      <option value="">Todos</option>
-      <option value="pendiente">Sin ver</option>
-      <option value="visto">Vistos</option>
-      <option value="postulado">Postulados</option>
-      <option value="seguir">Hacer seguimiento</option>
-      <option value="entrevista">Entrevistas</option>
-      <option value="cerrado">Rechazados / descartados</option>
-    </select>
   </div>
 
-  <details class="misposts" id="misposts" hidden></details>
+  <section class="bloque" id="sec-por"></section>
+  <section class="bloque" id="sec-ya"></section>
 
-  <div id="van"></div>
-
-  <details class="novan" id="novan-box">
-    <summary id="novan-titulo">No van</summary>
-    <ul id="novan"></ul>
-  </details>
-
-  <p class="nota">Cada aviso se lee completo y se evalúa con reglas: <b>VA</b> o <b>NO VA</b>.
-  El análisis (semáforo, motivo, huecos, CV, sueldo y alertas) se publica cifrado y se descifra
-  en este navegador con la contraseña. Orden: CABA y zona norte, después remoto, después el resto.</p>
+  <p class="nota">Una plantilla por CV. Por postular: los avisos que van y todavía no te postulaste
+  (CABA y zona norte primero, después remoto). Ya me postulé: lo que dice tu planilla.</p>
 </div>
 
 <dialog class="panel" id="panel" aria-labelledby="panel-titulo"></dialog>
@@ -373,7 +447,7 @@
     const guardada = recordar && ls.set(CLAVE_LS, pass);
     if (!recordar) ls.del(CLAVE_LS);
     $("recordado").textContent = guardada ? "La contraseña queda guardada en este dispositivo." : "No se guardó la contraseña.";
-    $("form-pass").hidden = true; $("abierto").hidden = false; $("semaforo").hidden = false; $("seguimiento").hidden = false;
+    $("form-pass").hidden = true; $("abierto").hidden = false; $("semaforo").hidden = false; $("candado").classList.add("chico");
     $("pass").value = "";
     pintar();
     sincronizar();
@@ -383,7 +457,7 @@
   function bloquear() {
     ls.del(CLAVE_LS); detalle = null; app = null; passActual = null; textos = null;
     $("form-pass").hidden = false; $("abierto").hidden = true; $("semaforo").hidden = true; $("semaforo").value = "";
-    $("seguimiento").hidden = true; $("seguimiento").value = "";
+    $("candado").classList.remove("chico");
     pintar();
   }
 
@@ -497,87 +571,175 @@
   setInterval(() => { if (cola.length) enviarCola(); }, 30000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && detalle) sincronizar(); });
 
-  function coincide(a, q, portal, sem, seg) {
-    if (portal && a.portal !== portal) return false;
-    if (seg) {
-      const s = seguimientoDe(a), t = s ? s.tipo : "pendiente";
-      const pasa = seg === "postulado" ? ["postulado", "entrevista", "oferta"].includes(t)
-        : seg === "seguir" ? Boolean(s && s.toca && s.toca.debe)
-        : seg === "cerrado" ? ["rechazada", "descartada"].includes(t) : t === seg;
-      if (!pasa) return false;
-    }
-    if (sem && (!det(a) || det(a).semaforo !== sem)) return false;
-    return !q || (a.puesto + " " + (a.empresa || "") + " " + (a.zona || "")).toLowerCase().includes(q);
-  }
+  // ── Plantillas por CV: cada una con "Por postular" y "Ya me postulé" ──
+  const ORDEN_CV = ["Marketing", "IA", "Datos", "Operativo", "Medios", "EN"];
+  const NOMBRE_CV = { EN: "Inglés" };
+  const SIN_CV = "Otros";
+  const PAGINA = 12;                                   // filas visibles antes de "Ver más"
+  let cvActual = ls.get("radar.cv") || null;
+  const mostrar = { por: PAGINA, ya: PAGINA };
+  const abiertas = new Set();                          // filas con el análisis desplegado
 
   const corta = x => String(x).split(" (")[0].split(" («")[0];
+  const cvDeAviso = a => { const d = det(a); return (d && d.cv) || SIN_CV; };
+  const cvNorm = c => {
+    const n = String(c || "").trim();
+    const hit = ORDEN_CV.find(x => x.toLowerCase() === n.toLowerCase());
+    return hit || (n ? n : SIN_CV);
+  };
+  const yaPostulada = a => { const s = seguimientoDe(a); return Boolean(s && ["postulado", "entrevista", "oferta", "rechazada", "descartada"].includes(s.tipo)); };
+  const textoBusca = (q, ...campos) => !q || campos.join(" ").toLowerCase().includes(q);
 
-  function tarjeta(a) {
-    const d = det(a);
-    const cuando = fmtRel(a.fecha);
-    const s = seguimientoDe(a);
-    let h = '<article class="aviso ' + (d ? esc(d.semaforo) : "") + (s ? " " + s.tipo : "") + '">';
-    h += '<div class="arriba">' +
-      (s ? '<span class="seguimiento ' + s.tipo + '"' + (s.completo ? ' title="' + esc(s.completo) + '"' : "") + '>' + esc(s.texto) + '</span>' : "") +
-      (s && s.toca && s.toca.debe ? '<span class="toca">Hacer seguimiento</span>' : "") +
-      (preparados[clave(a.link)] ? '<span class="preparada">postulación lista</span>' : "") +
-      (d ? '<span class="semaforo ' + esc(d.semaforo) + '">' + esc(d.semaforo) + '</span>' : '<span class="semaforo">VA</span>') +
-      (d && d.cv ? '<span class="cv">CV ' + esc(d.cv) + '</span>' : "") +
-      '<span class="badge">' + esc(a.portal) + (cuando ? " · " + cuando : "") + '</span></div>';
-    h += '<h2><a data-aviso href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.puesto) + '</a></h2>';
-    h += '<div class="empresa">' + esc(a.empresa || "Confidencial") + '</div>';
+  // Postulaciones (de la planilla) con su CV: el del aviso si está en el Radar, si no el de la planilla.
+  function postulacionesConCV() {
+    return misPostulaciones.map(p => {
+      const av = p.link ? avisos.find(a => clave(a.link) === clave(p.link)) : null;
+      const cv = cvNorm((av && det(av) && det(av).cv) || p.cv);
+      return Object.assign({}, p, { cv, tipo: tipoEstado(p.estado) || "postulado", toca: tocaSeguimiento(p.estado) });
+    });
+  }
 
-    // Las dos aristas: zona y sueldo, siempre a la vista.
+  function filaPor(a) {
+    const d = det(a), k = clave(a.link), s = seguimientoDe(a);
     const zona = [a.zona, a.modalidad].filter(Boolean).join(" · ") || "Sin dato";
-    let sueldo;
-    if (!d) sueldo = '<span class="dim">con contraseña</span>';
-    else if (!d.sueldo) sueldo = '<span class="dim">No informa</span>';
-    else sueldo = '<b>' + esc(d.sueldo) + '</b>' + (d.sueldo_neto ? '<span class="neto">' + esc(d.sueldo_neto) + '</span>' : "") +
-                  (d.sueldo_rango === "alto" ? '<span class="masrango">Paga más de tu rango</span>' : "");
-    h += '<div class="aristas">' +
-      '<div class="arista"><span class="lbl">📍 Zona</span><span class="val">' + esc(zona) + '</span></div>' +
-      '<div class="arista' + (d && d.sueldo_rango === "bajo" ? " baja" : "") + '"><span class="lbl">💰 Sueldo</span><span class="val">' + sueldo + '</span></div>' +
-    '</div>';
-
-    if (d) {
-      if (d.alertas && d.alertas.length)
-        h += '<div class="alertas">' + d.alertas.map(x => '<span class="alerta">⚠ ' + esc(corta(x)) + '</span>').join("") + '</div>';
-      h += '<details class="analisis"><summary>Ver análisis' + (d.huecos && d.huecos.length ? ' · ' + d.huecos.length + (d.huecos.length === 1 ? " hueco" : " huecos") : " · sin huecos") + '</summary>';
-      h += '<p class="motivo">' + esc(d.motivo) + '</p>';
-      if (d.huecos && d.huecos.length)
-        h += '<ul class="huecos">' + d.huecos.map(x =>
-          '<li><span class="tag ' + (x.tipo === "requisito" ? "requisito" : "") + '">' + esc(x.tipo) + '</span><span>' + esc(x.texto) + '</span></li>').join("") + '</ul>';
-      else h += '<p class="sinhuecos">Sin huecos: cumplís lo que pide.</p>';
-      if (d.alertas && d.alertas.length)
-        h += '<ul class="alertas-det">' + d.alertas.map(x => '<li>⚠ ' + esc(x) + '</li>').join("") + '</ul>';
-      h += '</details>';
-      if (app) h += acciones(a, s);
+    const sueldo = !d ? "" : d.sueldo ? corta(d.sueldo) : "—";
+    const listo = preparados[k];
+    const abierta = abiertas.has(k);
+    let h = '<div class="fila' + (s && s.tipo === "visto" ? " vista" : "") + (abierta ? " abierta" : "") + '">' +
+      '<span class="punto ' + esc(d ? d.semaforo : "VERDE") + '" title="' + esc(d ? d.semaforo : "VA") + '"></span>' +
+      '<div class="tit"><a data-aviso href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.puesto) + '</a>' +
+        '<span class="emp">' + esc(a.empresa || "Confidencial") + '</span></div>' +
+      '<div class="col lugar">' + esc(zona) + '</div>' +
+      '<div class="col sueldo' + (d && d.sueldo_rango === "bajo" ? " bajo" : "") + '">' + esc(sueldo) + '</div>' +
+      '<div class="col meta">' + esc(a.portal) + (fmtRel(a.fecha) ? " · " + fmtRel(a.fecha) : "") +
+        (d && d.alertas && d.alertas.length ? ' <span class="al" title="' + esc(d.alertas.join(" · ")) + '">⚠ ' + d.alertas.length + '</span>' : "") + '</div>' +
+      '<div class="acc">' + (d ? '<button class="mini" type="button" data-toggle="' + esc(k) + '" aria-expanded="' + abierta + '" title="Ver análisis">' + (abierta ? "▴" : "▾") + '</button>' : "") +
+        (app ? '<button class="mini prep' + (listo ? " listo" : "") + '" type="button" data-preparar="' + esc(a.link) + '">' + (listo ? "Ver" : "Preparar") + '</button>' : "") + '</div>' +
+      '</div>';
+    if (abierta && d) {
+      h += '<div class="analisis-fila"><p class="motivo">' + esc(d.motivo) + '</p>' +
+        (d.huecos && d.huecos.length
+          ? '<ul class="huecos">' + d.huecos.map(x => '<li><span class="tag ' + (x.tipo === "requisito" ? "requisito" : "") + '">' + esc(x.tipo) + '</span><span>' + esc(x.texto) + '</span></li>').join("") + '</ul>'
+          : '<p class="sinhuecos">Sin huecos: cumplís lo que pide.</p>') +
+        (d.alertas && d.alertas.length ? '<ul class="alertas-det">' + d.alertas.map(x => '<li>⚠ ' + esc(x) + '</li>').join("") + '</ul>' : "") +
+        (d.sueldo_neto ? '<p class="dim">Sueldo: ' + esc(d.sueldo) + ' (' + esc(d.sueldo_neto) + ')</p>' : "") + '</div>';
     }
-    return h + '</article>';
+    return h;
+  }
+
+  function filaYa(p) {
+    const k = clave(p.link);
+    const fecha = (String(p.estado).match(/\b\d{1,2}\/\d{1,2}\b/) || [""])[0];
+    const etiqueta = { postulado: "Postulada", entrevista: "Entrevista", oferta: "Oferta" }[p.tipo] || etiquetaCorta(p.estado);
+    return '<div class="fila ya">' +
+      '<span class="seguimiento ' + p.tipo + '" title="' + esc(p.estado) + '">' + esc(etiqueta) + '</span>' +
+      '<div class="tit">' + (p.link ? '<a data-aviso href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(p.puesto) + '</a>' : '<b>' + esc(p.puesto) + '</b>') +
+        '<span class="emp">' + esc(p.empresa || "Confidencial") + '</span></div>' +
+      '<div class="col meta">' + esc(fecha) + '</div>' +
+      '<div class="col seg">' + (p.toca && p.toca.debe ? '<span class="toca" title="Hace ' + p.toca.dias + ' días sin novedades">Seguimiento</span>'
+        : p.toca && p.toca.fria ? '<span class="dim" title="Sin respuesta después de 2 seguimientos">Fría</span>' : "") + '</div>' +
+      '<div class="acc">' + (k && preparados[k] && app ? '<button class="mini prep listo" type="button" data-preparar="' + esc(p.link) + '">Ver</button>' : "") + '</div>' +
+      '</div>';
+  }
+
+  function verMas(lista, cual) {
+    const quedan = lista.length - mostrar[cual];
+    return quedan > 0 ? '<button class="vermas" type="button" data-vermas="' + cual + '">Ver ' + Math.min(PAGINA * 2, quedan) + ' más · quedan ' + quedan + '</button>' : "";
   }
 
   function pintar() {
-    pintarMisPostulaciones();
-    const q = $("q").value.toLowerCase().trim(), portal = $("portal").value, sem = $("semaforo").value, seg = $("seguimiento").value;
-    const van = avisos.filter(a => a.veredicto === "VA" && coincide(a, q, portal, sem, seg));
-    const novan = avisos.filter(a => a.veredicto !== "VA" && coincide(a, q, portal, "", seg));
-    const grupos = [1, 2, 3].map(z => [z, van.filter(a => a.prioridad === z)]).filter(([, l]) => l.length);
-    const buscando = Boolean(q || portal || sem || seg);
-    $("van").innerHTML = grupos.length
-      ? grupos.map(([z, l]) => '<details class="grupo" data-z="' + z + '"' + (buscando || zonaAbierta(z) ? " open" : "") + '>' +
-          '<summary class="zona">' + ZONAS[z] + ' <span class="n">· ' + l.length + '</span></summary>' +
-          '<div class="lista">' + l.map(tarjeta).join("") + '</div></details>').join("")
-      : '<p class="vacio">No hay avisos que vayan con este filtro.</p>';
-    if (!buscando) $("van").querySelectorAll("details.grupo").forEach(g => g.addEventListener("toggle", () => guardarZona(g.dataset.z, g.open)));
-    $("novan-titulo").textContent = "No van (" + novan.length + ")";
-    $("novan").innerHTML = novan.map(a => {
-      const d = det(a), s = seguimientoDe(a);
-      return '<li' + (s ? ' class="' + s.tipo + '"' : "") + '><a data-aviso href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.puesto) + '</a> — ' +
-        esc(a.empresa || "Confidencial") + ' <span class="portal">' + esc(a.portal) + '</span>' +
-        (s ? ' <span class="seguimiento ' + s.tipo + '">' + esc(s.texto) + '</span>' : "") +
-        (d ? '<span class="por">' + esc(d.motivo) + '</span>' : "") + '</li>';
-    }).join("");
+    const q = $("q").value.toLowerCase().trim(), portal = $("portal").value, sem = $("semaforo").value;
+    const conAnalisis = Boolean(detalle);
+    const orden = a => [a.prioridad, a.orden_area ?? 9, -(new Date(a.fecha || a.evaluado || 0).getTime() || 0)];
+    const cmp = (x, y) => { const a = orden(x), b = orden(y); for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };
+    const por = avisos.filter(a => a.veredicto === "VA" && !yaPostulada(a)).sort(cmp);
+    const ya = conAnalisis ? postulacionesConCV() : [];
+
+    // Pestañas: una por CV, con lo que queda por postular y lo postulado.
+    const cvs = conAnalisis
+      ? [...new Set(ORDEN_CV.concat(por.map(cvDeAviso), ya.map(p => p.cv)))].filter(c => por.some(a => cvDeAviso(a) === c) || ya.some(p => p.cv === c))
+      : ["Todos"];
+    if (!cvs.includes(cvActual) && !(cvActual === "__todas" && conAnalisis && app)) cvActual = cvs[0];
+    const deCV = c => conAnalisis ? por.filter(a => cvDeAviso(a) === c) : por;
+    $("cvtabs").innerHTML = cvs.map(c => {
+      const n = deCV(c).length, m = ya.filter(p => p.activa !== false && p.cv === c).length;
+      return '<button type="button" role="tab" data-cv="' + esc(c) + '" aria-selected="' + (c === cvActual) + '">' +
+        '<span class="nom">' + (conAnalisis ? "CV " : "") + esc(NOMBRE_CV[c] || c) + '</span>' +
+        '<span class="cnt">' + n + ' por postular' + (m ? ' · ' + m + ' postuladas' : "") + '</span></button>';
+    }).join("") + (conAnalisis && app
+      ? '<button type="button" role="tab" class="todas" data-cv="__todas" aria-selected="' + (cvActual === "__todas") + '">' +
+        '<span class="nom">Todas mis postulaciones</span><span class="cnt">' + ya.length + ' en total · ' + ya.filter(p => p.tipo === "rechazada").length + ' rechazos</span></button>' : "");
+
+    $("portal").hidden = $("semaforo").hidden = cvActual === "__todas";
+    if (!conAnalisis) $("semaforo").hidden = true;
+    if (cvActual === "__todas") { pintarTodas(ya, q); return; }
+
+    const lp = deCV(cvActual).filter(a => (!portal || a.portal === portal) && (!sem || (det(a) && det(a).semaforo === sem)) &&
+      textoBusca(q, a.puesto, a.empresa || "", a.zona || ""));
+    $("sec-por").innerHTML = '<h2 class="sec">Por postular <span class="n">' + lp.length + '</span></h2>' +
+      (lp.length ? '<div class="tabla">' + lp.slice(0, mostrar.por).map(filaPor).join("") + '</div>' + verMas(lp, "por")
+        : '<p class="vacio">No quedan avisos por postular' + (q || portal || sem ? " con este filtro" : " con este CV") + '.</p>');
+
+    if (!conAnalisis || !app) { $("sec-ya").innerHTML = ""; return; }
+    const peso = p => p.tipo === "oferta" ? 0 : p.tipo === "entrevista" ? 1 : p.toca && p.toca.debe ? 2 : 3;
+    const ly = ya.filter(p => p.activa !== false && p.cv === cvActual && textoBusca(q, p.puesto, p.empresa || ""))
+      .sort((a, b) => peso(a) - peso(b) || b.fila - a.fila);
+    const seguir = ly.filter(p => p.toca && p.toca.debe).length;
+    $("sec-ya").innerHTML = '<h2 class="sec">Ya me postulé <span class="n">' + ly.length + '</span>' +
+      (seguir ? '<span class="toca">' + seguir + ' para hacer seguimiento</span>' : "") + '</h2>' +
+      (ly.length ? '<div class="tabla">' + ly.slice(0, mostrar.ya).map(filaYa).join("") + '</div>' + verMas(ly, "ya")
+        : '<p class="vacio">Todavía no hay postulaciones con este CV.</p>');
   }
+
+  // Fecha de una postulación para ordenar: la de la planilla (dd/mm/aaaa) o la primera del estado.
+  function cuandoPostulo(p) {
+    let m = String(p.fecha || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+    m = String(p.estado || "").match(/\b(\d{1,2})\/(\d{1,2})\b/);
+    return m ? fechaDDMM(+m[1], +m[2]) : new Date(0);
+  }
+  const ddmmaa = d => d.getTime() ? String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear() : "";
+
+  function pintarTodas(ya, q) {
+    const filtro = ls.get("radar.filtroTodas") || "";
+    const opciones = [["", "Todas"], ["sin", "Sin respuesta"], ["entrevista", "Entrevista"], ["oferta", "Oferta"], ["rechazada", "Rechazadas"]];
+    const lista = ya.filter(p => textoBusca(q, p.puesto, p.empresa || "", p.cv, p.fuente || "", p.mail || ""))
+      .filter(p => !filtro || (filtro === "sin" ? p.tipo === "postulado" : p.tipo === filtro))
+      .map(p => Object.assign({ cuando: cuandoPostulo(p) }, p))
+      .sort((a, b) => b.cuando - a.cuando || b.fila - a.fila);
+    const respuesta = p => p.tipo === "postulado" ? (/seguimiento/i.test(p.estado) ? "No (con seguimiento)" : "No") : "Sí";
+    const etiqueta = p => ({ postulado: "Postulada", entrevista: "Entrevista", oferta: "Oferta", rechazada: "Rechazada" }[p.tipo] || etiquetaCorta(p.estado));
+    $("sec-ya").innerHTML = "";
+    $("sec-por").innerHTML = '<h2 class="sec">Todas mis postulaciones <span class="n">' + lista.length + '</span></h2>' +
+      '<div class="chips">' + opciones.map(([v, t]) => '<button type="button" class="chipf" data-filtro="' + v + '" aria-pressed="' + (v === filtro) + '">' + t +
+        ' <span>' + ya.filter(p => !v || (v === "sin" ? p.tipo === "postulado" : p.tipo === v)).length + '</span></button>').join("") + '</div>' +
+      (lista.length ? '<div class="tabla todas"><div class="fila cab"><span>Estado</span><span>Puesto</span><span>CV</span><span>Fecha</span><span>Mail o portal</span><span>Respuesta</span><span></span></div>' +
+        lista.slice(0, mostrar.ya).map(p => {
+          const k = clave(p.link);
+          const medio = p.mail || p.fuente || (p.link ? (new URL(p.link, location.href).hostname.replace(/^www\./, "")) : "");
+          return '<div class="fila">' +
+            '<span class="seguimiento ' + p.tipo + '" title="' + esc(p.estado) + '">' + esc(etiqueta(p)) + '</span>' +
+            '<div class="tit">' + (p.link ? '<a data-aviso href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(p.puesto) + '</a>' : '<b>' + esc(p.puesto) + '</b>') +
+              '<span class="emp">' + esc(p.empresa || "Confidencial") + '</span></div>' +
+            '<div class="col">' + esc(NOMBRE_CV[p.cv] || p.cv) + '</div>' +
+            '<div class="col meta">' + esc(ddmmaa(p.cuando) || p.fecha || "") + '</div>' +
+            '<div class="col" title="' + esc(medio) + '">' + esc(medio) + '</div>' +
+            '<div class="col resp' + (p.tipo === "postulado" ? "" : " si") + '">' + esc(respuesta(p)) + '</div>' +
+            '<div class="acc">' + (k && preparados[k] ? '<button class="mini prep listo" type="button" data-preparar="' + esc(p.link) + '">Ver</button>' : "") + '</div>' +
+            '</div>';
+        }).join("") + '</div>' + verMas(lista, "ya")
+        : '<p class="vacio">No hay postulaciones con este filtro.</p>');
+  }
+
+  document.addEventListener("click", ev => {
+    const f = ev.target.closest && ev.target.closest("[data-filtro]");
+    if (f) { ls.set("radar.filtroTodas", f.dataset.filtro); mostrar.ya = PAGINA; pintar(); return; }
+    const t = ev.target.closest && ev.target.closest("[data-cv],[data-toggle],[data-vermas]");
+    if (!t) return;
+    if (t.dataset.cv) { cvActual = t.dataset.cv; ls.set("radar.cv", cvActual); mostrar.por = mostrar.ya = PAGINA; pintar(); }
+    else if (t.dataset.toggle) { const k = t.dataset.toggle; abiertas.has(k) ? abiertas.delete(k) : abiertas.add(k); pintar(); }
+    else if (t.dataset.vermas) { mostrar[t.dataset.vermas] += PAGINA * 2; pintar(); }
+  });
 
   // ── Mis postulaciones, estados que marcás vos y seguimiento ──
   let misPostulaciones = leerJSON("radar.postulaciones", []);   // [{hoja, fila, puesto, empresa, estado, link}]
@@ -610,45 +772,6 @@
     if (t === "postulado" && seguimientos >= 2) return { debe: false, fria: true, dias };
     return { debe: true, dias, seguimientos };
   }
-
-  function acciones(a, s) {
-    const listo = preparados[clave(a.link)];
-    return '<div class="acciones"><button class="btn sec" type="button" data-preparar="' + esc(a.link) + '">' +
-      (listo ? "Ver postulación" : "Preparar postulación") + '</button></div>';
-  }
-
-  function itemPostulacion(p) {
-    const ref = p.link ? { link: p.link } : { hoja: p.hoja, fila: p.fila, puesto: p.puesto };
-    const k = clave(p.link);
-    return '<li><div class="fila1">' +
-      (p.link ? '<a data-aviso href="' + esc(p.link) + '" target="_blank" rel="noopener"><b>' + esc(p.puesto) + '</b></a>' : '<b>' + esc(p.puesto) + '</b>') +
-      '<span>— ' + esc(p.empresa || "Confidencial") + '</span>' +
-      '<span class="seguimiento ' + p.tipo + '" title="' + esc(p.estado) + '">' + esc(etiquetaCorta(p.estado)) + '</span></div>' +
-      '<div class="fila2">' +
-      (p.toca && p.toca.debe ? '<span class="toca">Hacer seguimiento · hace ' + p.toca.dias + ' días</span>'
-        : p.toca && p.toca.fria ? '<span class="fria">Sin respuesta después de 2 seguimientos: no insistas más.</span>' : "") +
-      (k && (preparados[k] || avisos.some(a => clave(a.link) === k && a.veredicto === "VA"))
-        ? '<button class="btn sec" type="button" data-preparar="' + esc(p.link) + '">' + (preparados[k] ? "Ver postulación" : "Preparar postulación") + '</button>' : "") +
-      '</div></li>';
-  }
-
-  function pintarMisPostulaciones() {
-    const box = $("misposts");
-    if (!detalle || !app || !misPostulaciones.length) { box.hidden = true; return; }
-    const lista = misPostulaciones.map(p => Object.assign({}, p, { toca: tocaSeguimiento(p.estado), tipo: tipoEstado(p.estado) || "postulado" }));
-    const peso = p => p.toca && p.toca.debe ? 0 : p.tipo === "oferta" ? 1 : p.tipo === "entrevista" ? 2 : 3;
-    lista.sort((a, b) => peso(a) - peso(b) || b.fila - a.fila);
-    const deben = lista.filter(p => p.toca && p.toca.debe).length;
-    const entrevistas = lista.filter(p => p.tipo === "entrevista").length;
-    box.innerHTML = '<summary>Mis postulaciones <span class="n">· ' + lista.length + (lista.length === 1 ? " activa" : " activas") +
-      (entrevistas ? " · " + entrevistas + " en entrevista" : "") + (rechazadas ? " · " + rechazadas + " rechazos" : "") + '</span>' +
-      (deben ? '<span class="toca">' + deben + ' para hacer seguimiento</span>' : "") + '</summary>' +
-      '<ul>' + lista.map(itemPostulacion).join("") + '</ul>';
-    const g = ls.get("radar.misposts");
-    box.open = g === null ? deben > 0 : g === "1";
-    box.hidden = false;
-  }
-  $("misposts").addEventListener("toggle", () => ls.set("radar.misposts", $("misposts").open ? "1" : "0"));
 
   let toastT = null;
   function toast(msg) {
@@ -828,7 +951,7 @@
     [...new Set(avisos.map(a => a.portal))].sort().forEach(p => sel.insertAdjacentHTML("beforeend", '<option>' + esc(p) + '</option>'));
     pintarCabecera(run);
     pintar();
-    ["q", "portal", "semaforo", "seguimiento"].forEach(id => $(id).addEventListener(id === "q" ? "input" : "change", pintar));
+    ["q", "portal", "semaforo"].forEach(id => $(id).addEventListener(id === "q" ? "input" : "change", () => { mostrar.por = mostrar.ya = PAGINA; pintar(); }));
 
     if (sobre && window.crypto && crypto.subtle) {
       $("candado").hidden = false;
