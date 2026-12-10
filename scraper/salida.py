@@ -79,6 +79,18 @@ def registro_web(aviso: Aviso, ev: Evaluacion, orden_area: dict, ahora: dt.datet
     }
 
 
+MAX_TEXTO = 12000   # caracteres del aviso que se guardan para preparar la postulación
+
+
+def registro_texto(aviso: Aviso) -> str:
+    """Texto completo del aviso (se publica CIFRADO en docs/textos.json): con él se adapta el CV."""
+    partes = [aviso.descripcion or ""]
+    for titulo, extra in (("Responsabilidades", aviso.responsabilidades), ("Requisitos", aviso.requisitos)):
+        if extra and extra.strip() not in partes[0]:
+            partes.append(f"{titulo}:\n{extra.strip()}")
+    return "\n\n".join(p for p in partes if p).strip()[:MAX_TEXTO]
+
+
 def registro_detalle(aviso: Aviso, ev: Evaluacion) -> dict:
     """Lo privado (se publica cifrado): semáforo, motivo, huecos con etiqueta, CV, sueldo y alertas."""
     return {

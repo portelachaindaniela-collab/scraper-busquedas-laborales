@@ -60,7 +60,7 @@ Semáforo de la planilla: **VERDE** (va y cumple todo), **AMARILLO** (va con hue
 | `PERFIL_YML` | el contenido completo de tu `config/perfil.yml` | sí (sin él la corrida se frena) |
 | `SHEETS_WEBAPP_URL` | URL de la aplicación web de Apps Script de tu planilla (termina en `/exec`) | no: sin ella no se escribe la planilla |
 | `SHEETS_WEBAPP_TOKEN` | clave larga inventada por vos; la misma va en la propiedad `RADAR_TOKEN` del script | no: sin ella no se escribe la planilla |
-| `RADAR_WEB_PASSWORD` | contraseña para ver el análisis en la web (se usa para cifrarlo) | no: sin ella la web muestra sólo lo básico |
+| `RADAR_WEB_PASSWORD` | contraseña para ver el análisis en la web (se usa para cifrar el análisis y el texto de los avisos) | no: sin ella la web muestra sólo lo básico |
 | `GEMINI_API_KEY` | segundo filtro con Gemini, nivel gratis (sin facturación) | no: sin ella los avisos que pasan las reglas quedan AMARILLO "Sin revisión IA" |
 
 ### Web con análisis cifrado
@@ -136,6 +136,68 @@ La URL de la aplicación web y su token viajan **dentro** del detalle cifrado: l
 los obtiene sólo después de poner la contraseña. Recomendado: un token aparte sólo
 para la web (`SHEETS_WEBAPP_WEB_TOKEN` en GitHub = `RADAR_WEB_TOKEN` en el script),
 que puede marcar vistos y leer estados pero no agregar filas.
+
+### Mis postulaciones: lo que marcás vos y el seguimiento
+
+En cada aviso que va (con la contraseña puesta) hay un menú **Marcar…**: *Me postulé*,
+*Entrevista*, *Me rechazaron*, *Oferta*, *No me interesa* y, si ya te postulaste,
+*Hice seguimiento*. Escribe en la planilla `Postulada dd/mm`, `Entrevista dd/mm`,
+`RECHAZADA dd/mm`, `Oferta dd/mm`, `Descartada dd/mm` o agrega ` · seguimiento dd/mm`.
+Lo que marcás vos pisa lo automático; el Gmail nunca pisa una entrevista, rechazo u oferta.
+
+Arriba de la lista, **Mis postulaciones** junta todas las activas de las hojas «Radar» y
+«Postulaciones» (tengan link o no). Cadencia de seguimiento (tomada de career-ops):
+a los **7 días** de postularte, o a los **5** de una entrevista sin novedades, aparece
+**Hacer seguimiento**. Cuenta desde la última fecha del estado; después de 2 seguimientos
+sin respuesta a una postulación, deja de insistir. Filtros nuevos: *Hacer seguimiento*,
+*Entrevistas* y *Rechazados / descartados*.
+
+### Preparar postulación (CV adaptado, carta, respuestas, entrevista)
+
+Idea tomada de [career-ops](https://github.com/santifer/career-ops), adaptada al Radar y
+gratis: el botón **Preparar postulación** de cada aviso que va le pide al Apps Script de la
+planilla que arme, con Gemini (nivel gratis) y en un solo pedido:
+
+| Pestaña | Qué tiene |
+|---|---|
+| **CV** | Tu CV base reordenado y reformulado para el aviso, **sin inventar**: un Google Doc nuevo (editable) y su PDF. Abajo, qué cambió y por qué. |
+| **Carta** | 200–300 palabras para mandar por mail o pegar en el formulario, con logros reales del CV. |
+| **Respuestas** | 5 preguntas típicas de formulario respondidas; lo que sólo vos sabés (pretensión, fecha de inicio) queda como `[COMPLETAR: …]`. Podés pegar las preguntas del formulario y las responde. |
+| **Entrevista** | 8 preguntas probables con qué experiencia tuya usar, cómo encarar lo que te falta y 3 preguntas para hacerles. |
+| **Seguimiento** | El mensaje para mandar a la semana, con la fecha en que te postulaste. |
+
+Reglas (de career-ops): empresa, cargo y fechas se copian tal cual; los bullets se reordenan
+y se reformulan sin cambiar números; lo que el aviso pide y no tenés va a "huecos", nunca al
+CV. Un **chequeo de hechos** compara el CV adaptado con el base y avisa en rojo cualquier
+número, empresa, cargo o fecha que no esté en el base. Igual: leé el CV antes de mandarlo.
+
+Queda guardado en la hoja **«Preparación»** (una fila por aviso): la segunda vez se abre al
+instante y no gasta cupo. *Rehacer con IA* lo vuelve a armar.
+
+**Privacidad:** a Gemini va tu CV **sin** nombre, mail, teléfono ni LinkedIn (el script los
+saca y los vuelve a poner al armar el Doc). Los nombres de empresas sí van, porque son parte
+del CV. En el nivel gratis Google puede usar lo enviado para mejorar sus productos.
+
+**Cupo:** un pedido por aviso. La corrida diaria usa casi todo el cupo de Flash del día
+(20), así que la preparación suele caer en Flash-Lite (500/día). Si querés que use Flash,
+creá la key en **otro proyecto** de Google AI Studio: cada proyecto tiene su propio cupo.
+
+El texto completo de cada aviso que va se publica **cifrado** en `docs/textos.json` (misma
+contraseña) y la web lo baja sólo al tocar *Preparar postulación*.
+
+**Configuración** (en el Apps Script de la planilla, además de lo de abajo):
+
+1. Pegá la versión nueva de `apps_script/Radar.gs` y guardá.
+2. **Propiedades de la secuencia de comandos**:
+   - `GEMINI_API_KEY`: tu key de [Google AI Studio](https://aistudio.google.com/apikey).
+   - `CV_DOCS`: qué Google Doc usar para cada CV del Radar, por ejemplo
+     `{"Marketing": "https://docs.google.com/document/d/…/edit", "Datos": "…", "Medios": "…", "IA": "…", "Operativo": "…", "EN": "…"}`.
+     Las claves son los nombres de `cvs` del perfil. Si falta uno, usa Marketing.
+     El Doc tiene que empezar con tu nombre en la primera línea y tus datos de contacto en una de las siguientes.
+   - `GEMINI_MODELOS` (opcional): modelos separados por comas, en orden de preferencia.
+3. **Implementar → Administrar implementaciones → editar → Versión: Nueva versión.** Google
+   va a pedir permisos nuevos: Google Docs (para leer tu CV y crear el adaptado) y
+   conectarse a un servicio externo (Gemini).
 
 ### Planilla de Google (sin cuenta de servicio)
 

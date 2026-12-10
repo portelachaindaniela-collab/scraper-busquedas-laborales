@@ -21,7 +21,7 @@ from .alertas import Alertas
 from .almacenamiento import DOCS
 from .evaluador import VA, Evaluador
 from .modelo import Aviso
-from .salida import registro_detalle, registro_web
+from .salida import registro_detalle, registro_texto, registro_web
 
 
 def main(argv: list[str]) -> None:
@@ -62,6 +62,8 @@ def main(argv: list[str]) -> None:
         app = {"url": os.environ["SHEETS_WEBAPP_URL"], "token": os.environ.get("SHEETS_WEBAPP_TOKEN", "")}
     (destino / "detalle.json").write_text(
         json.dumps(cifrado.cifrar({"avisos": detalle, "app": app}, contrasena)), encoding="utf-8")
+    textos = {a.url: registro_texto(a) for a, e in pares if e.veredicto == VA}
+    (destino / "textos.json").write_text(json.dumps(cifrado.cifrar(textos, contrasena)), encoding="utf-8")
     corrida.setdefault("fin", ahora.isoformat(timespec="seconds"))
     (destino / "ultima_corrida.json").write_text(json.dumps(corrida, ensure_ascii=False), encoding="utf-8")
     van = sum(r["veredicto"] == VA for r in publicos)

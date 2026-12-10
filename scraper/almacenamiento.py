@@ -7,6 +7,8 @@ Se suben al repo (públicos, SIN motivos/huecos/CV):
   docs/ultima_corrida.json log de la corrida
   docs/detalle.json        motivo, huecos, CV, alertas, semáforo y sueldo de cada aviso,
                            CIFRADO con la contraseña RADAR_WEB_PASSWORD (ver scraper/cifrado.py)
+  docs/textos.json         texto completo de los avisos que VAN (para preparar la postulación),
+                           CIFRADO igual; la web lo baja sólo al tocar «Preparar postulación»
 
 NO se suben (salida/ está en .gitignore):
   salida/radar.csv         mismas columnas que la planilla, con motivo, huecos y CV
@@ -112,6 +114,24 @@ def guardar_detalle(nuevos: dict[str, dict], vigentes: set[str], contrasena: str
     avisos = {k: v for k, v in {**previo, **nuevos}.items() if k in vigentes}
     _escribir(DOCS / "detalle.json", cifrado.cifrar({"avisos": avisos, "app": app or {}}, contrasena))
     return f"{estado} ({len(avisos)} avisos{', con conexión a la planilla' if app else ''})"
+
+
+def guardar_textos(nuevos: dict[str, str], vigentes: set[str], contrasena: str) -> str:
+    """Igual que guardar_detalle, para el texto completo de los avisos que van. Sin contraseña no escribe."""
+    from . import cifrado
+
+    if not contrasena:
+        return "sin contraseña: no se publican los textos"
+    previo: dict = {}
+    sobre = _leer(DOCS / "textos.json", None)
+    if sobre:
+        try:
+            previo = cifrado.descifrar(sobre, contrasena)
+        except (cifrado.ContrasenaIncorrecta, KeyError, ValueError):
+            previo = {}
+    textos = {k: v for k, v in {**(previo if isinstance(previo, dict) else {}), **nuevos}.items() if k in vigentes and v}
+    _escribir(DOCS / "textos.json", cifrado.cifrar(textos, contrasena))
+    return f"ok ({len(textos)} avisos)"
 
 
 def _neg(s: str) -> str:
