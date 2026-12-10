@@ -984,3 +984,13 @@ function preparados_() {
   });
   return out;
 }
+
+/** Ejecutar UNA vez a mano (botón Ejecutar): pide los permisos de Google Docs y de conexión externa. */
+function autorizar() {
+  var mapa = JSON.parse(PropertiesService.getScriptProperties().getProperty('CV_DOCS') || '{}');
+  var nombres = Object.keys(mapa).map(function (n) {
+    return n + ': ' + DocumentApp.openById(idDeDoc_(mapa[n])).getName();
+  });
+  UrlFetchApp.fetch('https://generativelanguage.googleapis.com/', { muteHttpExceptions: true });
+  Logger.log('Listo. CVs: ' + nombres.join(' | '));
+}
