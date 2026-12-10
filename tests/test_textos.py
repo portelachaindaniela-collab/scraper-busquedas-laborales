@@ -30,3 +30,23 @@ def test_guardar_textos_cifra_suma_y_poda(tmp_path, monkeypatch):
     store.guardar_textos({"https://a.com/2": "dos"}, {"https://a.com/2"}, "clave")   # el 1 ya no está vigente
     import json
     assert cifrado.descifrar(json.loads((tmp_path / "textos.json").read_text()), "clave") == {"https://a.com/2": "dos"}
+
+
+def test_rellenar_completa_los_que_faltan(tmp_path, monkeypatch):
+    import json
+    from scraper import rellenar_textos
+    monkeypatch.setattr(store, "DOCS", tmp_path)
+    (tmp_path / "avisos.json").write_text(json.dumps([
+        {"link": "https://www.weremoto.com/job-posts/a", "veredicto": "VA"},
+        {"link": "https://www.weremoto.com/job-posts/b", "veredicto": "VA"},
+        {"link": "https://www.weremoto.com/job-posts/c", "veredicto": "NO VA"},
+    ]))
+    store.guardar_textos({"https://www.weremoto.com/job-posts/a": "ya estaba"}, {"https://www.weremoto.com/job-posts/a"}, "k")
+    pedidos = []
+    monkeypatch.setattr(rellenar_textos, "_generico", lambda s, link: pedidos.append(link) or "Texto bajado")
+    monkeypatch.setattr(rellenar_textos.time, "sleep", lambda s: None)
+    res = rellenar_textos.completar("k")
+    assert res == {"faltaban": 1, "completados": 1, "fallidos": 0}
+    assert pedidos == ["https://www.weremoto.com/job-posts/b"]          # ni el que ya estaba ni el que no va
+    t = cifrado.descifrar(json.loads((tmp_path / "textos.json").read_text()), "k")
+    assert t == {"https://www.weremoto.com/job-posts/a": "ya estaba", "https://www.weremoto.com/job-posts/b": "Texto bajado"}

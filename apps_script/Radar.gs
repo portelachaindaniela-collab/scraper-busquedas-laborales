@@ -30,6 +30,7 @@
  *   revisarGmail()       cada 1 hora: marca "Postulada dd/mm" según
  *                        - mails de LinkedIn "Tu solicitud para el puesto de X en Y"
  *                        - mails ENVIADOS a un contacto que figure en Radar o Postulaciones
+ *                        y, si ya estaba postulada, un mail enviado 3+ días después suma " · seguimiento dd/mm"
  *                        Nunca toca una fila con RECHAZADA o entrevista.
  *   instalarDisparador() ejecutarla UNA vez a mano para crear el disparador de cada hora.
  */
@@ -277,7 +278,11 @@ function revisarGmail() {
       [radar, post].forEach(function (h, j) {
         dests.forEach(function (d) {
           var filas = porMail[j][d];
-          if (filas) { hubo = true; res.marcadas += marcarPostulada_(h, filas, m.fecha); }
+          if (filas) {
+            hubo = true;
+            res.marcadas += marcarPostulada_(h, filas, m.fecha);
+            res.seguimientos = (res.seguimientos || 0) + marcarSeguimiento_(h, filas, m.fecha);
+          }
         });
       });
       if (hubo) res.enviados++;
@@ -328,6 +333,30 @@ function guardarHoja_(h) {
   if (!h.cambios || !h.n) return;
   var col = h.datos.map(function (f) { return [f[COL_ESTADO - 1]]; });
   h.hoja.getRange(2, COL_ESTADO, h.n, 1).setValues(col);   // sólo la columna Estado
+}
+
+/**
+ * Mail ENVIADO a un contacto de una fila ya postulada o en entrevista, 3 días o más después de la última
+ * fecha del estado: es un seguimiento -> agrega " · seguimiento dd/mm". Devuelve cuántas cambió.
+ */
+function marcarSeguimiento_(h, filas, fecha) {
+  var n = 0;
+  (filas || []).forEach(function (i) {
+    var actual = String(h.datos[i][COL_ESTADO - 1]);
+    if (!/postulad|entrevist/i.test(actual) || /rechaz|oferta|descartad/i.test(actual)) return;
+    var fechas = actual.match(/\b\d{1,2}\/\d{1,2}\b/g);
+    if (!fechas) return;
+    var ult = fechas[fechas.length - 1].split('/');
+    var desde = new Date(fecha.getFullYear(), Number(ult[1]) - 1, Number(ult[0]));
+    if (desde > fecha) desde.setFullYear(desde.getFullYear() - 1);
+    if (fecha - desde < 3 * 864e5) return;            // el mismo mail de la postulación, o uno de esos días
+    var dia = Utilities.formatDate(fecha, ZONA, 'dd/MM');
+    if (actual.indexOf(dia) >= 0) return;             // ya anotado (el Gmail se revisa con una hora de margen)
+    h.datos[i][COL_ESTADO - 1] = actual.trim() + ' · seguimiento ' + dia;
+    h.cambios = true;
+    n++;
+  });
+  return n;
 }
 
 /** Cambia a "Postulada dd/mm" salvo RECHAZADA / entrevista / ya postulada. Devuelve cuántas cambió. */
@@ -606,7 +635,8 @@ function preparar_(d) {
   if (!key) return { ok: false, error: 'falta GEMINI_API_KEY en las propiedades del script' };
   var aviso = d.aviso || {};
   var descripcion = String(aviso.descripcion || '').trim();
-  if (descripcion.length < 80) return { ok: false, error: 'el aviso no trae descripción: no hay con qué adaptar el CV' };
+  if (descripcion.length < 80) descripcion = descripcionDeLink_(link);   // avisos viejos: se baja del portal
+  if (descripcion.length < 80) return { ok: false, error: 'no pude leer el aviso en el portal (puede haber vencido): no hay con qué adaptar el CV' };
 
   var base = cvBase_(d.cv);
   var texto = 'CV BASE (' + base.cvNombre + '):\n' + base.anonimo +
@@ -620,6 +650,60 @@ function preparar_(d) {
   var fecha = Utilities.formatDate(new Date(), ZONA, 'dd/MM/yyyy');
   guardarPaquete_(link, aviso, base.cvNombre, doc, r.modelo, paquete, fecha);
   return { ok: true, guardado: false, paquete: paquete, doc: doc, fecha: fecha, modelo: r.modelo };
+}
+
+/**
+ * Texto completo de un aviso bajado de su portal (para avisos cargados antes de que el Radar
+ * guardara el texto). Bumeran/ZonaJobs: su API de fichas; LinkedIn: la página pública del aviso;
+ * el resto: el JobPosting (JSON-LD) de la página o, si no hay, su texto. '' si no se pudo.
+ */
+function descripcionDeLink_(link) {
+  var limpiar = function (html) {
+    return String(html || '').replace(/<(br|\/p|\/li|\/h\d|\/div)[^>]*>/gi, '\n').replace(/<li[^>]*>/gi, '- ')
+      .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+  };
+  var pedir = function (url, cabeceras) {
+    try {
+      var r = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true,
+        headers: Object.assign({ 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+                                 'Accept-Language': 'es-AR,es;q=0.9' }, cabeceras || {}) });
+      return r.getResponseCode() === 200 ? r.getContentText() : '';
+    } catch (e) { return ''; }
+  };
+  var m;
+  if ((m = /https?:\/\/(?:www\.)?(bumeran\.com\.ar|zonajobs\.com\.ar)\/.*?(\d{6,})\.html/i.exec(link))) {
+    var sitios = m[1].toLowerCase() === 'bumeran.com.ar' ? [['bumeran.com.ar', 'BMAR'], ['zonajobs.com.ar', 'ZJAR']] : [['zonajobs.com.ar', 'ZJAR'], ['bumeran.com.ar', 'BMAR']];
+    for (var i = 0; i < sitios.length; i++) {
+      var host = 'https://www.' + sitios[i][0];
+      var json = pedir(host + '/api/candidates/fichaAvisoNormalizada/' + m[2], { 'x-site-id': sitios[i][1], 'Origin': host, 'Referer': host + '/empleos.html' });
+      try {
+        var aviso = (JSON.parse(json) || {}).aviso || {};
+        if (aviso.descripcion) return limpiar(aviso.descripcion).slice(0, 12000);
+      } catch (e) { /* sigue con el otro sitio */ }
+    }
+    return '';
+  }
+  if ((m = /linkedin\.com\/jobs\/view\/(?:[^\/?#]*-)?(\d{6,})/i.exec(link))) {
+    var htmlLi = pedir('https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/' + m[1]);
+    var cuerpo = /class="show-more-less-html__markup[^"]*"[^>]*>([\s\S]*?)<\/div>/i.exec(htmlLi) || /class="description__text[^"]*"[^>]*>([\s\S]*?)<\/section>/i.exec(htmlLi);
+    return cuerpo ? limpiar(cuerpo[1]).slice(0, 12000) : '';
+  }
+  var html = pedir(link);
+  if (!html) return '';
+  var re = /<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi, b;
+  while ((b = re.exec(html))) {
+    try {
+      var obj = JSON.parse(b[1]);
+      var nodos = [].concat(obj['@graph'] || obj);
+      for (var j = 0; j < nodos.length; j++) {
+        if (nodos[j] && nodos[j]['@type'] === 'JobPosting' && nodos[j].description) return limpiar(nodos[j].description).slice(0, 12000);
+      }
+    } catch (e) { /* JSON-LD roto: se prueba el siguiente */ }
+  }
+  var main = /<main[\s\S]*?<\/main>/i.exec(html);
+  var texto = limpiar((main ? main[0] : html).replace(/<(script|style|nav|header|footer)[\s\S]*?<\/\1>/gi, ' '));
+  return texto.length > 300 ? texto.slice(0, 12000) : '';
 }
 
 /** Responde preguntas pegadas del formulario con el CV adaptado ya guardado. */

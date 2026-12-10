@@ -206,13 +206,38 @@ respuestasGemini = [[200, { respuestas: [{ pregunta: "¿Pretensión?", respuesta
 r = t.post({ token: "web", accion: "responder", link: "https://a.com/1", preguntas: "¿Pretensión?" });
 ok(r.ok && r.paquete.respuestas[0].formulario && t.hojas["Preparación"].d.length === 2, "responder: suma respuestas al mismo paquete");
 r = t.post({ token: "web", accion: "preparar", link: "https://a.com/2", cv: "marketing", aviso: { puesto: "x", descripcion: "corta" } });
-ok(!r.ok && /descripción/.test(r.error), "sin descripción del aviso no prepara");
+ok(!r.ok && /no pude leer el aviso/.test(r.error), "sin descripción y sin poder bajarla: no prepara");
+// aviso viejo de Computrabajo: baja el JobPosting de la página
+const jd = "Buscamos Analista de Marketing para gestionar campañas en Meta Ads y contenidos para redes sociales de la marca.";
+respuestasGemini = [[200, paqueteOk]];
+const fetchGemini = t.ctx.UrlFetchApp.fetch;
+t.ctx.UrlFetchApp.fetch = (url, o) => /computrabajo/.test(url)
+  ? { getResponseCode: () => 200, getContentText: () => '<html><script type="application/ld+json">' + JSON.stringify({ "@type": "JobPosting", description: "<p>" + jd + "</p>" }) + '</script></html>' }
+  : fetchGemini(url, o);
+r = t.post({ token: "web", accion: "preparar", link: "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-x-ABC123", cv: "marketing", aviso: { puesto: "Analista", empresa: "Acme" } });
+ok(r.ok && enviados[enviados.length - 1].cuerpo.contents[0].parts[0].text.includes(jd), "aviso sin texto guardado: lo baja del portal (JSON-LD)");
+t.ctx.UrlFetchApp.fetch = fetchGemini;
 respuestasGemini = [[429, null], [429, null], [503, null]];
 r = t.post({ token: "web", accion: "preparar", link: "https://a.com/3", cv: "marketing", aviso });
 ok(!r.ok && /no pudo/.test(r.error), "sin cupo en ningún modelo: error claro");
 t.props.GEMINI_API_KEY = "";
 r = t.post({ token: "web", accion: "preparar", link: "https://a.com/4", cv: "marketing", aviso });
 ok(!r.ok && /GEMINI_API_KEY/.test(r.error), "sin key: lo dice");
+
+
+// ── seguimiento automático por mail enviado ──
+t = cargar({
+  radar: [F("Analista", "Rho", "rrhh@rho.com", "Postulada 01/12"), F("Asistente", "Tau", "tau@tau.com", "Postulada 01/12")],
+  postulaciones: [], mails: [
+    { tipo: "enviado", fecha: dia(9, 12), headers: { To: "rrhh@rho.com" } },
+    { tipo: "enviado", fecha: dia(2, 12), headers: { To: "tau@tau.com" } },
+  ],
+});
+t.ctx.revisarGmail();
+ok(/^Postulada 01\/12 · seguimiento 09\/12$/.test(t.hojas.Radar.d[1][8]), "mail enviado 8 días después = seguimiento");
+ok(t.hojas.Radar.d[2][8] === "Postulada 01/12", "mail al día siguiente no cuenta como seguimiento");
+t.ctx.revisarGmail();
+ok(t.hojas.Radar.d[1][8].split("seguimiento").length === 2, "no se anota dos veces el mismo seguimiento");
 
 console.log(fallas ? `\n${fallas} falla(s)` : "\nTodo OK");
 process.exit(fallas ? 1 : 0);

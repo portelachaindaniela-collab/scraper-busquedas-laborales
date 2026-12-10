@@ -611,18 +611,10 @@
     return { debe: true, dias, seguimientos };
   }
 
-  function selectorEstado(ref, tipo) {
-    const ops = [["", "Marcar…"], ["postulada", "Me postulé"], ["entrevista", "Entrevista"], ["rechazada", "Me rechazaron"],
-                 ["oferta", "Oferta"], ["descartada", "No me interesa"]];
-    if (tipo === "postulado" || tipo === "entrevista") ops.splice(1, 0, ["seguimiento", "Hice seguimiento"]);
-    return '<select aria-label="Marcar estado" data-marcar="' + esc(JSON.stringify(ref)) + '">' +
-      ops.map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join("") + '</select>';
-  }
-
   function acciones(a, s) {
     const listo = preparados[clave(a.link)];
     return '<div class="acciones"><button class="btn sec" type="button" data-preparar="' + esc(a.link) + '">' +
-      (listo ? "Ver postulación" : "Preparar postulación") + '</button>' + selectorEstado({ link: a.link }, s ? s.tipo : null) + '</div>';
+      (listo ? "Ver postulación" : "Preparar postulación") + '</button></div>';
   }
 
   function itemPostulacion(p) {
@@ -637,7 +629,7 @@
         : p.toca && p.toca.fria ? '<span class="fria">Sin respuesta después de 2 seguimientos: no insistas más.</span>' : "") +
       (k && (preparados[k] || avisos.some(a => clave(a.link) === k && a.veredicto === "VA"))
         ? '<button class="btn sec" type="button" data-preparar="' + esc(p.link) + '">' + (preparados[k] ? "Ver postulación" : "Preparar postulación") + '</button>' : "") +
-      selectorEstado(ref, p.tipo) + '</div></li>';
+      '</div></li>';
   }
 
   function pintarMisPostulaciones() {
@@ -663,29 +655,6 @@
     const t = $("toast");
     t.textContent = msg; t.hidden = false;
     clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3500);
-  }
-
-  async function marcar(ref, estado) {
-    if (!estado) return;
-    if (!app) { toast("Poné la contraseña para marcar."); return; }
-    if (!navigator.onLine) { toast("Sin conexión: probá de nuevo cuando vuelva."); pintar(); return; }
-    const av = ref.link ? avisos.find(x => clave(x.link) === clave(ref.link)) : null;
-    const d = av ? det(av) : null;
-    const extra = av ? { aviso: { puesto: av.puesto, empresa: av.empresa, zona: av.zona, portal: av.portal,
-                                  semaforo: d && d.semaforo, cv: d && d.cv } } : {};
-    try {
-      const r = await llamar(Object.assign({ accion: "marcar", estado }, ref, extra));
-      if (ref.link) { estadosPlanilla[clave(ref.link)] = { estado: r.estado, hoja: r.hoja }; ls.set("radar.estados", JSON.stringify(estadosPlanilla)); }
-      const i = misPostulaciones.findIndex(p => (ref.link ? clave(p.link) === clave(ref.link) : p.hoja === ref.hoja && p.fila === ref.fila));
-      if (i >= 0) misPostulaciones[i].estado = r.estado;
-      toast(estado === "seguimiento" ? "Seguimiento anotado." : "Listo: " + etiquetaCorta(r.estado));
-      pintar();
-      if (panelActual && panelActual.r) pintarPanel();
-      leerEstados();
-    } catch (e) {
-      toast("No se pudo marcar: " + e.message);
-      pintar();
-    }
   }
 
   // ── Postulación preparada (CV adaptado, carta, respuestas, entrevista, seguimiento) ──
@@ -789,19 +758,18 @@
     const tipo = est && tipoEstado(est.estado);
     return (toca && toca.debe ? '<div class="aviso-ia">Te postulaste hace ' + toca.dias + ' días: es buen momento para mandarlo.</div>' : "") +
       bloqueCopiable("t-seg", String(pq.seguimiento || "").replace(/\[FECHA\]/g, m ? "el " + m[0] : "[FECHA]"), "Copiar mensaje") +
-      (tipo === "postulado" || tipo === "entrevista" ? '<button class="btn" type="button" data-seguimiento>Ya lo mandé</button>'
-        : '<p class="dim">Cuando te postules, marcalo y en 7 días te aviso para mandar esto.</p>');
+      '<p class="dim">' + (tipo === "postulado" || tipo === "entrevista"
+        ? "Si lo mandás por mail, el Radar lo anota solo en la planilla."
+        : "A los 7 días de postularte (según la planilla) te aviso para mandarlo.") + '</p>';
   }
 
   function pintarPanel() {
     const { r, info, tab } = panelActual, pq = r.paquete || {};
-    const est = estadosPlanilla[clave(panelActual.link)], tipo = est && tipoEstado(est.estado);
     const tabs = [["cv", "CV"], ["carta", "Carta"], ["respuestas", "Respuestas"], ["entrevista", "Entrevista"], ["seguimiento", "Seguimiento"]];
     $("panel").innerHTML = cabPanel(info, r.fecha ? "preparada el " + r.fecha : "") +
       '<div class="tabs" role="tablist">' + tabs.map(([v, t]) => '<button type="button" role="tab" data-tab="' + v + '" aria-selected="' + (v === tab) + '">' + t + '</button>').join("") + '</div></div>' +
       '<div class="cuerpo">' + cuerpoTab(tab, r, pq) + '</div>' +
-      '<div class="pie">' + (!tipo || tipo === "visto" ? '<button class="btn" type="button" data-postule>Me postulé</button>' : "") +
-      '<button class="btn sec" type="button" data-rehacer>Rehacer con IA</button></div>';
+      '<div class="pie"><button class="btn sec" type="button" data-rehacer>Rehacer con IA</button></div>';
   }
 
   async function responderFormulario(btn) {
@@ -820,10 +788,6 @@
     }
   }
 
-  document.addEventListener("change", ev => {
-    const sel = ev.target.closest && ev.target.closest("select[data-marcar]");
-    if (sel) marcar(JSON.parse(sel.getAttribute("data-marcar")), sel.value);
-  });
   document.addEventListener("click", ev => {
     const b = ev.target.closest && ev.target.closest("[data-preparar]");
     if (b) abrirPanel(b.getAttribute("data-preparar"));
@@ -838,8 +802,6 @@
     else if (t.hasAttribute("data-rehacer")) {
       if (confirm("¿Rehacer todo con IA? Usa un pedido del cupo gratis de Gemini y crea un Doc nuevo.")) abrirPanel(panelActual.link, true);
     }
-    else if (t.hasAttribute("data-postule")) marcar({ link: panelActual.link }, "postulada");
-    else if (t.hasAttribute("data-seguimiento")) marcar({ link: panelActual.link }, "seguimiento");
     else if (t.hasAttribute("data-responder")) responderFormulario(t);
     else if (t.dataset.copiar) {
       const texto = $(t.dataset.copiar).innerText;
