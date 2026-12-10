@@ -121,7 +121,8 @@ ingles_niveles:   # orden de menor a mayor; "intermedio" se compara contra tu ni
   avanzado: '\b(avanzado|advanced|fluido|fluent|fluency|c1|c2|bilingue|bilingual|nativo|native|proficient)\b'
 
 # Requisitos "duros" que no se pueden chequear contra el perfil: quedan como hueco a revisar.
-otros_duros: '\bresid\w*|\bvivir\s+en\b|\bdomicilio\b|\b(licencia|registro)\s+de\s+conducir|\bmovilidad\s+propia|\b(auto|vehiculo)\s+propio|\bmonotribut\w*|\bfacturar\b|\bmatricula\w*'
+# (La licencia de conducir no va: la candidata la tiene.)
+otros_duros: '\bresid\w*|\bvivir\s+en\b|\bdomicilio\b|\bmovilidad\s+propia|\b(auto|vehiculo)\s+propio|\bmonotribut\w*|\bfacturar\b|\bmatricula\w*'
 
 # ── Secciones del aviso ──
 encabezados:

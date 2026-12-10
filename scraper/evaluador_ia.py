@@ -62,6 +62,7 @@ Veredicto binario: "VA" o "NO VA" (nunca "tal vez"). Chequeá en este orden y fr
    atención al cliente, gastronomía, etc.: NO VA.
 
 NO son motivo de descarte: el inglés (es sólo un hueco) ni la distancia (se puede mudar).
+Tiene licencia (registro) de conducir: si el aviso la pide, la cumple.
 No descartes por no haber tenido el cargo exacto si hizo el trabajo.
 
 Respondé SÓLO el JSON pedido.
