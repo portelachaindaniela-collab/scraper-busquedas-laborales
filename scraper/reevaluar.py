@@ -1,6 +1,10 @@
 """Re-evalúa la hoja "Radar" entera con las reglas actuales + la revisión con Gemini (gratis).
 
     python -m scraper.reevaluar
+    python -m scraper.reevaluar --solo-va-sin-ia [--antes 2026-12-02]
+        sólo los avisos publicados en VA que no tienen análisis en el detalle cifrado o que
+        se evaluaron antes de esa fecha (antes de la revisión IA). Saltea los que en la planilla
+        ya dicen Postulada / Entrevista / Rechazada / Oferta.
 
 1. Lee todas las filas de "Radar" (Apps Script, acción "listar", token completo).
 2. Vuelve a abrir cada aviso por su link (si ya no está publicado, la fila queda igual).
@@ -95,7 +99,40 @@ class Reabridor:
         return False
 
 
+def _va_sin_ia(antes: str, url: str, token: str) -> list[dict]:
+    """Filas (con la forma de las de «listar») de los avisos publicados en VA sin revisión IA."""
+    from . import cifrado
+    publicos = [a for a in store._leer(store.DOCS / "avisos.json", []) if a.get("veredicto") == VA]
+    con_detalle: set[str] = set()
+    sobre = store._leer(store.DOCS / "detalle.json", None)
+    if sobre and os.environ.get("RADAR_WEB_PASSWORD"):
+        try:
+            con_detalle = set((cifrado.descifrar(sobre, os.environ["RADAR_WEB_PASSWORD"]).get("avisos") or {}))
+        except (cifrado.ContrasenaIncorrecta, KeyError, ValueError):
+            con_detalle = set()
+    estados = (sheets._post(url, {"token": token, "accion": "estado"}).get("estados") or {})
+    clave = lambda l: re.sub(r"^www\.", "", re.sub(r"^https?://", "", l.split("#")[0].split("?")[0].strip().lower())).rstrip("/")
+    filas, salteadas = [], 0
+    for a in publicos:
+        if not (a["link"] not in con_detalle or (a.get("evaluado") or "") < antes):
+            continue
+        est = (estados.get(clave(a["link"])) or {}).get("estado", "")
+        if re.search(r"postulad|entrevist|rechaz|oferta", est, re.I):
+            salteadas += 1
+            continue
+        filas.append({"Link o contacto": a["link"], "Fuente": a.get("portal") or "", "Puesto": a.get("puesto") or "",
+                      "Empresa": a.get("empresa") or "", "Semaforo": "",
+                      "Zona / Modalidad": " · ".join(x for x in (a.get("zona"), a.get("modalidad")) if x)})
+    print(f"VA sin revisión IA: {len(filas)} a re-evaluar · {salteadas} salteadas (ya postulada / entrevista / rechazada)")
+    return filas
+
+
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--solo-va-sin-ia", action="store_true")
+    ap.add_argument("--antes", default="2026-12-02")
+    args = ap.parse_args()
     perfil, origen = perfil_mod.cargar()
     print(f"Perfil: {origen}")
     reglas = config.reglas()
@@ -104,11 +141,14 @@ def main() -> None:
     if not (url and token):
         raise SystemExit("Faltan SHEETS_WEBAPP_URL / SHEETS_WEBAPP_TOKEN.")
 
-    filas = sheets._post(url, {"token": token, "accion": "listar"})
-    if not filas.get("ok"):
-        raise SystemExit(f"No se pudo leer la hoja: {filas.get('error')}")
-    filas = filas["filas"]
-    print(f"Filas en Radar: {len(filas)}")
+    if args.solo_va_sin_ia:
+        filas = _va_sin_ia(args.antes, url, token)
+    else:
+        filas = sheets._post(url, {"token": token, "accion": "listar"})
+        if not filas.get("ok"):
+            raise SystemExit(f"No se pudo leer la hoja: {filas.get('error')}")
+        filas = filas["filas"]
+    print(f"Filas a re-evaluar: {len(filas)}")
 
     reab = Reabridor()
     pares, antes, no_disponibles = [], {}, 0
