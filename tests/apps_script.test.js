@@ -176,7 +176,7 @@ const paqueteOk = {
   cv: { titular: "Marketing", perfil: "Marketing con 8 años y 99 campañas.", experiencia: [
     { empresa: "CLUB X", cargo: "Responsable de Comunicación", fechas: "04/2016 – 06/2019", bullets: ["Alcance +170% (165.400 cuentas)"] },
     { empresa: "Zeta SA", cargo: "Gerente", fechas: "2020", bullets: ["Hice 05 campañas"] }],
-    proyectos: [], competencias: [], educacion: [], idiomas: "Inglés" },
+    proyectos: [], competencias: [{ grupo: "X", items: ["Equipo de 7 personas", "PowerPoint"] }], educacion: [], idiomas: "Inglés" },
   cambios: ["x"], carta: "Hola", respuestas: [], entrevista: { preguntas: [], huecos: [], para_preguntar: [] }, seguimiento: "s",
 };
 let enviados = [], respuestasGemini = [];
@@ -195,7 +195,7 @@ ok(r.ok && !r.guardado && r.modelo === "gemini-3.6-flash", "preparar: ante 429 p
 const mandado = enviados[1].cuerpo.contents[0].parts[0].text;
 ok(!/DANIELA|EJEMPLO|dani@mail|1234-5678|linkedin\.com\/in/i.test(mandado) && /165\.400/.test(mandado), "a Gemini NO van nombre, mail, teléfono ni LinkedIn (sí los logros)");
 ok(t.base.nombre === "DANIELA EJEMPLO" && /dani@mail\.com/.test(t.base.contacto), "nombre y contacto quedan para armar el Doc");
-ok(r.paquete.advertencias.some(a => /"99"/.test(a)) && r.paquete.advertencias.some(a => /Zeta SA/.test(a)) && !r.paquete.advertencias.some(a => /165/.test(a)) && r.paquete.advertencias.some(a => /"05"/.test(a)),
+ok(r.paquete.advertencias.some(a => /"99"/.test(a)) && r.paquete.advertencias.some(a => /Zeta SA/.test(a)) && !r.paquete.advertencias.some(a => /165/.test(a)) && r.paquete.advertencias.some(a => /"05"/.test(a)) && r.paquete.advertencias.some(a => /PowerPoint/.test(a)) && !r.paquete.advertencias.some(a => /Equipo de 7/.test(a)),
   "chequeo de hechos: avisa números y empresas que no están en el CV base");
 ok(t.hojas["Preparación"] && t.hojas["Preparación"].d.length === 2, "se guarda en la hoja Preparación");
 r = t.post({ token: "web", accion: "preparar", link: "https://a.com/1?utm=x", cv: "marketing", aviso });
