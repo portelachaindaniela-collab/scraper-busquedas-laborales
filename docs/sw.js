@@ -1,6 +1,6 @@
 // Radar Laboral — service worker.
 // Siempre pide primero a la red (datos frescos); si no hay conexión, muestra lo último guardado.
-const CACHE = "radar-v4";
+const CACHE = "radar-v5";
 const BASE = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", ev => {
@@ -18,7 +18,7 @@ self.addEventListener("fetch", ev => {
   const req = ev.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;  // fuentes, etc.: directo
   ev.respondWith(
-    fetch(req)
+    fetch(req, { cache: "no-cache" })      // siempre revalida con el servidor: nunca una versión vieja
       .then(res => {
         if (res.ok) {
           const copia = res.clone();

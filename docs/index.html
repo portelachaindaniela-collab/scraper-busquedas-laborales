@@ -581,11 +581,21 @@
   const abiertas = new Set();                          // filas con el análisis desplegado
 
   const corta = x => String(x).split(" (")[0].split(" («")[0];
-  const cvDeAviso = a => { const d = det(a); return (d && d.cv) || SIN_CV; };
+  const cvDeAviso = a => { const d = det(a); return cvNorm(d && d.cv); };
+  // Agrupa los nombres de CV escritos a mano en la planilla ("CV anterior (Mkt y Datos)", "CV IA"…)
+  // en las plantillas del Radar; lo que no encaja va a "Otros".
   const cvNorm = c => {
-    const n = String(c || "").trim();
-    const hit = ORDEN_CV.find(x => x.toLowerCase() === n.toLowerCase());
-    return hit || (n ? n : SIN_CV);
+    const n = String(c || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    if (!n.trim()) return SIN_CV;
+    const exacto = ORDEN_CV.find(x => x.toLowerCase() === n.trim());
+    if (exacto) return exacto;
+    if (/ingl|english|\ben\b/.test(n)) return "EN";
+    if (/\bia\b|inteligencia artificial|\bai\b/.test(n)) return "IA";
+    if (/marketing|\bmkt\b/.test(n)) return "Marketing";
+    if (/datos|data/.test(n)) return "Datos";
+    if (/operativ|administr/.test(n)) return "Operativo";
+    if (/medios|prensa|periodis|deport/.test(n)) return "Medios";
+    return SIN_CV;
   };
   const yaPostulada = a => { const s = seguimientoDe(a); return Boolean(s && ["postulado", "entrevista", "oferta", "rechazada", "descartada"].includes(s.tipo)); };
   const textoBusca = (q, ...campos) => !q || campos.join(" ").toLowerCase().includes(q);
@@ -665,7 +675,7 @@
       const n = deCV(c).length, m = ya.filter(p => p.activa !== false && p.cv === c).length;
       return '<button type="button" role="tab" data-cv="' + esc(c) + '" aria-selected="' + (c === cvActual) + '">' +
         '<span class="nom">' + (conAnalisis ? "CV " : "") + esc(NOMBRE_CV[c] || c) + '</span>' +
-        '<span class="cnt">' + n + ' por postular' + (m ? ' · ' + m + ' postuladas' : "") + '</span></button>';
+        '<span class="cnt">' + n + ' por postular · ' + m + ' postuladas</span></button>';
     }).join("") + (conAnalisis && app
       ? '<button type="button" role="tab" class="todas" data-cv="__todas" aria-selected="' + (cvActual === "__todas") + '">' +
         '<span class="nom">Todas mis postulaciones</span><span class="cnt">' + ya.length + ' en total · ' + ya.filter(p => p.tipo === "rechazada").length + ' rechazos</span></button>' : "");
