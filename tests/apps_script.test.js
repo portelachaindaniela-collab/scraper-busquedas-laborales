@@ -164,7 +164,7 @@ ok(r.ok && r.agregada && t.hojas.Postulaciones.d[2][1] === "Nuevo" && t.hojas.Po
 r = t.post({ token: "web", accion: "marcar", link: "https://x.com/d", estado: "cualquiera" });
 ok(!r.ok, "estado desconocido rechazado");
 r = t.post({ token: "web", accion: "estado" });
-ok(r.ok && r.postulaciones.length === 4 && r.postulaciones.some(p => p.puesto === "Coordinadora" && !p.link), "estado: lista Mis postulaciones (con y sin link)");
+ok(r.ok && r.postulaciones.filter(p => p.activa).length === 4 && r.postulaciones.some(p => p.puesto === "Coordinadora" && !p.link && p.mail === "rrhh@epsilon.com"), "estado: lista Mis postulaciones (con y sin link, con mail)");
 ok(r.estados["x.com/d"] && /^Entrevista/.test(r.estados["x.com/d"].estado), "estado: entrevista por link");
 
 // ── preparar (Gemini y Docs simulados) ──

@@ -166,11 +166,17 @@ function leerEstados_() {
       var k = clave_(datos[i][COL_LINK - 1]);
       var est = String(datos[i][COL_ESTADO - 1]).trim();
       if (!par[1].test(est)) continue;
-      if (/postulad|entrevist|oferta/i.test(est) && !/rechaz/i.test(est)) {
+      if (/postulad|entrevist|oferta|rechaz/i.test(est)) {
+        var contacto = String(datos[i][COL_LINK - 1]).trim();
         postulaciones.push({ hoja: par[0], fila: i + 2, puesto: String(datos[i][COL_PUESTO - 1]),
-          empresa: String(datos[i][COL_EMPRESA - 1]), estado: est,
-          link: k && k.indexOf('/') >= 0 ? String(datos[i][COL_LINK - 1]).trim() : '' });
-      } else if (/rechaz/i.test(est)) rechazadas++;
+          empresa: String(datos[i][COL_EMPRESA - 1]), estado: est, cv: String(datos[i][9] || '').trim(),
+          fecha: datos[i][0] instanceof Date ? Utilities.formatDate(datos[i][0], ZONA, 'dd/MM/yyyy') : String(datos[i][0] || ''),
+          fuente: String(datos[i][4] || '').trim(),
+          mail: (extraerMails_(contacto)[0] || ''),
+          activa: !/rechaz/i.test(est),
+          link: k && k.indexOf('/') >= 0 ? contacto : '' });
+        if (/rechaz/i.test(est)) rechazadas++;
+      }
       if (!k || k.indexOf('/') < 0) continue;   // sólo links (no mails sueltos)
       // Postulaciones manda sobre Radar (es donde se registra rechazo / entrevista)
       if (!out[k] || par[0] === HOJA_POSTULACIONES) out[k] = { estado: est, hoja: par[0] };
