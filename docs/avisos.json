@@ -1,5 +1,19 @@
 [
  {
+  "puesto": "ANALISTA DE MARKETING – MARKETING DISTRIBUCIÓN",
+  "empresa": "DIFFUPAR S.A.",
+  "zona": "San Isidro, Buenos Aires",
+  "modalidad": "Híbrido",
+  "portal": "Bumeran",
+  "link": "https://www.bumeran.com.ar/empleos/analista-de-marketing-marketing-distribucion-diffupar-s-a-1118694360.html",
+  "veredicto": "VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 0,
+  "fecha": "2026-12-10T09:50:07",
+  "evaluado": "2026-12-10T14:18:47"
+ },
+ {
   "puesto": "Marketing aCommunications Lead",
   "empresa": "Importante empresa del sector",
   "zona": "Palermo, Capital Federal",
@@ -10,8 +24,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-12-08T01:24:49",
-  "evaluado": "2026-12-10T01:21:50"
+  "fecha": "2026-12-08T14:18:56",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Trafficker Digital / Media Buyer /Performance Meta Ads – Agencia de Marketing",
@@ -445,7 +459,7 @@
   "zona_tipo": "CABA / zona norte",
   "orden_area": 2,
   "fecha": "2026-12-09T09:41:45",
-  "evaluado": "2026-12-10T01:21:50"
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Analista de Inteligencia Competitiva",
@@ -566,20 +580,6 @@
   "modalidad": "Remoto",
   "portal": "WeRemoto",
   "link": "https://www.weremoto.com/job-posts/id-trafficker-digital-jr-meta-ads-remoto-abdala-consulting-coaching",
-  "veredicto": "VA",
-  "prioridad": 2,
-  "zona_tipo": "Remoto",
-  "orden_area": 0,
-  "fecha": null,
-  "evaluado": "2026-12-10T01:21:50"
- },
- {
-  "puesto": "Digital Growth & Content Creator",
-  "empresa": "Talent Hackers",
-  "zona": "Remoto",
-  "modalidad": "Remoto",
-  "portal": "WeRemoto",
-  "link": "https://www.weremoto.com/job-posts/id-digital-growth-content-creator-talent-hackers",
   "veredicto": "VA",
   "prioridad": 2,
   "zona_tipo": "Remoto",
@@ -1312,8 +1312,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-12-09T18:24:49",
-  "evaluado": "2026-12-10T01:21:50"
+  "fecha": "2026-12-09T18:18:56",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Brand Manager SNC",
@@ -2100,6 +2100,34 @@
   "evaluado": "2026-11-30T21:01:02"
  },
  {
+  "puesto": "Analista Gestión Tecnológica y Datos",
+  "empresa": "Agrosuper",
+  "zona": "Chile",
+  "modalidad": "Presencial",
+  "portal": "Get on Board",
+  "link": "https://www.getonbrd.com/jobs/analista-gestion-tecnologica-y-datos-agrosuper-rancagua",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 2,
+  "fecha": "2026-12-10T13:40:06",
+  "evaluado": "2026-12-10T14:18:47"
+ },
+ {
+  "puesto": "Machine Learning Engineer",
+  "empresa": "NeuralWorks",
+  "zona": "Chile",
+  "modalidad": "Híbrido",
+  "portal": "Get on Board",
+  "link": "https://www.getonbrd.com/jobs/machine-learning-engineer-neuralworks-santiago-4bec",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 2,
+  "fecha": "2026-12-09T20:34:03",
+  "evaluado": "2026-12-10T14:18:47"
+ },
+ {
   "puesto": "Promotores/as para Evento",
   "empresa": "Grupo Servicemen",
   "zona": "Rosario, Santa Fe",
@@ -2324,6 +2352,20 @@
   "evaluado": "2026-11-30T23:57:46"
  },
  {
+  "puesto": "Trade Marketing Lead",
+  "empresa": "PepsiCo",
+  "zona": "Vicente López, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/trade-marketing-lead-at-pepsico-4498331544",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 0,
+  "fecha": "2026-12-10T00:00:00",
+  "evaluado": "2026-12-10T14:18:47"
+ },
+ {
   "puesto": "Práctica Rentada para la Dirección de Ingreso y Marketing – Área de Posgrado",
   "empresa": "Pontificia Universidad Católica Argentina",
   "zona": "Capital Federal, Buenos Aires",
@@ -2362,8 +2404,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 0,
-  "fecha": "2026-12-09T13:24:49",
-  "evaluado": "2026-12-10T01:21:50"
+  "fecha": "2026-12-09T08:18:56",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Encargada de Marketing on line Meta Ig Tik Tok Gestion de Redes",
@@ -2840,6 +2882,20 @@
   "orden_area": 0,
   "fecha": "2026-11-28T21:01:15",
   "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Jefe de cocina para producción de viandas a gran escala en Munro, Bs As",
+  "empresa": "PRO SELECTION GROUP",
+  "zona": "Munro, Buenos Aires",
+  "modalidad": "Presencial",
+  "portal": "Bumeran",
+  "link": "https://www.bumeran.com.ar/empleos/jefe-de-cocina-para-produccion-de-viandas-a-gran-escala-en-munro-bs-as-pro-selection-group-2195001.html",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 1,
+  "fecha": "2026-12-10T11:06:19",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Operarias de Producción",
@@ -3594,8 +3650,8 @@
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 2,
-  "fecha": "2026-12-09T19:29:57",
-  "evaluado": "2026-12-10T01:21:50"
+  "fecha": "2026-12-09T19:23:40",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Jefe de Monitoreo",
@@ -4046,6 +4102,20 @@
   "evaluado": "2026-12-02T08:34:58"
  },
  {
+  "puesto": "Produccion",
+  "empresa": "SOFATAP",
+  "zona": "San Martín, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-produccion-jornada-completa-en-san-martin-2EED7BD6811026D161373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 4,
+  "fecha": "2026-12-10T09:23:40",
+  "evaluado": "2026-12-10T14:18:47"
+ },
+ {
   "puesto": "OPERARIO/A DE PRODUCCION para LLENADO",
   "empresa": "ADECCO RECURSOS HUMANOS ARGENTINA SA",
   "zona": "Capital Federal, Buenos Aires",
@@ -4057,7 +4127,21 @@
   "zona_tipo": "CABA / zona norte",
   "orden_area": 4,
   "fecha": "2026-12-09T16:46:36",
-  "evaluado": "2026-12-10T01:21:50"
+  "evaluado": "2026-12-10T14:18:47"
+ },
+ {
+  "puesto": "Jefe de cocina de produccion",
+  "empresa": "Dos Argentina",
+  "zona": "Colegiales, Capital Federal",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-jefe-de-cocina-de-produccion-en-colegiales-6527D8B026B4A3BE61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 4,
+  "fecha": "2026-12-09T08:23:40",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Operarios/as de producción, San Martin",
@@ -5124,6 +5208,48 @@
   "evaluado": "2026-11-30T21:01:02"
  },
  {
+  "puesto": "Digital Growth & Content Creator",
+  "empresa": "Talent Hackers",
+  "zona": "Remoto",
+  "modalidad": "Remoto",
+  "portal": "WeRemoto",
+  "link": "https://www.weremoto.com/job-posts/id-digital-growth-content-creator-talent-hackers",
+  "veredicto": "NO VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 0,
+  "fecha": null,
+  "evaluado": "2026-12-10T14:18:47"
+ },
+ {
+  "puesto": "Senior E-commerce Project Manager (Shopify + Klaviyo)",
+  "empresa": "Complete Breakfast",
+  "zona": "Remoto",
+  "modalidad": "Remoto",
+  "portal": "Get on Board",
+  "link": "https://www.getonbrd.com/jobs/senior-ecommerce-project-manager-complete-breakfast-remote",
+  "veredicto": "NO VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 0,
+  "fecha": "2026-12-10T05:25:05",
+  "evaluado": "2026-12-10T14:18:47"
+ },
+ {
+  "puesto": "Inbound Demand Generation",
+  "empresa": "Arionkoder",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/inbound-demand-generation-at-arionkoder-4500827468",
+  "veredicto": "NO VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 0,
+  "fecha": "2026-12-10T00:00:00",
+  "evaluado": "2026-12-10T14:18:47"
+ },
+ {
   "puesto": "Junior Marketing Coordinator",
   "empresa": "SRED.ca",
   "zona": "Remoto",
@@ -5135,7 +5261,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 0,
   "fecha": "2026-12-08T23:06:20",
-  "evaluado": "2026-12-10T01:21:50"
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Brand & Social Media Specialist",
@@ -5922,6 +6048,20 @@
   "evaluado": "2026-11-30T23:57:46"
  },
  {
+  "puesto": "Soporte y Experiencia del Alumno · Nivel 1",
+  "empresa": "Un día menos",
+  "zona": "Remoto",
+  "modalidad": "Remoto",
+  "portal": "Get on Board",
+  "link": "https://www.getonbrd.com/jobs/soporte-y-experiencia-del-alumno-nivel-1-un-dia-menos-remote",
+  "veredicto": "NO VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 1,
+  "fecha": "2026-12-10T14:16:28",
+  "evaluado": "2026-12-10T14:18:47"
+ },
+ {
   "puesto": "Representante Comercial Independiente",
   "empresa": "Spectra Security SpA",
   "zona": "Remoto",
@@ -5933,7 +6073,7 @@
   "zona_tipo": "Remoto",
   "orden_area": 1,
   "fecha": "2026-12-09T05:02:35",
-  "evaluado": "2026-12-10T01:21:50"
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Atlassian Consultant",
@@ -6226,8 +6366,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-12-09T20:24:49",
-  "evaluado": "2026-12-10T01:21:50"
+  "fecha": "2026-12-09T21:18:56",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Responsable de recursos humanos",
@@ -6240,8 +6380,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 0,
-  "fecha": "2026-12-09T16:28:51",
-  "evaluado": "2026-12-10T01:21:50"
+  "fecha": "2026-12-09T16:22:31",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Gerente de desarrollo comercial y marketing",
@@ -6255,7 +6395,7 @@
   "zona_tipo": "Resto",
   "orden_area": 0,
   "fecha": "2026-12-09T10:45:11",
-  "evaluado": "2026-12-10T01:21:50"
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Coordinador(a) de Red",
@@ -7238,6 +7378,20 @@
   "evaluado": "2026-11-30T17:07:41"
  },
  {
+  "puesto": "Responsable de Marketing & Paid Media - Microcentro",
+  "empresa": "Confidencial",
+  "zona": "Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/responsable-de-marketing-paid-media-microcentro-at-confidencial-4498751299",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 1,
+  "fecha": "2026-12-10T00:00:00",
+  "evaluado": "2026-12-10T14:18:47"
+ },
+ {
   "puesto": "Operaria para producción de productos eléctricos",
   "empresa": "Grupo Servicemen",
   "zona": "Ramos Mejía, Buenos Aires-GBA",
@@ -7248,8 +7402,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 1,
-  "fecha": "2026-12-09T17:29:57",
-  "evaluado": "2026-12-10T01:21:50"
+  "fecha": "2026-12-09T17:23:40",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Analista senior de Paid Media",
@@ -8484,20 +8638,6 @@
   "evaluado": "2026-11-30T17:29:03"
  },
  {
-  "puesto": "Machine Learning Engineer",
-  "empresa": "NeuralWorks",
-  "zona": "Chile",
-  "modalidad": "Híbrido",
-  "portal": "Get on Board",
-  "link": "https://www.getonbrd.com/jobs/machine-learning-engineer-neuralworks-santiago-4bec",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 2,
-  "fecha": "2026-12-09T20:34:03",
-  "evaluado": "2026-12-10T01:21:50"
- },
- {
   "puesto": "Ingeniero/a DevOps – Plataforma de Datos (AWS)",
   "empresa": "WiTi",
   "zona": "Chile",
@@ -8509,7 +8649,7 @@
   "zona_tipo": "Resto",
   "orden_area": 2,
   "fecha": "2026-12-09T20:07:25",
-  "evaluado": "2026-12-10T01:21:50"
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Desarrollador/a Mobile Senior",
@@ -8523,7 +8663,7 @@
   "zona_tipo": "Resto",
   "orden_area": 2,
   "fecha": "2026-12-09T18:17:02",
-  "evaluado": "2026-12-10T01:21:50"
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Analista Funcional Tecnológico",
@@ -8537,7 +8677,7 @@
   "zona_tipo": "Resto",
   "orden_area": 2,
   "fecha": "2026-12-09T16:40:39",
-  "evaluado": "2026-12-10T01:21:50"
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Analista de Datos Procesos y COMEX",
@@ -8551,7 +8691,7 @@
   "zona_tipo": "Resto",
   "orden_area": 2,
   "fecha": "2026-12-09T12:31:36",
-  "evaluado": "2026-12-10T01:21:50"
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Gerente de Producción",
@@ -9394,6 +9534,34 @@
   "evaluado": "2026-11-30T21:01:02"
  },
  {
+  "puesto": "Operario/a de produccion Zona Villa Tesei",
+  "empresa": "Grupo Gestión",
+  "zona": "Hurlingham, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-zona-villa-tesei-en-hurlingham-C2E5F2F734A0956361373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-12-10T13:23:40",
+  "evaluado": "2026-12-10T14:18:47"
+ },
+ {
+  "puesto": "Operario/a de producción para sector de laminado/impresión. Zona Burzaco",
+  "empresa": "Grupo Gestión",
+  "zona": "Burzaco, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-para-sector-de-laminadoimpresion-zona-burzaco-en-burzaco-2DD3BF8AF7A86F8761373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-12-10T13:23:40",
+  "evaluado": "2026-12-10T14:18:47"
+ },
+ {
   "puesto": "Operario de producción",
   "empresa": "PANIFICADOS PODESTA HNOS SRL",
   "zona": "Luis Guillón, Buenos Aires-GBA",
@@ -9404,8 +9572,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-12-09T19:29:57",
-  "evaluado": "2026-12-10T01:21:50"
+  "fecha": "2026-12-09T20:23:40",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Jefe/a de producción",
@@ -9418,22 +9586,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-12-09T19:29:57",
-  "evaluado": "2026-12-10T01:21:50"
- },
- {
-  "puesto": "Operario de Producción y Depósito Eventual (Avellaneda, BS.AS)",
-  "empresa": "ManpowerGroup",
-  "zona": "Avellaneda, Buenos Aires-GBA",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-y-deposito-eventual-avellaneda-bsas-en-avellaneda-043B05CFE5857D9E61373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-12-09T18:29:57",
-  "evaluado": "2026-12-10T01:21:50"
+  "fecha": "2026-12-09T19:23:40",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Operario de Produccion",
@@ -9447,7 +9601,21 @@
   "zona_tipo": "Resto",
   "orden_area": 4,
   "fecha": "2026-12-09T18:27:23",
-  "evaluado": "2026-12-10T01:21:50"
+  "evaluado": "2026-12-10T14:18:47"
+ },
+ {
+  "puesto": "Operario de Producción y Depósito Eventual (Avellaneda, BS.AS)",
+  "empresa": "ManpowerGroup",
+  "zona": "Avellaneda, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-y-deposito-eventual-avellaneda-bsas-en-avellaneda-043B05CFE5857D9E61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-12-09T18:23:40",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Operarios/as de producción Frigoríficos",
@@ -9460,8 +9628,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-12-09T16:29:57",
-  "evaluado": "2026-12-10T01:21:50"
+  "fecha": "2026-12-09T16:23:40",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Operario/a de producción (clarkista)",
@@ -9474,22 +9642,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-12-09T15:29:57",
-  "evaluado": "2026-12-10T01:21:50"
- },
- {
-  "puesto": "Supervisor/a de producción",
-  "empresa": "Potenciarnos - Capital Humano",
-  "zona": "Ezeiza, Buenos Aires-GBA",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-supervisora-de-produccion-ezeiza-en-ezeiza-87473352163C83EC61373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-12-09T15:29:57",
-  "evaluado": "2026-12-10T01:21:50"
+  "fecha": "2026-12-09T15:23:40",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Operario de producción Alimenticio (Eventual) Ezeiza req213977",
@@ -9502,8 +9656,22 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-12-09T14:29:57",
-  "evaluado": "2026-12-10T01:21:50"
+  "fecha": "2026-12-09T15:23:40",
+  "evaluado": "2026-12-10T14:18:47"
+ },
+ {
+  "puesto": "Supervisor/a de producción",
+  "empresa": "Potenciarnos - Capital Humano",
+  "zona": "Ezeiza, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-supervisora-de-produccion-ezeiza-en-ezeiza-87473352163C83EC61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-12-09T15:23:40",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Operario/a de Producción (Quilmes Oeste)",
@@ -9516,8 +9684,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-12-09T13:29:57",
-  "evaluado": "2026-12-10T01:21:50"
+  "fecha": "2026-12-09T08:23:40",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Supervisor de Producción",
@@ -9530,8 +9698,8 @@
   "prioridad": 3,
   "zona_tipo": "Resto",
   "orden_area": 4,
-  "fecha": "2026-12-09T13:29:57",
-  "evaluado": "2026-12-10T01:21:50"
+  "fecha": "2026-12-09T08:23:40",
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Operario/a de Producción",
@@ -9545,7 +9713,7 @@
   "zona_tipo": "Resto",
   "orden_area": 4,
   "fecha": "2026-12-09T05:02:11",
-  "evaluado": "2026-12-10T01:21:50"
+  "evaluado": "2026-12-10T14:18:47"
  },
  {
   "puesto": "Operario de Produccion",

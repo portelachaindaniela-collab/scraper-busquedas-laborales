@@ -1,5 +1,5 @@
 {
- "inicio": "2026-12-10T01:21:50+00:00",
+ "inicio": "2026-12-10T14:18:47+00:00",
  "ventana_horas": 48,
  "terminos": [
   "marketing",
@@ -20,7 +20,7 @@
  "portales": {
   "bumeran": {
    "estado": "ok",
-   "encontrados": 24,
+   "encontrados": 19,
    "errores": [],
    "apertura": {
     "abiertos": 8,
@@ -28,82 +28,80 @@
    }
   },
   "zonajobs": {
-   "estado": "parcial",
-   "encontrados": 10,
-   "errores": [
-    "marketing: HTTP 503",
-    "marketing digital: HTTP 503",
-    "contenidos: HTTP 503",
-    "comunicación: HTTP 503",
-    "comunicación institucional: HTTP 503",
-    "prensa: HTTP 503",
-    "analista de marketing: HTTP 503",
-    "asistente de marketing: HTTP 503",
-    "analista de datos: HTTP 503",
-    "operaciones de contenidos: HTTP 503"
-   ]
+   "estado": "ok",
+   "encontrados": 19,
+   "errores": []
   },
   "computrabajo": {
    "estado": "ok",
-   "encontrados": 253,
+   "encontrados": 238,
    "errores": []
   },
   "getonbrd": {
    "estado": "ok",
-   "encontrados": 9,
+   "encontrados": 15,
    "errores": []
   },
   "weremoto": {
    "estado": "ok",
-   "encontrados": 1066,
+   "encontrados": 1027,
    "errores": []
   },
   "linkedin": {
-   "estado": "parcial",
-   "encontrados": 120,
+   "estado": "ok",
+   "encontrados": 130,
    "errores": [
-    "deportes: LinkedIn bloqueó (HTTP 429)"
+    "abrir: LinkedIn bloqueó (HTTP 429)"
    ],
    "bloqueado": true,
    "apertura": {
-    "para_abrir": 206,
-    "abiertos": 0,
+    "para_abrir": 155,
+    "abiertos": 3,
     "fallidos": 0,
-    "quedan_pendientes": 206
+    "quedan_pendientes": 152
    }
   }
  },
  "duplicados": {
-  "ya_evaluados": 1277,
-  "repetidos_en_la_corrida": 80
+  "ya_evaluados": 1225,
+  "repetidos_en_la_corrida": 124
  },
  "ia": {
-  "candidatos": 11,
-  "revisados": 10,
-  "va": 4,
-  "no_va": 6,
-  "sin_revision": 1,
-  "limites_429": 1,
-  "tokens_entrada": 16539,
-  "tokens_salida": 11196,
+  "candidatos": 13,
+  "revisados": 13,
+  "va": 6,
+  "no_va": 7,
+  "sin_revision": 0,
+  "limites_429": 3,
+  "tokens_entrada": 22652,
+  "tokens_salida": 12022,
   "costo_usd": 0,
   "por_modelo": {
-   "gemini-3.8-flash": 10
+   "gemini-3.6-flash": 13
   },
   "errores": [
-   "gemini-3.8-flash: error 504 DEADLINE_EXCEEDED: Deadline expired before operation could complete.",
-   "gemini-3.8-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+   "gemini-3.8-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "gemini-3.6-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  ],
+  "cambios_de_modelo": [
+   "gemini-3.8-flash -> gemini-3.6-flash"
   ],
   "modelo": "gemini-3.8-flash",
   "modelo_lite": "gemini-3.5-flash-lite"
  },
- "evaluados": 33,
- "van": 5,
- "no_van": 28,
+ "evaluados": 41,
+ "van": 6,
+ "no_van": 35,
  "planilla": {
-  "estado": "error",
-  "detalle": "The read operation timed out"
+  "estado": "ok",
+  "filas_agregadas": 12
  },
- "fin": "2026-12-10T01:46:02+00:00",
- "detalle_web": "ok (844 avisos, con conexión a la planilla)"
+ "fin": "2026-12-10T14:32:34+00:00",
+ "detalle_web": "ok (856 avisos, con conexión a la planilla)",
+ "textos_web": "ok (6 avisos)",
+ "textos_rellenados": {
+  "faltaban": 162,
+  "completados": 102,
+  "fallidos": 29
+ }
 }

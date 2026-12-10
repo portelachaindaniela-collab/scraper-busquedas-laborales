@@ -4053,5 +4053,210 @@
   "fecha": "2026-12-08T22:16:00",
   "clave": "grupoempresariomdp|operario de produccion",
   "portal": "computrabajo"
+ },
+ "https://www.bumeran.com.ar/empleos/analista-de-marketing-marketing-distribucion-diffupar-s-a-1118694360.html": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "diffuparsa|analista de marketing marketing distribucion",
+  "portal": "bumeran"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-marketing-acommunications-lead-zona-caba-en-palermo-B7E71886E6916BA061373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "importanteempresadelsector|marketing acommunications lead",
+  "portal": "computrabajo"
+ },
+ "https://www.bumeran.com.ar/empleos/analista-de-control-y-datos-jr-hibrido-andrea-trigo-2194848.html": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "andreatrigo|analista de control y datos jr hibrido",
+  "portal": "bumeran"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-marketing-digital-y-contenido-en-villa-carlos-paz-6538A61A6573117F61373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "rhamconsultores|marketing digital y contenido",
+  "portal": "computrabajo"
+ },
+ "https://www.getonbrd.com/jobs/analista-gestion-tecnologica-y-datos-agrosuper-rancagua": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "agrosuper|analista gestion tecnologica y datos",
+  "portal": "getonbrd"
+ },
+ "https://www.getonbrd.com/jobs/machine-learning-engineer-neuralworks-santiago-4bec": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "neuralworks|machine learning engineer",
+  "portal": "getonbrd"
+ },
+ "https://ar.linkedin.com/jobs/view/trade-marketing-lead-at-pepsico-4498331544": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "pepsico|trade marketing lead",
+  "portal": "linkedin"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-responsable-de-marketing-zona-norte-prov-bs-as-adn-recursos-humanos-en-tigre-20ED01F0A8719BA861373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "adnrecursoshumanos|responsable de marketing zona norte prov bs as",
+  "portal": "computrabajo"
+ },
+ "https://www.bumeran.com.ar/empleos/jefe-de-cocina-para-produccion-de-viandas-a-gran-escala-en-munro-bs-as-pro-selection-group-2195001.html": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "proselectiongroup|jefe de cocina para produccion de viandas a gran e",
+  "portal": "bumeran"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-planificadora-de-produccion-en-san-martin-26C53E64001E2FB361373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "anicetogomezsa|planificador a de produccion",
+  "portal": "computrabajo"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-produccion-jornada-completa-en-san-martin-2EED7BD6811026D161373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "sofatap|produccion",
+  "portal": "computrabajo"
+ },
+ "https://www.bumeran.com.ar/empleos/operario-a-de-produccion-para-llenado-adecco-recursos-humanos-argentina-sa-1118693859.html": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "adeccorecursoshumanosargentinasa|operario a de produccion para llenado",
+  "portal": "bumeran"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-jefe-de-cocina-de-produccion-en-colegiales-6527D8B026B4A3BE61373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "dosargentina|jefe de cocina de produccion",
+  "portal": "computrabajo"
+ },
+ "https://www.getonbrd.com/jobs/senior-ecommerce-project-manager-complete-breakfast-remote": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "completebreakfast|senior e commerce project manager shopify klaviyo",
+  "portal": "getonbrd"
+ },
+ "https://ar.linkedin.com/jobs/view/inbound-demand-generation-at-arionkoder-4500827468": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "arionkoder|inbound demand generation",
+  "portal": "linkedin"
+ },
+ "https://www.getonbrd.com/jobs/growth-marketing-intern-9-month-contract-sred-ca-remote": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "sredca|junior marketing coordinator",
+  "portal": "getonbrd"
+ },
+ "https://www.weremoto.com/job-posts/id-digital-growth-content-creator-talent-hackers": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "talenthackers|digital growth content creator",
+  "portal": "weremoto"
+ },
+ "https://www.getonbrd.com/jobs/soporte-y-experiencia-del-alumno-nivel-1-un-dia-menos-remote": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "undiamenos|soporte y experiencia del alumno nivel 1",
+  "portal": "getonbrd"
+ },
+ "https://www.getonbrd.com/jobs/representante-comercial-independiente-spectra-security-spa-remote-11ec": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "spectrasecurityspa|representante comercial independiente",
+  "portal": "getonbrd"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-auxiliar-de-marketing-analista-de-mercado-santo-tome-en-sauce-viejo-AEB117BAF5E533A361373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "consultoresdeempresas|auxiliar de marketing analista de mercado",
+  "portal": "computrabajo"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-responsable-de-recursos-humanos-en-san-salvador-de-jujuy-905C4B8F30B3330861373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "grupoautojujuy|responsable de recursos humanos",
+  "portal": "computrabajo"
+ },
+ "https://www.bumeran.com.ar/empleos/gerente-de-desarrollo-comercial-y-marketing-2194903.html": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "conf:moron, buenos aires|gerente de desarrollo comercial y marketing",
+  "portal": "bumeran"
+ },
+ "https://ar.linkedin.com/jobs/view/responsable-de-marketing-paid-media-microcentro-at-confidencial-4498751299": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "conf:provincia de buenos |responsable de marketing paid media microcentro",
+  "portal": "linkedin"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operaria-para-produccion-de-productos-electricos-full-time-en-ramos-mejia-5403F7F63F77688361373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "gruposervicemen|operaria para produccion de productos electricos",
+  "portal": "computrabajo"
+ },
+ "https://www.getonbrd.com/jobs/ingeniero-a-devops-plataforma-de-datos-aws-witi-santiago": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "witi|ingeniero a devops plataforma de datos aws",
+  "portal": "getonbrd"
+ },
+ "https://www.getonbrd.com/jobs/desarrollador-a-mobile-senior-itsmart-santiago": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "itsmart|desarrollador a mobile senior",
+  "portal": "getonbrd"
+ },
+ "https://www.getonbrd.com/jobs/analista-funcional-tecnologico-vr-group-santiago": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "vrgroup|analista funcional tecnologico",
+  "portal": "getonbrd"
+ },
+ "https://www.bumeran.com.ar/empleos/analista-de-datos-procesos-y-comex-grupo-corven-1118693366.html": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "grupocorven|analista de datos procesos y comex",
+  "portal": "bumeran"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-zona-villa-tesei-en-hurlingham-C2E5F2F734A0956361373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "grupogestion|operario a de produccion zona villa tesei",
+  "portal": "computrabajo"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-para-sector-de-laminadoimpresion-zona-burzaco-en-burzaco-2DD3BF8AF7A86F8761373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "grupogestion|operario a de produccion para sector de laminado i",
+  "portal": "computrabajo"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-industria-alimenticia-en-luis-guillon-15DFFF5D1436E4F361373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "panificadospodestahnossrl|operario de produccion",
+  "portal": "computrabajo"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-jefea-de-produccion-en-cordoba-FF12F655CEE437A961373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "consultoresdeempresas|jefe a de produccion",
+  "portal": "computrabajo"
+ },
+ "https://www.bumeran.com.ar/empleos/operario-de-produccion-gexcorp-holding-s-a-1118694087.html": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "gexcorpholdingsa|operario de produccion",
+  "portal": "bumeran"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-y-deposito-eventual-avellaneda-bsas-en-avellaneda-043B05CFE5857D9E61373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "manpowergroup|operario de produccion y deposito eventual avellan",
+  "portal": "computrabajo"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operariosas-de-produccion-frigorificos-en-moreno-FE387A6E4B38A46261373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "grupocetaargentina|operarios as de produccion frigorificos",
+  "portal": "computrabajo"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-clarkista-hurlingham-buenos-aires-en-hurlingham-75AB793234ED3A4861373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "adeccoargentinasa|operario a de produccion clarkista",
+  "portal": "computrabajo"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-alimenticio-eventual-ezeiza-req213977-en-ezeiza-66BEF5FE2979B10D61373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "manpowergroup|operario de produccion alimenticio eventual ezeiza",
+  "portal": "computrabajo"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-supervisora-de-produccion-ezeiza-en-ezeiza-87473352163C83EC61373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "potenciarnoscapitalhumano|supervisor a de produccion",
+  "portal": "computrabajo"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-quilmes-oeste-en-quilmes-E9AB890DEF283A3B61373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "grupogestion|operario a de produccion quilmes oeste",
+  "portal": "computrabajo"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-supervisor-de-produccion-en-cordoba-98E294EA58C0297561373E686DCF3405": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "refineriadelcentrosa|supervisor de produccion",
+  "portal": "computrabajo"
+ },
+ "https://www.bumeran.com.ar/empleos/operario-a-de-produccion-blindsboer-1118690443.html": {
+  "fecha": "2026-12-10T14:18:47",
+  "clave": "blindsboer|operario a de produccion",
+  "portal": "bumeran"
  }
 }
