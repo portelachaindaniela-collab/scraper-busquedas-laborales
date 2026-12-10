@@ -232,7 +232,9 @@ function actualizar_(cambios) {
     if (typeof c.por_que === 'string') f[7] = seguro_(c.por_que);
     if (typeof c.cv === 'string') f[9] = seguro_(c.cv);
     var actual = String(f[COL_ESTADO - 1]);
-    if (c.estado && /^(va - postular|descartado)/i.test(actual) && !PROTEGIDO.test(actual) && actual !== c.estado) {
+    // «Cerrado» (el aviso ya no existe) también pisa «Visto»; la re-evaluación no.
+    var pisable = /^cerrado/i.test(String(c.estado)) ? /^(va - postular|descartado|visto)/i : /^(va - postular|descartado)/i;
+    if (c.estado && pisable.test(actual) && !PROTEGIDO.test(actual) && actual !== c.estado) {
       f[COL_ESTADO - 1] = seguro_(c.estado);
       estados++;
     }

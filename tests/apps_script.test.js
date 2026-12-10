@@ -279,5 +279,11 @@ t = cargar({ radar: [
 r = t.post({ token: "web", accion: "estado" });
 ok(["x.com/des", "x.com/cer", "x.com/dup"].every(k => r.estados[k]), "estado: manda Descartado, Cerrado y Duplicado a la web");
 
+
+// ── avisos cerrados ──
+t = cargar({ radar: [F("A", "X", "https://x.com/1", "Visto 02/12"), F("B", "X", "https://x.com/2", "Postulada 03/12"), F("C", "X", "https://x.com/3", "Va - postular en LinkedIn")], postulaciones: [], mails: [] });
+r = t.post({ token: "completo", accion: "actualizar", cambios: [1, 2, 3].map(n => ({ link: "https://x.com/" + n, estado: "Cerrado 10/12" })) });
+ok(t.hojas.Radar.d.slice(1).map(f => f[8]).join("|") === "Cerrado 10/12|Postulada 03/12|Cerrado 10/12", "Cerrado pisa Visto y Va-postular, nunca Postulada");
+
 console.log(fallas ? `\n${fallas} falla(s)` : "\nTodo OK");
 process.exit(fallas ? 1 : 0);

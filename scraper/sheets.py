@@ -51,6 +51,19 @@ def escribir(filas: list[list[str]]) -> int:
     return agregadas
 
 
+def marcar_cerrados(links: list[str], fecha: str) -> dict:
+    """Pone «Cerrado dd/mm» en las filas de Radar de esos links (si no estaban postuladas)."""
+    url = normalizar_url(os.environ.get("SHEETS_WEBAPP_URL", ""))
+    token = os.environ.get("SHEETS_WEBAPP_TOKEN", "").strip().strip('"\'`')
+    if not (url and token and links):
+        return {"ok": False, "error": "sin planilla o sin cerrados"}
+    try:
+        return _post(url, {"token": token, "accion": "actualizar",
+                           "cambios": [{"link": l, "estado": f"Cerrado {fecha}"} for l in links]})
+    except Exception as e:  # noqa: BLE001 - la planilla no debe tirar la corrida
+        return {"ok": False, "error": str(e)[:200]}
+
+
 def config_web() -> dict:
     """URL + token que usa la web (dentro del paquete cifrado) para marcar «visto» y leer estados.
 

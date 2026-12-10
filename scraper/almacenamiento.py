@@ -70,12 +70,14 @@ def guardar_pendientes(pendientes: list[dict]) -> None:
 
 
 # ── web pública ──
-def guardar_web(nuevos: list[dict], corrida: dict) -> set[str]:
-    """Escribe la lista pública. Devuelve los links que quedan publicados."""
+def guardar_web(nuevos: list[dict], corrida: dict, cerrados: set[str] | None = None) -> set[str]:
+    """Escribe la lista pública (sin los avisos cerrados). Devuelve los links que quedan publicados."""
     corte = _corte(RETENCION_WEB_DIAS)
+    cerrados = cerrados or set()
     previos = [a for a in _leer(DOCS / "avisos.json", []) if "veredicto" in a]
     links = {a["link"] for a in nuevos}
-    todos = nuevos + [a for a in previos if a["link"] not in links and a.get("evaluado", "") >= corte]
+    todos = [a for a in nuevos if a["link"] not in cerrados] + [
+        a for a in previos if a["link"] not in links and a["link"] not in cerrados and a.get("evaluado", "") >= corte]
     todos.sort(key=lambda a: (a["veredicto"] != "VA", a["prioridad"], a.get("orden_area", 9),
                               _neg(a.get("fecha") or a.get("evaluado") or "")))
     _escribir(DOCS / "avisos.json", todos)
