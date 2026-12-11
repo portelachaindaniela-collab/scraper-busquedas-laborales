@@ -546,6 +546,20 @@
   "evaluado": "2026-11-30T23:57:46"
  },
  {
+  "puesto": "Analista Trade Marketing",
+  "empresa": "Cervecería y Maltería Quilmes",
+  "zona": "Sin dato (el aviso dice «Rosario y alrededores»)",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/analista-trade-marketing-at-cervecer%C3%ADa-y-malter%C3%ADa-quilmes-4501065761",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-11T00:00:00",
+  "evaluado": "2026-12-11T04:15:29"
+ },
+ {
   "puesto": "Responsable de Marketing y Comunicación",
   "empresa": "CIRERH",
   "zona": "Berazategui, Buenos Aires",
@@ -1316,6 +1330,20 @@
   "evaluado": "2026-11-30T21:01:02"
  },
  {
+  "puesto": "Analista de Gestión Administrativa y Comunicación",
+  "empresa": "ITBA Universidad",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/analista-de-gesti%C3%B3n-administrativa-y-comunicaci%C3%B3n-at-instituto-tecnol%C3%B3gico-de-buenos-aires-4499100362",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 3,
+  "fecha": "2026-12-11T00:00:00",
+  "evaluado": "2026-12-11T04:15:29"
+ },
+ {
   "puesto": "Back Office en alemán- juniors",
   "empresa": "Pro Global",
   "zona": "Buenos Aires y alrededores",
@@ -1890,18 +1918,18 @@
   "evaluado": "2026-11-30T21:01:02"
  },
  {
-  "puesto": "Gerente para importante Cámara Empresaria",
-  "empresa": "MS Coach Sandoval",
-  "zona": "Retiro, Capital Federal",
+  "puesto": "Asistente Junior de Relaciones Comerciales B2B / Part Time",
+  "empresa": "Dos Argentina",
+  "zona": "San Nicolás, Capital Federal",
   "modalidad": null,
   "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-gerente-para-importante-camara-empresaria-caba-en-retiro-0C59BF03DF5E974761373E686DCF3405",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-asistente-junior-de-relaciones-comerciales-b2b-part-time-en-san-nicolas-C594C6928F4EE35E61373E686DCF3405",
   "veredicto": "NO VA",
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
   "orden_area": 1,
-  "fecha": "2026-11-30T14:05:12",
-  "evaluado": "2026-11-30T21:01:02"
+  "fecha": "2026-12-10T23:18:16",
+  "evaluado": "2026-12-11T04:15:29"
  },
  {
   "puesto": "Jefe de cocina para producción de viandas a gran escala en Munro, Bs As",
@@ -2548,6 +2576,20 @@
   "evaluado": "2026-11-30T21:01:02"
  },
  {
+  "puesto": "Gerente para importante Cámara Empresaria",
+  "empresa": "MS Coach Sandoval",
+  "zona": "Retiro, Capital Federal",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-gerente-para-importante-camara-empresaria-caba-en-retiro-0C59BF03DF5E974761373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 1,
+  "fecha": "2026-11-30T14:05:12",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
   "puesto": "Operador Técnico de equipos de producción continua automatizados",
   "empresa": null,
   "zona": "Capital Federal, Buenos Aires",
@@ -2657,20 +2699,6 @@
   "zona_tipo": "CABA / zona norte",
   "orden_area": 1,
   "fecha": "2026-11-28T21:05:12",
-  "evaluado": "2026-11-30T21:01:02"
- },
- {
-  "puesto": "Asistente ejecutivo de operaciones y administración para empresa de ecommerce",
-  "empresa": "LLAMADORINALAMBRICO",
-  "zona": "San Nicolás, Capital Federal",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-asistente-ejecutivo-de-operaciones-y-administracion-para-empresa-de-ecommerce-en-san-nicolas-1A28F2E75967397461373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 2,
-  "fecha": "2026-11-30T17:04:33",
   "evaluado": "2026-11-30T21:01:02"
  },
  {
@@ -2940,6 +2968,20 @@
   "evaluado": "2026-12-02T08:34:58"
  },
  {
+  "puesto": "Asistente ejecutivo de operaciones y administración para empresa de ecommerce",
+  "empresa": "LLAMADORINALAMBRICO",
+  "zona": "San Nicolás, Capital Federal",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-asistente-ejecutivo-de-operaciones-y-administracion-para-empresa-de-ecommerce-en-san-nicolas-1A28F2E75967397461373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 2,
+  "fecha": "2026-11-30T17:04:33",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
   "puesto": "Jefe de Producción",
   "empresa": "ETT Faster Argentina SA",
   "zona": "Pilar, Buenos Aires",
@@ -3052,34 +3094,6 @@
   "evaluado": "2026-11-30T21:01:02"
  },
  {
-  "puesto": "Administrativo/a de Marketing",
-  "empresa": "Gestion Compartida",
-  "zona": "Barracas, Capital Federal",
-  "modalidad": "Híbrido",
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-administrativoa-de-marketing-en-barracas-850E8BB176C7C32E61373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 3,
-  "fecha": "2026-11-29T15:01:15",
-  "evaluado": "2026-11-30T21:01:02"
- },
- {
-  "puesto": "Recepcionista Eventual – Bilingüe",
-  "empresa": "Madero Tango",
-  "zona": "Puerto Madero, Capital Federal",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-recepcionista-eventual-bilingue-en-puerto-madero-A6FC2A08C663305361373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 3,
-  "fecha": "2026-11-28T21:05:12",
-  "evaluado": "2026-11-30T21:01:02"
- },
- {
   "puesto": "Administrativo de produccion",
   "empresa": "ETT Faster Argentina SA",
   "zona": "Pilar, Buenos Aires",
@@ -3162,6 +3176,34 @@
   "orden_area": 3,
   "fecha": "2026-12-01T09:12:58",
   "evaluado": "2026-12-02T08:34:58"
+ },
+ {
+  "puesto": "Administrativo/a de Marketing",
+  "empresa": "Gestion Compartida",
+  "zona": "Barracas, Capital Federal",
+  "modalidad": "Híbrido",
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-administrativoa-de-marketing-en-barracas-850E8BB176C7C32E61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 3,
+  "fecha": "2026-11-29T15:01:15",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Recepcionista Eventual – Bilingüe",
+  "empresa": "Madero Tango",
+  "zona": "Puerto Madero, Capital Federal",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-recepcionista-eventual-bilingue-en-puerto-madero-A6FC2A08C663305361373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 3,
+  "fecha": "2026-11-28T21:05:12",
+  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Operario Línea de Producción",
@@ -4284,6 +4326,20 @@
   "evaluado": "2026-11-30T21:01:02"
  },
  {
+  "puesto": "Amazon & E-commerce Manager",
+  "empresa": "NUBAR HOME",
+  "zona": "Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/amazon-e-commerce-manager-at-nubar-home-4498785863",
+  "veredicto": "NO VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 0,
+  "fecha": "2026-12-11T00:00:00",
+  "evaluado": "2026-12-11T04:15:29"
+ },
+ {
   "puesto": "Growth Marketing Community Lead",
   "empresa": "Dabke",
   "zona": "Remoto",
@@ -5180,48 +5236,6 @@
   "evaluado": "2026-11-30T23:57:46"
  },
  {
-  "puesto": "Paid Search Senior Manager",
-  "empresa": "Remote Talent Latam",
-  "zona": "Remoto",
-  "modalidad": "Remoto",
-  "portal": "WeRemoto",
-  "link": "https://www.weremoto.com/job-posts/id-paid-search-senior-manager-remote-talent-latam",
-  "veredicto": "NO VA",
-  "prioridad": 2,
-  "zona_tipo": "Remoto",
-  "orden_area": 1,
-  "fecha": null,
-  "evaluado": "2026-11-30T21:01:02"
- },
- {
-  "puesto": "Amazon Catalog & Marketplace Operations Specialist",
-  "empresa": "Sagan Recruitment",
-  "zona": "Remoto (LATAM) 📍",
-  "modalidad": "Remoto",
-  "portal": "WeRemoto",
-  "link": "https://www.weremoto.com/job-posts/id-amazon-catalog-marketplace-operations-specialist-sagan-recruitment",
-  "veredicto": "NO VA",
-  "prioridad": 2,
-  "zona_tipo": "Remoto",
-  "orden_area": 1,
-  "fecha": null,
-  "evaluado": "2026-11-30T21:01:02"
- },
- {
-  "puesto": "Paid Media Specialist",
-  "empresa": "The Global Talent Co.",
-  "zona": "Remoto",
-  "modalidad": "Remoto",
-  "portal": "WeRemoto",
-  "link": "https://www.weremoto.com/job-posts/id-paid-media-specialist-the-global-talent-co-1",
-  "veredicto": "NO VA",
-  "prioridad": 2,
-  "zona_tipo": "Remoto",
-  "orden_area": 1,
-  "fecha": null,
-  "evaluado": "2026-11-30T21:01:02"
- },
- {
   "puesto": "Soporte y Experiencia del Alumno · Nivel 1",
   "empresa": "Un día menos",
   "zona": "Remoto",
@@ -5320,6 +5334,48 @@
   "evaluado": "2026-12-04T19:39:15"
  },
  {
+  "puesto": "Paid Search Senior Manager",
+  "empresa": "Remote Talent Latam",
+  "zona": "Remoto",
+  "modalidad": "Remoto",
+  "portal": "WeRemoto",
+  "link": "https://www.weremoto.com/job-posts/id-paid-search-senior-manager-remote-talent-latam",
+  "veredicto": "NO VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 1,
+  "fecha": null,
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Amazon Catalog & Marketplace Operations Specialist",
+  "empresa": "Sagan Recruitment",
+  "zona": "Remoto (LATAM) 📍",
+  "modalidad": "Remoto",
+  "portal": "WeRemoto",
+  "link": "https://www.weremoto.com/job-posts/id-amazon-catalog-marketplace-operations-specialist-sagan-recruitment",
+  "veredicto": "NO VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 1,
+  "fecha": null,
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Paid Media Specialist",
+  "empresa": "The Global Talent Co.",
+  "zona": "Remoto",
+  "modalidad": "Remoto",
+  "portal": "WeRemoto",
+  "link": "https://www.weremoto.com/job-posts/id-paid-media-specialist-the-global-talent-co-1",
+  "veredicto": "NO VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 1,
+  "fecha": null,
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
   "puesto": "Ejecutivo Comercial B2B – Prospección",
   "empresa": "Fanz",
   "zona": "Argentina",
@@ -5332,20 +5388,6 @@
   "orden_area": 1,
   "fecha": "2026-11-30T00:00:00",
   "evaluado": "2026-11-30T23:57:46"
- },
- {
-  "puesto": "Marketing Operations Manager (fixed term)",
-  "empresa": "SafetyWing",
-  "zona": "Remoto",
-  "modalidad": "Remoto",
-  "portal": "WeRemoto",
-  "link": "https://www.weremoto.com/job-posts/id-marketing-operations-manager-fixed-term-safetywing",
-  "veredicto": "NO VA",
-  "prioridad": 2,
-  "zona_tipo": "Remoto",
-  "orden_area": 2,
-  "fecha": null,
-  "evaluado": "2026-11-30T21:01:02"
  },
  {
   "puesto": "Senior Business Development Manager",
@@ -5432,6 +5474,20 @@
   "evaluado": "2026-12-02T08:34:58"
  },
  {
+  "puesto": "Marketing Operations Manager (fixed term)",
+  "empresa": "SafetyWing",
+  "zona": "Remoto",
+  "modalidad": "Remoto",
+  "portal": "WeRemoto",
+  "link": "https://www.weremoto.com/job-posts/id-marketing-operations-manager-fixed-term-safetywing",
+  "veredicto": "NO VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 2,
+  "fecha": null,
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
   "puesto": "Principal CRM Consultant",
   "empresa": "Massive Rocket",
   "zona": "Remoto",
@@ -5516,20 +5572,6 @@
   "evaluado": "2026-11-30T21:01:02"
  },
  {
-  "puesto": "Final Cut Pro Video Editor",
-  "empresa": "Luma Visuals",
-  "zona": "Argentina",
-  "modalidad": null,
-  "portal": "LinkedIn",
-  "link": "https://ar.linkedin.com/jobs/view/final-cut-pro-video-editor-4495923420",
-  "veredicto": "NO VA",
-  "prioridad": 2,
-  "zona_tipo": "Remoto",
-  "orden_area": 4,
-  "fecha": "2026-11-30T00:00:00",
-  "evaluado": "2026-11-30T23:57:46"
- },
- {
   "puesto": "Desarrollad@R Mobile",
   "empresa": "Mediastream",
   "zona": "Remoto",
@@ -5558,6 +5600,20 @@
   "evaluado": "2026-11-30T21:01:02"
  },
  {
+  "puesto": "Final Cut Pro Video Editor",
+  "empresa": "Luma Visuals",
+  "zona": "Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/final-cut-pro-video-editor-4495923420",
+  "veredicto": "NO VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 4,
+  "fecha": "2026-11-30T00:00:00",
+  "evaluado": "2026-11-30T23:57:46"
+ },
+ {
   "puesto": "Cold Caller B2B",
   "empresa": "Fanz",
   "zona": "Argentina",
@@ -5570,6 +5626,20 @@
   "orden_area": 4,
   "fecha": "2026-11-30T00:00:00",
   "evaluado": "2026-11-30T23:57:46"
+ },
+ {
+  "puesto": "MARKETING Manager",
+  "empresa": "Nearby - Consultoría Organizacional",
+  "zona": "Buenos Aires y alrededores",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/marketing-manager-at-nearby-consultor%C3%ADa-organizacional-4499110051",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-11T00:00:00",
+  "evaluado": "2026-12-11T04:15:29"
  },
  {
   "puesto": "Senior Marketing Specialist - Biopharma",
@@ -6676,6 +6746,34 @@
   "orden_area": 0,
   "fecha": "2026-11-28T17:09:39",
   "evaluado": "2026-11-30T17:07:41"
+ },
+ {
+  "puesto": "Ingeniero Industrial. Responsable de Produccion",
+  "empresa": "BARBERO MARIA TERESA",
+  "zona": "Córdoba, Córdoba",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ingeniero-industrial-responsable-de-produccion-importante-pyme-cordoba-en-cordoba-32584F15D2AEE6B061373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 1,
+  "fecha": "2026-12-11T00:20:02",
+  "evaluado": "2026-12-11T04:15:29"
+ },
+ {
+  "puesto": "operarios masculinos para doblado de medialunas en panificacion",
+  "empresa": "Atlanta Builders",
+  "zona": "Merlo, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/operarios-masculinos-para-doblado-de-medialunas-en-panificacion-at-atlanta-builders-4501074921",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 1,
+  "fecha": "2026-12-11T00:00:00",
+  "evaluado": "2026-12-11T04:15:29"
  },
  {
   "puesto": "Ingeniero Back-end",
@@ -8792,20 +8890,6 @@
   "evaluado": "2026-11-30T21:01:02"
  },
  {
-  "puesto": "Administrativo/a de Marketing",
-  "empresa": "Chaxxel",
-  "zona": "Villa José León Suárez, Buenos Aires-GBA",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-administrativoa-de-marketing-en-villa-jose-leon-suarez-3B64D81D4FD0D1AB61373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 3,
-  "fecha": "2026-11-30T08:01:15",
-  "evaluado": "2026-11-30T21:01:02"
- },
- {
   "puesto": "Administrativo/a de producción",
   "empresa": "Grupo Gestión",
   "zona": "Berazategui, Buenos Aires-GBA",
@@ -8887,6 +8971,20 @@
   "zona_tipo": "Resto",
   "orden_area": 3,
   "fecha": "2026-11-30T16:29:38",
+  "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Administrativo/a de Marketing",
+  "empresa": "Chaxxel",
+  "zona": "Villa José León Suárez, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-administrativoa-de-marketing-en-villa-jose-leon-suarez-3B64D81D4FD0D1AB61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 3,
+  "fecha": "2026-11-30T08:01:15",
   "evaluado": "2026-11-30T21:01:02"
  },
  {
