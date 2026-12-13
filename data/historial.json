@@ -4803,5 +4803,20 @@
   "fecha": "2026-12-12T04:00:27",
   "clave": "globtyhr|operario de produccion rubro del plastico",
   "portal": "linkedin"
+ },
+ "https://www.weremoto.com/job-posts/id-marketing-manager-part-time-freelance-ellen-mulcrone": {
+  "fecha": "2026-12-13T02:38:05",
+  "clave": "ellenmulcrone|marketing manager part time freelance",
+  "portal": "weremoto"
+ },
+ "https://www.bumeran.com.ar/empleos/jefe-de-produccion-proceso-pintura-villa-maipu-zivot-consultora-en-rh-1118697549.html": {
+  "fecha": "2026-12-13T02:38:05",
+  "clave": "zivotconsultoraenrh|jefe de produccion proceso pintura villa maipu",
+  "portal": "bumeran"
+ },
+ "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-req202610758-eventual-en-caseros-012D850AD00BA07061373E686DCF3405": {
+  "fecha": "2026-12-13T02:38:05",
+  "clave": "manpowergroup|operario de produccion req202610758 eventual",
+  "portal": "computrabajo"
  }
 }
