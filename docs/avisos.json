@@ -462,6 +462,20 @@
   "evaluado": "2026-11-30T21:01:02"
  },
  {
+  "puesto": "Publicist",
+  "empresa": "New Frontier Immigration Law",
+  "zona": "Remoto",
+  "modalidad": "Remoto",
+  "portal": "WeRemoto",
+  "link": "https://www.weremoto.com/job-posts/id-publicist-new-frontier-immigration-law",
+  "veredicto": "VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 0,
+  "fecha": null,
+  "evaluado": "2026-12-14T02:22:58"
+ },
+ {
   "puesto": "Creative Strategist (Meta Ads)",
   "empresa": "STRIDONN",
   "zona": "Remoto",
@@ -1244,6 +1258,20 @@
   "orden_area": 1,
   "fecha": "2026-11-30T00:00:00",
   "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Analista de Base de Datos",
+  "empresa": "RJ Ingenieria SA",
+  "zona": "Cipolletti, Río Negro",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-base-de-datos-en-cipolletti-08AC1F2F8615283A61373E686DCF3405",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 2,
+  "fecha": "2026-12-13T07:25:55",
+  "evaluado": "2026-12-14T02:22:58"
  },
  {
   "puesto": "Analista Gestión Tecnológica y Datos",
@@ -4618,6 +4646,20 @@
   "orden_area": 4,
   "fecha": "2026-11-28T21:03:56",
   "evaluado": "2026-11-30T21:01:02"
+ },
+ {
+  "puesto": "Social Media Manager",
+  "empresa": "Floowi",
+  "zona": "🇨🇱 Chile",
+  "modalidad": "Remoto",
+  "portal": "WeRemoto",
+  "link": "https://www.weremoto.com/job-posts/id-social-media-manager-floowi",
+  "veredicto": "NO VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 0,
+  "fecha": null,
+  "evaluado": "2026-12-14T02:22:58"
  },
  {
   "puesto": "Marketing Manager (part-time, freelance)",
@@ -8860,6 +8902,20 @@
   "orden_area": 1,
   "fecha": "2026-11-28T17:32:59",
   "evaluado": "2026-11-30T17:29:03"
+ },
+ {
+  "puesto": "Operario de produccion para empresa de premoldeados de hormigon arquitectónico",
+  "empresa": "Bellone Asociados",
+  "zona": "Córdoba, Córdoba",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-para-empresa-de-premoldeados-de-hormigon-arquitectonico-en-cordoba-712DC0E688DB72CC61373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 2,
+  "fecha": "2026-12-13T22:27:25",
+  "evaluado": "2026-12-14T02:22:58"
  },
  {
   "puesto": "Senior Reporting and BI Analyst (Power BI)",

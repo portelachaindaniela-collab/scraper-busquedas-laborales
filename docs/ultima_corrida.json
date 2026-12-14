@@ -1,5 +1,5 @@
 {
- "inicio": "2026-12-13T02:38:05+00:00",
+ "inicio": "2026-12-14T02:22:58+00:00",
  "ventana_horas": 48,
  "terminos": [
   "marketing",
@@ -20,83 +20,82 @@
  "portales": {
   "bumeran": {
    "estado": "ok",
-   "encontrados": 23,
-   "errores": [],
-   "apertura": {
-    "abiertos": 1,
-    "fallidos": 0
-   }
+   "encontrados": 1,
+   "errores": []
   },
   "zonajobs": {
    "estado": "ok",
-   "encontrados": 23,
+   "encontrados": 1,
    "errores": []
   },
   "computrabajo": {
    "estado": "ok",
-   "encontrados": 224,
+   "encontrados": 223,
    "errores": []
   },
   "getonbrd": {
    "estado": "ok",
-   "encontrados": 5,
+   "encontrados": 0,
    "errores": []
   },
   "weremoto": {
    "estado": "ok",
-   "encontrados": 949,
+   "encontrados": 988,
    "errores": []
   },
   "linkedin": {
-   "estado": "error",
-   "encontrados": 0,
+   "estado": "parcial",
+   "encontrados": 79,
    "errores": [
-    "marketing: LinkedIn bloqueó (HTTP 429)"
+    "analista de datos: LinkedIn bloqueó (HTTP 429)"
    ],
    "bloqueado": true,
    "apertura": {
-    "para_abrir": 143,
+    "para_abrir": 144,
     "abiertos": 0,
     "fallidos": 0,
-    "quedan_pendientes": 143
+    "quedan_pendientes": 144
    }
   }
  },
  "duplicados": {
-  "ya_evaluados": 1174,
-  "repetidos_en_la_corrida": 13
+  "ya_evaluados": 1177,
+  "repetidos_en_la_corrida": 41
  },
  "ia": {
-  "candidatos": 1,
+  "candidatos": 2,
   "revisados": 1,
-  "va": 0,
-  "no_va": 1,
-  "sin_revision": 0,
+  "va": 1,
+  "no_va": 0,
+  "sin_revision": 1,
   "limites_429": 0,
-  "tokens_entrada": 1688,
-  "tokens_salida": 853,
+  "tokens_entrada": 2630,
+  "tokens_salida": 477,
   "costo_usd": 0,
   "por_modelo": {
    "gemini-3.8-flash": 1
   },
+  "errores": [
+   "gemini-3.8-flash: error 504 DEADLINE_EXCEEDED: Deadline expired before operation could complete."
+  ],
   "modelo": "gemini-3.8-flash",
   "modelo_lite": "gemini-3.5-flash-lite"
  },
- "evaluados": 3,
- "van": 0,
- "no_van": 3,
+ "evaluados": 4,
+ "van": 2,
+ "no_van": 2,
  "planilla": {
   "estado": "ok",
-  "filas_agregadas": 3
+  "filas_agregadas": 4
  },
- "fin": "2026-12-13T02:44:54+00:00",
+ "fin": "2026-12-14T02:32:59+00:00",
  "vigencia": {
   "cerrados": 0,
-  "abiertos": 81,
-  "sin_dato": 24
+  "abiertos": 65,
+  "sin_dato": 40
  },
- "detalle_web": "ok (892 avisos, con conexión a la planilla)",
- "textos_web": "ok (107 avisos)",
+ "detalle_web": "ok (896 avisos, con conexión a la planilla)",
+ "textos_web": "ok (109 avisos)",
  "textos_rellenados": {
   "faltaban": 0,
   "completados": 0,
