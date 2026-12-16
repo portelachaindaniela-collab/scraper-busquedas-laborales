@@ -36,7 +36,8 @@ roles_secundarios:
   - deportes
   - prensa
   - eventos
-  - producción
+  - producción audiovisual
+  - producción de contenidos
   - medios
 
 # ── Palabras clave: el TÍTULO del aviso tiene que tener al menos una ──
@@ -62,8 +63,11 @@ palabras_clave_secundarias:
   - prensa
   - periodis
   - evento
-  - produccion
-  - productor
+  - produccion audiovisual
+  - produccion de contenido
+  - productor audiovisual
+  - productor de contenido
+  - productora audiovisual
   - medios
   - audiovisual
   - comunicador

@@ -81,7 +81,7 @@ def test_piso_de_sueldo_desde_secret(monkeypatch):
 
 
 def test_roles_secundarios_entran_con_menos_prioridad():
-    assert {"deportes", "prensa", "eventos", "producción", "medios"} <= set(YO.roles)
+    assert {"deportes", "prensa", "eventos", "producción audiovisual", "producción de contenidos", "medios"} <= set(YO.roles)
     assert YO.titulo_relevante("Coordinador de Eventos") and YO.titulo_relevante("Periodista deportivo")
     assert YO.area("Analista de Marketing Digital") == 0 and YO.area("Productor de Eventos") == 1
     archivos = [(None, {"avisos": [av(titulo="Productor de Eventos", ubicacion="Tigre").to_dict(),
