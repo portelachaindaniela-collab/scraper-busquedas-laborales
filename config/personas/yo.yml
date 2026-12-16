@@ -30,6 +30,15 @@ roles:
   - comunicación
   - comunicación institucional
 
+# ── Roles secundarios: también se buscan y entran, pero con MENOS prioridad que los de
+# arriba (van más abajo en la planilla y el top 5 del resumen los usa sólo si faltan).
+roles_secundarios:
+  - deportes
+  - prensa
+  - eventos
+  - producción
+  - medios
+
 # ── Palabras clave: el TÍTULO del aviso tiene que tener al menos una ──
 # (sirve para sacar lo que los portales traen "de relleno"). Vacío = no se filtra.
 palabras_clave:
@@ -46,6 +55,18 @@ palabras_clave:
   - copy
   - brand
   - marca
+
+# Palabras clave de los roles secundarios (un aviso con éstas y ninguna de arriba es secundario).
+palabras_clave_secundarias:
+  - deport
+  - prensa
+  - periodis
+  - evento
+  - produccion
+  - productor
+  - medios
+  - audiovisual
+  - comunicador
 
 # ── Zonas, en orden de prioridad (la primera es la mejor) ──
 # "patron" es una lista de lugares (barrio, localidad o partido). Se busca en la
@@ -84,12 +105,14 @@ descartar_fuera_de_zonas: false
 # Un aviso con otra modalidad se descarta. Si el aviso no la dice, entra.
 modalidad: [presencial, hibrido, remoto]
 
-# ── Piso de sueldo, NETO mensual en pesos ──
-# Si el aviso dice un sueldo y está claramente por debajo, se descarta.
-# Si dice "bruto" (o no aclara) se estima el neto restando el 17%.
-# Si el aviso no dice sueldo, entra igual con "no indica remuneración".
-# Vacío = no se filtra por sueldo.
-piso_sueldo_neto:
+# ── Piso de sueldo ──
+# El VALOR no va acá (el repo es público): va en el secret de GitHub que se nombra abajo,
+# como NETO mensual en pesos (sólo el número, sin puntos). Si el secret no está cargado, no se filtra.
+#   - el aviso dice "neto" / "en mano" / "de bolsillo": se compara contra el piso neto
+#   - dice "bruto" o no aclara: se toma como bruto y se compara contra piso ÷ 0,83
+#     (17% de descuentos de ley), redondeado para abajo a miles
+#   - no dice sueldo: entra igual, con "no indica remuneración"
+piso_sueldo_secret: PISO_SUELDO
 
 # ¿Aceptás trabajar sábados / fines de semana?
 # false = se descartan los avisos que los piden. true = entran (y se marca la columna).
@@ -97,12 +120,30 @@ acepta_sabados: true
 
 # ── Descartar si la descripción dice... ──
 # Si el título o la descripción del aviso contiene alguna de estas frases, se descarta.
-# Se compara la frase entera (no pedazos de palabras): "venta" NO descarta "ventas";
-# si querés también esa, agregala aparte.
+# Se compara la frase entera (no pedazos de palabras). Por eso "venta" sola NO está:
+# descartaba "punto de venta" o "venta ecommerce". Sólo descartan los roles comerciales.
 descartar_si_dice:
+  # rol comercial
   - prospectar
   - generar oportunidades comerciales
-  - venta
+  - vendedor
+  - vendedora
+  - vendedor/a
+  - vendedor/ra
+  - vendedores
+  - ejecutivo de ventas
+  - ejecutiva de ventas
+  - ejecutivo/a de ventas
+  - ejecutivos de ventas
+  - asesor comercial
+  - asesora comercial
+  - asesor/a comercial
+  - asesores comerciales
+  - cumplimiento de objetivos de venta
+  - cumplimiento de objetivos de ventas
+  - cumplimiento de los objetivos de venta
+  - cumplimiento de los objetivos de ventas
+  # community manager, cámara y vlogs
   - community manager
   - aparecer en camara
   - salir en camara

@@ -46,9 +46,20 @@ navegador). El navegador no resuelve captchas: si el portal pide verificación, 
 
 **Filtros:** avisos de los últimos `ventana_dias` (3); el título tiene que tener alguna
 palabra clave; el link tiene que abrir el aviso (404 o "ya no está disponible" no entran);
-se descarta lo que diga alguna frase de `descartar_si_dice`, la modalidad no aceptada, los
-sábados si `acepta_sabados: false`, y el sueldo por debajo de `piso_sueldo_neto` (sólo si el
-aviso lo dice). Sin sueldo en el aviso: «no indica remuneración» (nunca se inventa).
+se descarta lo que diga alguna frase de `descartar_si_dice` (roles comerciales: prospectar,
+vendedor/a, ejecutivo/a de ventas, asesor/a comercial…; "venta" sola no descarta), la
+modalidad no aceptada y los sábados si `acepta_sabados: false`. Sin sueldo en el aviso:
+«no indica remuneración» (nunca se inventa).
+
+**Roles secundarios** (`roles_secundarios` / `palabras_clave_secundarias`: deportes, prensa,
+eventos, producción, medios): se buscan y entran, pero van después de los principales en la
+planilla, y el top 5 del resumen los usa sólo si no alcanzan los principales.
+
+**Piso de sueldo:** el valor NO está en el repo (es público). Va en el secret de GitHub
+`PISO_SUELDO` (neto mensual en pesos; el perfil sólo nombra el secret en `piso_sueldo_secret`).
+Si el aviso dice "neto" / "en mano" se compara contra ese valor; si dice "bruto" o no aclara,
+contra valor ÷ 0,83 (17% de descuentos de ley), redondeado para abajo a miles. Si el secret
+no está cargado, no se filtra por sueldo.
 
 **Bandeja y duplicados:** cada rutina deja `data/bandeja/<persona>/<fecha>_<portal>.json`
 (aunque falle, con el error). La rutina final saca duplicados por **empresa + puesto**
@@ -123,6 +134,7 @@ Semáforo de la planilla: **VERDE** (va y cumple todo), **AMARILLO** (va con hue
 | `SHEETS_WEBAPP_URL` | URL de la aplicación web de Apps Script de tu planilla (termina en `/exec`) | no: sin ella no se escribe la planilla |
 | `SHEETS_WEBAPP_TOKEN` | clave larga inventada por vos; la misma va en la propiedad `RADAR_TOKEN` del script | no: sin ella no se escribe la planilla |
 | `RADAR_WEB_PASSWORD` | contraseña para ver el análisis en la web (se usa para cifrar el análisis y el texto de los avisos) | no: sin ella la web muestra sólo lo básico |
+| `PISO_SUELDO` | piso de sueldo NETO mensual en pesos (sólo el número) para la rutina final | no: sin él no se filtra por sueldo |
 | `GEMINI_API_KEY` | segundo filtro con Gemini, nivel gratis (sin facturación) | no: sin ella los avisos que pasan las reglas quedan AMARILLO "Sin revisión IA" |
 
 ### Web con análisis cifrado

@@ -152,12 +152,22 @@ def buscar(portal: str, persona: personas_mod.Persona, bq: dict, desde: dt.datet
         candidatos.append(a)
 
     # abrir cada aviso (descripción completa) y verificar el link
-    listos = _abrir_y_verificar(portal, inst, candidatos, bq, persona, info)
+    def a_navegador(viejo):
+        """Modo auto: si el portal bloquea también al abrir los avisos, se sigue con navegador."""
+        if modo != "auto" or info["lectura"] != "directa":
+            return None
+        _cerrar(viejo)
+        info["lectura"] = "navegador"
+        info["nota"] = "la lectura directa bloqueó al abrir los avisos: se siguió con navegador"
+        print(f"[auto] {portal} bloqueó al abrir avisos: sigo con navegador.")
+        return _fabricar(portal, bq, persona, "navegador")
+
+    listos, inst = _abrir_y_verificar(portal, inst, candidatos, bq, persona, info, a_navegador)
     _cerrar(inst)
     return listos
 
 
-def _abrir_y_verificar(portal, inst, candidatos, bq, persona, info) -> list[Aviso]:
+def _abrir_y_verificar(portal, inst, candidatos, bq, persona, info, a_navegador=None):
     from . import vigencia
 
     listos: list[Aviso] = []
@@ -168,20 +178,29 @@ def _abrir_y_verificar(portal, inst, candidatos, bq, persona, info) -> list[Avis
         pausa = li.get("pausa_segundos", [4, 8])
         candidatos.sort(key=lambda a: a.fecha_publicacion or a.capturado, reverse=True)
         abiertos = 0
-        for i, a in enumerate(candidatos):
+        i = 0
+        while i < len(candidatos):
+            a = candidatos[i]
             if a.descripcion and a.vigente:
                 listos.append(a)
+                i += 1
                 continue
-            if getattr(inst, "bloqueado", False) or abiertos >= tope:
+            if abiertos >= tope:
                 pendientes.extend(candidatos[i:])
                 break
             try:
                 abiertos += 1
                 (listos if inst.abrir(a) or a.vigente is False else pendientes).append(a)
             except Exception as e:  # noqa: BLE001
+                nuevo = a_navegador(inst) if a_navegador and _es_bloqueo(e, inst) else None
+                if nuevo is not None:
+                    inst = nuevo
+                    abiertos -= 1
+                    continue                                  # reintenta el mismo aviso con navegador
                 info["errores"].append(f"abrir avisos: {str(e)[:150]}")
                 pendientes.extend(candidatos[i:])
                 break
+            i += 1
             time.sleep(random.uniform(*pausa))
         info["sin_abrir_quedan_para_manana"] = len(pendientes)
         if not info.get("prueba"):
@@ -213,7 +232,8 @@ def _abrir_y_verificar(portal, inst, candidatos, bq, persona, info) -> list[Avis
         if a.vigente is None:
             info["link_sin_verificar"] += 1
         out.append(a)
-    return out
+    return out, inst
+
 
 
 def correr(portal: str, solo_persona: str | None = None, prueba: bool = False) -> dict:

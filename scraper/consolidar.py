@@ -65,14 +65,16 @@ def preparar(persona: P.Persona, archivos: list[tuple], vistos: dict) -> tuple[l
             zona, prioridad = persona.zona(a)
             sueldo = P.sueldo(a)
             sabados = P.pide_sabados(a)
-            motivo = persona.motivo_descarte(a, zona, sabados, P.neto_maximo(a, sueldo))
+            motivo = persona.motivo_descarte(a, zona, sabados, sueldo)
             o = {"aviso": a, "clave": k, "zona": zona, "prioridad": prioridad, "sueldo": sueldo,
+                 "area": persona.area(a.titulo),
                  "sabados": sabados, "motivo": motivo, "estado": P.DESCARTADA if motivo else P.NUEVA,
                  "tambien_en": set()}
             por_clave[k] = o
             ofertas.append(o)
-    # nuevas primero; dentro, por zona (en el orden del perfil) y de la más nueva a la más vieja
-    ofertas.sort(key=lambda o: (o["estado"] != P.NUEVA, o["prioridad"], _neg(_fecha_aviso(o["aviso"]))))
+    # nuevas primero; después los roles principales antes que los secundarios (deportes, prensa…);
+    # dentro, por zona (en el orden del perfil) y de la más nueva a la más vieja
+    ofertas.sort(key=lambda o: (o["estado"] != P.NUEVA, o["area"], o["prioridad"], _neg(_fecha_aviso(o["aviso"]))))
     return ofertas, cont
 
 
@@ -98,7 +100,16 @@ def fila(o: dict, fecha: dt.date) -> list:
 
 
 def top_variado(nuevas: list[dict], n: int = 5) -> list[dict]:
-    """Las mejores n, pero turnándose entre portales: no todas del mismo."""
+    """Las mejores n, turnándose entre portales (no todas del mismo). Primero los roles
+    principales; los secundarios (deportes, prensa, eventos…) sólo si no alcanzan."""
+    principales = [o for o in nuevas if not o.get("area")]
+    top = _turnos(principales, n)
+    if len(top) < n:
+        top += _turnos([o for o in nuevas if o.get("area")], n - len(top))
+    return top
+
+
+def _turnos(nuevas: list[dict], n: int) -> list[dict]:
     por_portal: dict[str, list[dict]] = {}
     for o in nuevas:                                   # ya vienen ordenadas
         por_portal.setdefault(o["aviso"].portal, []).append(o)

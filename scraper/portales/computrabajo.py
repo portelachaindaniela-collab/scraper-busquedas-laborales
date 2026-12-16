@@ -145,6 +145,9 @@ class Computrabajo:
             faltan = [r for r in reqs if r not in (descripcion or "")]
             if faltan:
                 descripcion = (descripcion or "") + "\nRequerimientos del aviso:\n" + "\n".join(faltan)
+            if descripcion:
+                # "Palabras clave: …, vendedor, comercial, …" son etiquetas del sitio, no del aviso
+                descripcion = re.split(r"\n\s*Palabras clave\s*:", descripcion)[0].strip() or None
             if url not in self.vigencia and descripcion:
                 from ..vigencia import parece_cerrado
                 self.vigencia[url] = not parece_cerrado(r.text)

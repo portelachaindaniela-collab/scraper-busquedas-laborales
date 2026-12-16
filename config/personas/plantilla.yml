@@ -24,9 +24,15 @@ radar_legado: false
 #   - recepcionista
 roles: []
 
+# Roles secundarios: se buscan y entran, pero con menos prioridad (y el top 5 los usa sólo si faltan).
+roles_secundarios: []
+
 # Palabras clave: el TÍTULO del aviso tiene que tener al menos una.
 # Vacío = no se filtra por título (entra todo lo que traigan los roles).
 palabras_clave: []
+
+# Palabras clave de los roles secundarios.
+palabras_clave_secundarias: []
 
 # Zonas en orden de prioridad (la primera es la mejor). Cada una con:
 #   nombre: cómo se va a ver en la planilla
@@ -45,8 +51,10 @@ descartar_fuera_de_zonas: false
 # Modalidades aceptadas: presencial, hibrido, remoto. Vacío = todas.
 modalidad: []
 
-# Piso de sueldo NETO mensual en pesos (sólo el número, ej. 900000). Vacío = no se filtra.
-piso_sueldo_neto:
+# Piso de sueldo: el VALOR no va acá (el repo es público). Poné el NOMBRE de un secret de
+# GitHub (ej. PISO_SUELDO_DEBI) y cargá ahí el neto mensual en pesos. Vacío = no se filtra.
+# Si se usa, hay que sumar ese secret al paso "Juntar…" de .github/workflows/consolidar.yml.
+piso_sueldo_secret:
 
 # ¿Acepta sábados / fines de semana? true o false.
 acepta_sabados:
