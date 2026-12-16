@@ -1,5 +1,5 @@
 {
- "inicio": "2026-12-15T08:23:25+00:00",
+ "inicio": "2026-12-16T04:58:22+00:00",
  "ventana_horas": 48,
  "terminos": [
   "marketing",
@@ -20,21 +20,21 @@
  "portales": {
   "bumeran": {
    "estado": "ok",
-   "encontrados": 25,
+   "encontrados": 60,
    "errores": [],
    "apertura": {
-    "abiertos": 11,
+    "abiertos": 18,
     "fallidos": 0
    }
   },
   "zonajobs": {
    "estado": "ok",
-   "encontrados": 25,
+   "encontrados": 60,
    "errores": []
   },
   "computrabajo": {
    "estado": "ok",
-   "encontrados": 250,
+   "encontrados": 269,
    "errores": []
   },
   "getonbrd": {
@@ -44,46 +44,47 @@
   },
   "weremoto": {
    "estado": "ok",
-   "encontrados": 988,
+   "encontrados": 1027,
    "errores": []
   },
   "linkedin": {
    "estado": "parcial",
-   "encontrados": 50,
+   "encontrados": 30,
    "errores": [
-    "prensa: LinkedIn bloqueó (HTTP 429)"
+    "comunicación: LinkedIn bloqueó (HTTP 429)"
    ],
    "bloqueado": true,
    "apertura": {
-    "para_abrir": 172,
+    "para_abrir": 170,
     "abiertos": 0,
     "fallidos": 0,
-    "quedan_pendientes": 172
+    "quedan_pendientes": 170
    }
   }
  },
  "duplicados": {
-  "ya_evaluados": 1173,
-  "repetidos_en_la_corrida": 80
+  "ya_evaluados": 1274,
+  "repetidos_en_la_corrida": 106
  },
  "ia": {
-  "candidatos": 8,
-  "revisados": 3,
-  "va": 1,
-  "no_va": 2,
-  "sin_revision": 5,
+  "candidatos": 14,
+  "revisados": 7,
+  "va": 3,
+  "no_va": 4,
+  "sin_revision": 7,
   "limites_429": 5,
-  "tokens_entrada": 5314,
-  "tokens_salida": 2434,
+  "tokens_entrada": 11208,
+  "tokens_salida": 6289,
   "costo_usd": 0,
   "por_modelo": {
-   "gemini-3.8-flash": 1,
-   "gemini-3.6-flash": 2
+   "gemini-3.8-flash": 2,
+   "gemini-3.6-flash": 5
   },
   "errores": [
    "gemini-3.8-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
    "gemini-3.8-flash: error 504 DEADLINE_EXCEEDED: Deadline expired before operation could complete.",
-   "gemini-3.6-flash: error 504 DEADLINE_EXCEEDED: Deadline expired before operation could complete."
+   "gemini-3.6-flash: error 504 DEADLINE_EXCEEDED: Deadline expired before operation could complete.",
+   "gemini-3.6-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   ],
   "cambios_de_modelo": [
    "gemini-3.8-flash -> gemini-3.6-flash"
@@ -91,26 +92,26 @@
   "modelo": "gemini-3.8-flash",
   "modelo_lite": "gemini-3.5-flash-lite"
  },
- "evaluados": 32,
- "van": 6,
- "no_van": 26,
+ "evaluados": 30,
+ "van": 10,
+ "no_van": 20,
  "planilla": {
   "estado": "ok",
-  "filas_agregadas": 32
+  "filas_agregadas": 30
  },
- "fin": "2026-12-15T08:44:32+00:00",
+ "fin": "2026-12-16T05:26:10+00:00",
  "vigencia": {
-  "cerrados": 2,
-  "abiertos": 58,
-  "sin_dato": 47,
+  "cerrados": 3,
+  "abiertos": 43,
+  "sin_dato": 12,
   "planilla": {
    "ok": true,
-   "actualizadas": 2,
+   "actualizadas": 3,
    "estados_cambiados": 2
   }
  },
- "detalle_web": "ok (682 avisos, con conexión a la planilla)",
- "textos_web": "ok (58 avisos)",
+ "detalle_web": "ok (709 avisos, con conexión a la planilla)",
+ "textos_web": "ok (65 avisos)",
  "textos_rellenados": {
   "faltaban": 0,
   "completados": 0,
