@@ -1,0 +1,58 @@
+# ═════════════════════════════════════════════════════════════
+#  PLANTILLA DE PERFIL — para sumar otra persona al radar.
+#  Copiala con otro nombre (por ejemplo config/personas/debi.yml),
+#  completá los campos y poné activo: true.
+#  Este archivo (plantilla.yml) nunca se usa: el radar lo saltea.
+#
+#  OJO: este repo es PÚBLICO. No pongas mail, teléfono ni dirección.
+#  Los textos se comparan en minúsculas y sin tildes.
+# ═════════════════════════════════════════════════════════════
+
+# true = se busca para esta persona. Dejalo en false hasta completar todo.
+activo: false
+
+# Nombre de la pestaña de la planilla donde van sus ofertas (se crea sola).
+# Ejemplo: Ofertas Debi
+pestana:
+
+# Dejalo en false: el Radar con análisis y web es de una sola persona.
+radar_legado: false
+
+# Roles buscados: cada uno se busca tal cual en cada portal.
+# Ejemplo:
+#   - administrativa
+#   - recepcionista
+roles: []
+
+# Palabras clave: el TÍTULO del aviso tiene que tener al menos una.
+# Vacío = no se filtra por título (entra todo lo que traigan los roles).
+palabras_clave: []
+
+# Zonas en orden de prioridad (la primera es la mejor). Cada una con:
+#   nombre: cómo se va a ver en la planilla
+#   patron: lista de barrios / localidades / partidos que cuentan como esa zona
+#   remoto: true   (en lugar de patron) para agrupar los avisos 100% remotos
+# Ejemplo:
+#   - nombre: Zona oeste
+#     patron: [moron, haedo, castelar, ituzaingo]
+#   - nombre: Remoto
+#     remoto: true
+zonas: []
+
+# true = los avisos fuera de todas las zonas se descartan. false = entran al final.
+descartar_fuera_de_zonas: false
+
+# Modalidades aceptadas: presencial, hibrido, remoto. Vacío = todas.
+modalidad: []
+
+# Piso de sueldo NETO mensual en pesos (sólo el número, ej. 900000). Vacío = no se filtra.
+piso_sueldo_neto:
+
+# ¿Acepta sábados / fines de semana? true o false.
+acepta_sabados:
+
+# Frases que descartan un aviso si aparecen en el título o la descripción.
+# Ejemplo:
+#   - venta
+#   - call center
+descartar_si_dice: []

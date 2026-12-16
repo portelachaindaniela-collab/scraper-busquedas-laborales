@@ -1,8 +1,8 @@
 name: scraper-diario
 
+# Corrida vieja de una sola vez. Ya NO corre sola: la reemplazan las rutinas por portal
+# (portal-*.yml) y la rutina final (consolidar.yml). Queda para lanzarla a mano.
 on:
-  schedule:
-    - cron: "0 11 * * *"     # 8:00 hora Argentina
   workflow_dispatch: {}
 
 permissions:

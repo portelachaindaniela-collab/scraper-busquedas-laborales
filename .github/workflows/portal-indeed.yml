@@ -1,0 +1,19 @@
+name: portal-indeed
+
+# Indeed está APAGADO (bloquea con verificación anti-bots). Para prenderlo:
+#   1. config/busquedas.yml -> portales: indeed: true
+#   2. sacale el # a las dos líneas de "schedule" de abajo.
+on:
+  # schedule:
+  #   - cron: "45 11 * * 1-5"     # lunes a viernes, 8:45 hora Argentina
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  rutina:
+    uses: ./.github/workflows/_rutina-portal.yml
+    with:
+      portal: indeed
+      navegador: true

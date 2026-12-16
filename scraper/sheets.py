@@ -111,3 +111,46 @@ def _post(url: str, cuerpo: dict) -> dict:
         raise SheetsError(
             "la aplicación web no devolvió JSON (¿está implementada con acceso «Cualquier persona»?)"
         ) from None
+
+
+# ───────────── pestaña por persona y resumen diario (rutina final: scraper.consolidar) ─────────────
+
+COLUMNAS_OFERTAS = ["Fecha", "Puesto", "Empresa", "Zona", "Modalidad", "Sueldo",
+                    "Pide sábados", "Portal", "Link", "Estado"]
+
+
+def _credenciales() -> tuple[str, str]:
+    url = normalizar_url(os.environ.get("SHEETS_WEBAPP_URL", ""))
+    token = os.environ.get("SHEETS_WEBAPP_TOKEN", "").strip().strip('"\'`')
+    if not (url and token):
+        raise SheetsNoConfigurado("faltan los secrets SHEETS_WEBAPP_URL y/o SHEETS_WEBAPP_TOKEN")
+    if not url.startswith("https://"):
+        raise SheetsError("SHEETS_WEBAPP_URL tiene que empezar con https://")
+    return url, token
+
+
+def escribir_ofertas(pestana: str, filas: list[list], notas: list[str] | None = None) -> int:
+    """Agrega las filas (COLUMNAS_OFERTAS) al final de la pestaña de la persona (la crea si no está).
+    `notas`: una por fila, va como nota en la celda Estado (p. ej. por qué se descartó).
+    Devuelve cuántas agregó (un link que ya está en la pestaña no se repite)."""
+    url, token = _credenciales()
+    notas = notas or [""] * len(filas)
+    agregadas = 0
+    for i in range(0, len(filas), LOTE):
+        resp = _post(url, {"token": token, "accion": "ofertas", "pestana": pestana,
+                           "filas": filas[i:i + LOTE], "notas": notas[i:i + LOTE]})
+        if not resp.get("ok"):
+            raise SheetsError(f"la aplicación web respondió: {resp.get('error') or resp}")
+        agregadas += int(resp.get("agregadas") or 0)
+    return agregadas
+
+
+def enviar_resumen(asunto: str, cuerpo: str, persona: str) -> dict:
+    """Manda el resumen por mail desde la cuenta dueña de la planilla (Apps Script, MailApp: gratis).
+    Va a esa misma cuenta, o al mail de la propiedad RESUMEN_MAIL_<PERSONA> del script si existe."""
+    url, token = _credenciales()
+    resp = _post(url, {"token": token, "accion": "resumen", "persona": persona,
+                       "asunto": asunto, "cuerpo": cuerpo})
+    if not resp.get("ok"):
+        raise SheetsError(f"la aplicación web respondió: {resp.get('error') or resp}")
+    return resp

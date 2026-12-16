@@ -1,0 +1,16 @@
+name: portal-zonajobs
+
+on:
+  schedule:
+    - cron: "17 11 * * 1-5"     # lunes a viernes, 8:17 hora Argentina
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  rutina:
+    uses: ./.github/workflows/_rutina-portal.yml
+    with:
+      portal: zonajobs
+      navegador: false

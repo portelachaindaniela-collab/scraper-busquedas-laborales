@@ -1,6 +1,7 @@
 # Radar Laboral
 
-Un buscador de avisos de trabajo que **corre solo una vez por día**, revisa varios
+Un buscador de avisos de trabajo que **corre solo de lunes a viernes** (una rutina por portal
+y una rutina final que junta todo; ver *Rutinas por portal*), revisa varios
 portales de empleo, **abre cada aviso completo y lo evalúa como lo haría una persona**:
 lee responsabilidades y requisitos, y da un veredicto **VA / NO VA**. Para los que van
 sugiere qué CV usar y qué requisitos no cumplís (huecos).
@@ -13,6 +14,67 @@ sugiere qué CV usar y qué requisitos no cumplís (huecos).
   repo**: viven en un secret de GitHub.
 
 Ejemplo funcionando: <https://portelachaindaniela-collab.github.io/scraper-busquedas-laborales/>
+
+---
+
+## Rutinas por portal (cómo corre desde ahora)
+
+De **lunes a viernes**, una rutina por portal, escalonadas, y una rutina final:
+
+| Hora (Argentina) | Workflow | Qué hace |
+|---|---|---|
+| 8:03 | `portal-computrabajo` | lee Computrabajo (directo; si Cloudflare bloquea, con navegador) |
+| 8:10 | `portal-bumeran` | lee Bumeran (directo, API) |
+| 8:17 | `portal-zonajobs` | lee ZonaJobs (directo, API) |
+| 8:24 | `portal-linkedin` | lee LinkedIn (directo; si bloquea, con navegador) |
+| 8:31 | `portal-getonbrd` | lee Get on Board (directo, API) |
+| 8:38 | `portal-weremoto` | lee WeRemoto (directo) |
+| — | `portal-indeed` | **apagado** (bloquea con verificación anti-bots); se prende en `busquedas.yml` |
+| 9:47 | `consolidar` | junta todo, saca duplicados, filtra, escribe la planilla y manda el resumen |
+
+GitHub puede demorar los horarios programados. Si un portal termina después de la rutina
+final, su archivo queda en la bandeja y entra en el resumen del día siguiente.
+
+**Perfil por persona:** `config/personas/<persona>.yml` (roles, palabras clave, zonas en
+orden, modalidad, piso de sueldo, si acepta sábados y las frases que descartan). Todas las
+rutinas leen de ahí. Para sumar a alguien: copiar `config/personas/plantilla.yml`,
+completarlo y poner `activo: true`. El repo es público: no poner mail, teléfono ni dirección.
+
+**Cómo lee cada portal** (`lectura` en `config/busquedas.yml`): `directa` (pedido HTTP),
+`navegador` (Chromium headless con Playwright) o `auto` (directa y, si el portal bloquea,
+navegador). El navegador no resuelve captchas: si el portal pide verificación, queda como falla.
+
+**Filtros:** avisos de los últimos `ventana_dias` (3); el título tiene que tener alguna
+palabra clave; el link tiene que abrir el aviso (404 o "ya no está disponible" no entran);
+se descarta lo que diga alguna frase de `descartar_si_dice`, la modalidad no aceptada, los
+sábados si `acepta_sabados: false`, y el sueldo por debajo de `piso_sueldo_neto` (sólo si el
+aviso lo dice). Sin sueldo en el aviso: «no indica remuneración» (nunca se inventa).
+
+**Bandeja y duplicados:** cada rutina deja `data/bandeja/<persona>/<fecha>_<portal>.json`
+(aunque falle, con el error). La rutina final saca duplicados por **empresa + puesto**
+normalizados (minúsculas, sin tildes, sin espacios dobles), no por link, y contra lo ya
+mandado (`data/vistos/<persona>.json`, 90 días).
+
+**Planilla:** una pestaña por persona (`pestana` del perfil) con
+`Fecha | Puesto | Empresa | Zona | Modalidad | Sueldo | Pide sábados | Portal | Link | Estado`.
+«Pide sábados» es una casilla; Estado es un desplegable (nueva / vista / descartada). En las
+descartadas, el motivo queda como nota en la celda Estado.
+
+**Resumen diario:** un mail por persona, desde la cuenta dueña de la planilla (Apps Script,
+gratis): cuántas nuevas, de qué portales, un top 5 variado y qué portal falló, trajo 0 o no
+llegó. Si no hay nada nuevo y ningún portal falló, no se manda. Para mandarlo a otro mail:
+propiedad del script `RESUMEN_MAIL_<PERSONA>` (ej. `RESUMEN_MAIL_DEBI`). Si la planilla o el
+mail fallan, el workflow queda en rojo (GitHub avisa por mail) y la bandeja se reintenta.
+
+**Radar de siempre:** con `radar_legado: true`, las ofertas nuevas siguen pasando también
+por el evaluador VA / NO VA, la hoja «Radar» y la web, como hasta ahora.
+
+Probar un portal o la rutina final sin tocar el repo ni la planilla:
+
+```bash
+python -m scraper.rutina_portal computrabajo --prueba
+python -m scraper.consolidar --prueba
+```
 
 ---
 
@@ -217,6 +279,9 @@ cualquier pedido que no traiga el token.
    *Ejecutar como*: **Yo** · *Quién tiene acceso*: **Cualquier persona** → **Implementar**
    → autorizá los permisos → copiá la **URL de la aplicación web** (termina en `/exec`).
 5. En GitHub creá los secrets `SHEETS_WEBAPP_URL` (la URL) y `SHEETS_WEBAPP_TOKEN` (el token).
+
+Para la pestaña por persona y el resumen por mail no hace falta nada más que publicar la
+versión nueva del script (Google va a pedir permiso para **enviar mails como vos**).
 
 Si cambiás el script, hay que publicar una versión nueva:
 **Implementar → Administrar implementaciones → editar (lápiz) → Versión: Nueva versión**.

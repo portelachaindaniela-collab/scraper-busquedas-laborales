@@ -39,6 +39,7 @@ class Aviso:
     capturado: str = ""               # ISO 8601, lo completa el orquestador
     responsabilidades: Optional[str] = None  # si el portal las trae separadas (Get on Board)
     requisitos: Optional[str] = None
+    vigente: Optional[bool] = None    # True: el link abre el aviso · False: 404 / vencido · None: sin verificar
 
     @property
     def id(self) -> str:

@@ -4,3 +4,4 @@ lxml>=5.0
 PyYAML>=6.0
 google-genai>=1.0
 cryptography>=42
+playwright>=1.45

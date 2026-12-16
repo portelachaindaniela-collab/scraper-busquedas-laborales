@@ -1,4 +1,29 @@
-# Términos que se buscan en cada portal.
+# ═════════════════════════════════════════════════════════════
+#  Rutinas por portal (scraper.rutina_portal) + rutina final (scraper.consolidar).
+#  Lo que busca cada persona (roles, palabras clave, zonas, filtros) está en
+#  config/personas/<persona>.yml. Acá sólo va lo de los portales.
+# ═════════════════════════════════════════════════════════════
+
+# Sólo se toman avisos publicados en los últimos N días.
+ventana_dias: 3
+
+# Cómo se lee cada portal:
+#   directa   = pedido HTTP común (rápido). Para los que no bloquean.
+#   navegador = Chromium headless con Playwright. Para los que bloquean la lectura directa.
+#   auto      = prueba directa y, si el portal bloquea, repite con navegador.
+lectura:
+  bumeran: directa
+  zonajobs: directa
+  computrabajo: auto       # Cloudflare: hoy la lectura directa entra; si bloquea, navegador
+  getonbrd: directa
+  weremoto: directa
+  linkedin: auto           # bloquea por IP (429): si pasa, se reintenta con navegador
+  indeed: navegador        # apagado (ver "portales"): bloquea con verificación anti-bots
+
+# ─────────────────────────────────────────────────────────────
+#  Corrida vieja de una sola vez (python -m scraper.main). Ya no corre sola:
+#  quedó para lanzarla a mano. Usa estos términos.
+# ─────────────────────────────────────────────────────────────
 terminos:
   - marketing
   - marketing digital

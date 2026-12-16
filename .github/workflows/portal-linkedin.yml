@@ -1,0 +1,16 @@
+name: portal-linkedin
+
+on:
+  schedule:
+    - cron: "24 11 * * 1-5"     # lunes a viernes, 8:24 hora Argentina
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  rutina:
+    uses: ./.github/workflows/_rutina-portal.yml
+    with:
+      portal: linkedin
+      navegador: true

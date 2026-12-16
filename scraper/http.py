@@ -16,7 +16,15 @@ IMPERSONATE = "chrome124"
 ACCEPT_LANG = "es-AR,es;q=0.9,en;q=0.5"
 
 
-def crear_sesion() -> "_cffi.Session":
+# "directa" (curl_cffi) o "navegador" (Chromium headless). La rutina de cada portal lo
+# fija antes de crear el portal, según `lectura` en config/busquedas.yml.
+MODO = "directa"
+
+
+def crear_sesion(modo: str | None = None):
+    if (modo or MODO) == "navegador":
+        from .navegador import SesionNavegador
+        return SesionNavegador()
     s = _cffi.Session(impersonate=IMPERSONATE, timeout=30)
     s.headers.update({"Accept-Language": ACCEPT_LANG})
     return s

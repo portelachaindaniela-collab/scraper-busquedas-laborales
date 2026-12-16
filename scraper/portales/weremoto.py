@@ -112,10 +112,24 @@ def _parse_card(art, categoria: str, ahora: dt.datetime) -> Aviso | None:
         ubicacion=ubicacion,
         modalidad="remoto",  # WeRemoto es un board 100% remoto
         salario=None,
-        fecha_publicacion=_fecha(fecha_txt, ahora),
+        fecha_publicacion=_fecha_time(art) or _fecha(fecha_txt, ahora),
         url=BASE + href if href.startswith("/") else href,
         descripcion=limpiar_html(str(detalle)) if detalle else None,
     )
+
+
+def _fecha_time(art) -> str | None:
+    """<time datetime="2026-12-16T10:00:00Z">: la fecha exacta (UTC), pasada a hora local sin zona."""
+    t = art.select_one("time[datetime]")
+    if not t:
+        return None
+    try:
+        f = dt.datetime.fromisoformat(t["datetime"].replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if f.tzinfo:
+        f = f.astimezone().replace(tzinfo=None)
+    return f.replace(microsecond=0).isoformat()
 
 
 def _fecha(txt: str | None, ahora: dt.datetime) -> str | None:

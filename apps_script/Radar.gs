@@ -19,6 +19,9 @@
  *                                                         descartada / seguimiento (lo marcás vos desde la web)
  *   { token, accion: "preparar", link, cv, aviso }         CV adaptado (Google Doc + PDF), carta, respuestas,
  *                                                         prep de entrevista y mensaje de seguimiento (Gemini)
+ *   { token, accion: "ofertas", pestana, filas, notas }   (sólo token completo) pestaña de una persona:
+ *        Fecha | Puesto | Empresa | Zona | Modalidad | Sueldo | Pide sábados | Portal | Link | Estado
+ *   { token, accion: "resumen", persona, asunto, cuerpo }  (sólo token completo) manda el resumen diario por mail
  *   { token, accion: "responder", link, preguntas }        responde preguntas pegadas del formulario
  *
  *   Para "preparar" (ver la sección Preparación, más abajo):
@@ -64,7 +67,8 @@ function doPost(e) {
   if (!esWeb) return responder_({ ok: false, error: 'token inválido' });
 
   var accion = datos.accion || 'filas';
-  if ((accion === 'filas' || accion === 'listar' || accion === 'actualizar') && !esCompleto)
+  if ((accion === 'filas' || accion === 'listar' || accion === 'actualizar' ||
+       accion === 'ofertas' || accion === 'resumen') && !esCompleto)
     return responder_({ ok: false, error: 'este token no puede hacer eso' });
 
   // Preparar / responder llaman a Gemini (hasta un minuto): no toman el candado entero,
@@ -86,12 +90,81 @@ function doPost(e) {
     if (accion === 'listar') return responder_(listar_());
     if (accion === 'actualizar') return responder_(actualizar_(datos.cambios));
     if (accion === 'marcar') return responder_(marcar_(datos));
+    if (accion === 'ofertas') return responder_(agregarOfertas_(datos.pestana, datos.filas, datos.notas));
+    if (accion === 'resumen') return responder_(mandarResumen_(datos));
     return responder_({ ok: false, error: 'acción desconocida' });
   } catch (err) {
     return responder_({ ok: false, error: String(err) });
   } finally {
     lock.releaseLock();
   }
+}
+
+// ───────────── pestaña por persona + resumen diario (rutina final del radar) ─────────────
+
+var COLUMNAS_OFERTAS = ['Fecha', 'Puesto', 'Empresa', 'Zona', 'Modalidad', 'Sueldo',
+                        'Pide sábados', 'Portal', 'Link', 'Estado'];
+var OF_COL_SABADOS = 7, OF_COL_LINK = 9, OF_COL_ESTADO = 10;
+var ESTADOS_OFERTA = ['nueva', 'vista', 'descartada'];
+
+/** Agrega filas al final de la pestaña de una persona (la crea con encabezado, casilla y desplegable). */
+function agregarOfertas_(pestana, filas, notas) {
+  pestana = String(pestana || '').trim();
+  if (!pestana || pestana.length > 90 || pestana === HOJA || pestana === HOJA_POSTULACIONES || pestana === HOJA_PREPARACION)
+    return { ok: false, error: 'nombre de pestaña inválido' };
+  if (!Array.isArray(filas)) return { ok: false, error: 'falta "filas" (lista de filas)' };
+  if (filas.length > MAX_FILAS) return { ok: false, error: 'demasiadas filas en un pedido (máximo ' + MAX_FILAS + ')' };
+  var libro = SpreadsheetApp.getActiveSpreadsheet();
+  var hoja = libro.getSheetByName(pestana);
+  if (!hoja) hoja = libro.insertSheet(pestana);
+  if (hoja.getLastRow() === 0) {
+    hoja.getRange(1, 1, 1, COLUMNAS_OFERTAS.length).setValues([COLUMNAS_OFERTAS]).setFontWeight('bold');
+    hoja.setFrozenRows(1);
+  }
+  var ultima = hoja.getLastRow();
+  var yaEstan = {};
+  if (ultima > 1) hoja.getRange(2, OF_COL_LINK, ultima - 1, 1).getValues().forEach(function (f) {
+    var k = clave_(f[0]); if (k) yaEstan[k] = true;
+  });
+  var nuevas = [], susNotas = [], repetidas = 0;
+  filas.forEach(function (fila, i) {
+    if (!Array.isArray(fila)) return;
+    var limpia = [];
+    for (var j = 0; j < COLUMNAS_OFERTAS.length; j++) {
+      limpia.push(j === OF_COL_SABADOS - 1 ? fila[j] === true : seguro_(fila[j]));
+    }
+    var estado = String(limpia[OF_COL_ESTADO - 1]).toLowerCase();
+    limpia[OF_COL_ESTADO - 1] = ESTADOS_OFERTA.indexOf(estado) >= 0 ? estado : 'nueva';
+    var k = clave_(limpia[OF_COL_LINK - 1]);
+    if (!k || yaEstan[k]) { repetidas++; return; }
+    yaEstan[k] = true;
+    nuevas.push(limpia);
+    susNotas.push([seguro_((Array.isArray(notas) && notas[i]) || '')]);
+  });
+  if (nuevas.length) {
+    var desde = hoja.getLastRow() + 1;
+    hoja.getRange(desde, 1, nuevas.length, COLUMNAS_OFERTAS.length).setValues(nuevas);
+    var sab = hoja.getRange(desde, OF_COL_SABADOS, nuevas.length, 1);
+    if (sab.insertCheckboxes) sab.insertCheckboxes();
+    var est = hoja.getRange(desde, OF_COL_ESTADO, nuevas.length, 1);
+    if (est.setDataValidation && SpreadsheetApp.newDataValidation)
+      est.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(ESTADOS_OFERTA, true).build());
+    if (est.setNotes) est.setNotes(susNotas);
+  }
+  return { ok: true, agregadas: nuevas.length, repetidas: repetidas };
+}
+
+/** Manda el resumen a la cuenta dueña del script, o a la propiedad RESUMEN_MAIL_<PERSONA> si existe. */
+function mandarResumen_(d) {
+  var asunto = String((d && d.asunto) || '').slice(0, 200);
+  var cuerpo = String((d && d.cuerpo) || '').slice(0, 20000);
+  if (!asunto || !cuerpo) return { ok: false, error: 'falta asunto o cuerpo' };
+  var persona = String((d && d.persona) || '').toUpperCase().replace(/[^A-Z0-9_]/g, '');
+  var para = (persona && PropertiesService.getScriptProperties().getProperty('RESUMEN_MAIL_' + persona)) ||
+             Session.getEffectiveUser().getEmail();
+  if (!para) return { ok: false, error: 'no se sabe a qué mail mandarlo (cargá RESUMEN_MAIL_' + persona + ')' };
+  MailApp.sendEmail(para, asunto, cuerpo);
+  return { ok: true, enviado: true };
 }
 
 function doGet() {

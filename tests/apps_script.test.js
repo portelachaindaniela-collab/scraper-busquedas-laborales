@@ -21,6 +21,7 @@ Hoja.prototype.getRange = function (r, c, nr, nc) {
 function cargar({ radar, postulaciones, mails, props }) {
   const enc = ["Fecha", "Puesto", "Empresa", "Zona / Modalidad", "Fuente", "Link o contacto", "Semaforo", "Por que", "Estado", "CV a usar"];
   const hojas = { Radar: new Hoja([enc, ...radar]), Postulaciones: new Hoja([enc, ...postulaciones]) };
+  const enviados = [];
   const propsObj = Object.assign({ RADAR_TOKEN: "completo", RADAR_WEB_TOKEN: "web" }, props || {});
   const ctx = {
     SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => hojas[n] || null, insertSheet: n => (hojas[n] = new Hoja([])) }) },
@@ -34,12 +35,14 @@ function cargar({ radar, postulaciones, mails, props }) {
       get: (u, id) => { const tipo = id.replace(/\d+$/, ""), m = mails.filter(x => x.tipo === tipo)[+id.match(/\d+$/)[0]];
         return { internalDate: String(m.fecha), snippet: m.snippet || "", payload: { headers: Object.entries(m.headers).map(([name, value]) => ({ name, value })) } }; },
     } } },
+    Session: { getEffectiveUser: () => ({ getEmail: () => "duena@ejemplo.com" }) },
+    MailApp: { sendEmail: (para, asunto, cuerpo) => enviados.push({ para, asunto, cuerpo }) },
     JSON, Date, String, Number, Array, Math, Object, RegExp, Intl, Error, encodeURIComponent,
   };
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "apps_script", "Radar.gs"), "utf8"), ctx);
   const post = b => ctx.doPost({ postData: { contents: JSON.stringify(b) } });
-  return { ctx, hojas, post, props: propsObj };
+  return { ctx, hojas, post, props: propsObj, enviados };
 }
 
 const F = (puesto, empresa, link, estado) => ["01/12/2026", puesto, empresa, "CABA", "Bumeran", link, "VERDE", "ok", estado, "Marketing"];
@@ -284,6 +287,33 @@ ok(["x.com/des", "x.com/cer", "x.com/dup"].every(k => r.estados[k]), "estado: ma
 t = cargar({ radar: [F("A", "X", "https://x.com/1", "Visto 02/12"), F("B", "X", "https://x.com/2", "Postulada 03/12"), F("C", "X", "https://x.com/3", "Va - postular en LinkedIn")], postulaciones: [], mails: [] });
 r = t.post({ token: "completo", accion: "actualizar", cambios: [1, 2, 3].map(n => ({ link: "https://x.com/" + n, estado: "Cerrado 10/12" })) });
 ok(t.hojas.Radar.d.slice(1).map(f => f[8]).join("|") === "Cerrado 10/12|Postulada 03/12|Cerrado 10/12", "Cerrado pisa Visto y Va-postular, nunca Postulada");
+
+// ── pestaña por persona (rutina final) ──
+t = cargar({ radar: [], postulaciones: [], mails: [] });
+const O = (puesto, link, sab, estado) => ["16/12/2026", puesto, "Acme", "Zona norte · San Isidro", "Híbrido", "no indica remuneración", sab, "Bumeran", link, estado];
+r = t.post({ token: "web", accion: "ofertas", pestana: "Mis ofertas", filas: [O("A", "https://x.com/1", false, "nueva")] });
+ok(!r.ok, "ofertas: el token de la web no puede escribir");
+r = t.post({ token: "completo", accion: "ofertas", pestana: "Mis ofertas",
+  filas: [O("A", "https://x.com/1", false, "nueva"), O("B", "https://x.com/2", true, "descartada"), O("C", "https://x.com/1?x=1", false, "nueva"), O("=D", "https://x.com/4", false, "rara")],
+  notas: ["", "Descartada: dice «venta»", "", ""] });
+const h = t.hojas["Mis ofertas"];
+ok(r.ok && r.agregadas === 3 && r.repetidas === 1, "ofertas: crea la pestaña y no repite el link");
+ok(h.d[0].join("|") === "Fecha|Puesto|Empresa|Zona|Modalidad|Sueldo|Pide sábados|Portal|Link|Estado", "ofertas: encabezado con las 10 columnas");
+ok(h.d[2][6] === true && h.d[1][6] === false, "ofertas: «Pide sábados» como verdadero/falso (casilla)");
+ok(h.d[3][1] === "'=D" && h.d[3][9] === "nueva", "ofertas: texto que parece fórmula se protege y un estado raro queda «nueva»");
+r = t.post({ token: "completo", accion: "ofertas", pestana: "Radar", filas: [] });
+ok(!r.ok, "ofertas: no deja escribir en la hoja Radar");
+r = t.post({ token: "completo", accion: "ofertas", pestana: "Mis ofertas", filas: [O("A", "https://x.com/1", false, "nueva")] });
+ok(r.ok && r.agregadas === 0, "ofertas: en una segunda corrida el mismo link no se repite");
+
+// ── resumen por mail ──
+r = t.post({ token: "web", accion: "resumen", asunto: "x", cuerpo: "y" });
+ok(!r.ok && t.enviados.length === 0, "resumen: el token de la web no puede mandar mails");
+r = t.post({ token: "completo", accion: "resumen", persona: "yo", asunto: "Radar · 3 nuevas", cuerpo: "texto" });
+ok(r.ok && t.enviados[0].para === "duena@ejemplo.com", "resumen: va a la dueña de la planilla");
+t.props.RESUMEN_MAIL_DEBI = "otra@ejemplo.com";
+r = t.post({ token: "completo", accion: "resumen", persona: "debi", asunto: "a", cuerpo: "b" });
+ok(r.ok && t.enviados[1].para === "otra@ejemplo.com", "resumen: RESUMEN_MAIL_<PERSONA> cambia el destino");
 
 console.log(fallas ? `\n${fallas} falla(s)` : "\nTodo OK");
 process.exit(fallas ? 1 : 0);

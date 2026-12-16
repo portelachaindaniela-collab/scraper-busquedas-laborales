@@ -1,0 +1,116 @@
+# ═════════════════════════════════════════════════════════════
+#  PERFIL DE BÚSQUEDA — yo
+#  Todas las rutinas (una por portal) y la rutina final leen de acá.
+#  OJO: este repo es PÚBLICO. No pongas datos privados (mail, teléfono,
+#  dirección). Edad, herramientas y CVs siguen en el secret PERFIL_YML.
+#
+#  Los textos se comparan en minúsculas y SIN tildes: "comunicación" y
+#  "comunicacion" son lo mismo. Podés escribirlos como quieras.
+# ═════════════════════════════════════════════════════════════
+
+# true = se busca para esta persona. false = se saltea.
+activo: true
+
+# Nombre de la pestaña de la planilla donde van sus ofertas (se crea sola).
+pestana: Mis ofertas
+
+# Además de la pestaña de arriba, mandar las ofertas nuevas al Radar de siempre
+# (hoja «Radar», web con el análisis VA / NO VA, revisión con Gemini gratis).
+# Sólo una persona puede tenerlo en true (usa el secret PERFIL_YML).
+radar_legado: true
+
+# ── Roles buscados: cada uno se busca tal cual en cada portal ──
+roles:
+  - marketing digital
+  - marketing
+  - analista de marketing
+  - asistente de marketing
+  - contenidos
+  - operaciones de contenidos
+  - comunicación
+  - comunicación institucional
+
+# ── Palabras clave: el TÍTULO del aviso tiene que tener al menos una ──
+# (sirve para sacar lo que los portales traen "de relleno"). Vacío = no se filtra.
+palabras_clave:
+  - marketing
+  - mkt
+  - contenido
+  - content
+  - comunicacion
+  - communications
+  - digital
+  - editorial
+  - redaccion
+  - redactor
+  - copy
+  - brand
+  - marca
+
+# ── Zonas, en orden de prioridad (la primera es la mejor) ──
+# "patron" es una lista de lugares (barrio, localidad o partido). Se busca en la
+# ubicación del aviso. "remoto: true" agrupa los avisos 100% remotos.
+# Lo que no entra en ninguna zona queda al final como "Otra zona".
+zonas:
+  - nombre: Zona norte
+    patron: [zona norte, vicente lopez, olivos, la lucila, florida, munro, carapachay,
+             villa martelli, villa adelina, san isidro, martinez, acassuso, beccar,
+             boulogne, tigre, nordelta, benavidez, don torcuato, general pacheco,
+             el talar, rincon de milberg, pilar, del viso, villa rosa, manzanares]
+  - nombre: CABA
+    # "buenos aires, provincia de buenos aires" es como LinkedIn escribe la Ciudad de Buenos Aires
+    patron: [capital federal, caba, c.a.b.a, ciudad autonoma de buenos aires,
+             "buenos aires, provincia de buenos aires",
+             ciudad de buenos aires, palermo, belgrano, nunez, colegiales, recoleta,
+             microcentro, puerto madero, retiro, san nicolas, almagro, caballito,
+             villa urquiza, saavedra, chacarita, villa crespo, barracas, san telmo,
+             monserrat, balvanera, villa devoto, flores, once, parque patricios, boedo]
+  - nombre: Remoto
+    remoto: true
+  - nombre: Resto de AMBA
+    patron: [gba, gran buenos aires, amba, conurbano, zona oeste, zona sur, san fernando,
+             escobar, san martin, villa ballester, tres de febrero, caseros, san miguel,
+             bella vista, jose c. paz, malvinas argentinas, moron, haedo, castelar,
+             ituzaingo, hurlingham, merlo, moreno, la matanza, san justo, ramos mejia,
+             avellaneda, lanus, lomas de zamora, banfield, quilmes, berazategui,
+             florencio varela, almirante brown, adrogue, esteban echeverria, ezeiza,
+             la plata, buenos aires]
+
+# true = los avisos fuera de todas las zonas de arriba se descartan.
+# false = entran igual, al final de la lista.
+descartar_fuera_de_zonas: false
+
+# ── Modalidad que aceptás (presencial, hibrido, remoto) ──
+# Un aviso con otra modalidad se descarta. Si el aviso no la dice, entra.
+modalidad: [presencial, hibrido, remoto]
+
+# ── Piso de sueldo, NETO mensual en pesos ──
+# Si el aviso dice un sueldo y está claramente por debajo, se descarta.
+# Si dice "bruto" (o no aclara) se estima el neto restando el 17%.
+# Si el aviso no dice sueldo, entra igual con "no indica remuneración".
+# Vacío = no se filtra por sueldo.
+piso_sueldo_neto:
+
+# ¿Aceptás trabajar sábados / fines de semana?
+# false = se descartan los avisos que los piden. true = entran (y se marca la columna).
+acepta_sabados: true
+
+# ── Descartar si la descripción dice... ──
+# Si el título o la descripción del aviso contiene alguna de estas frases, se descarta.
+# Se compara la frase entera (no pedazos de palabras): "venta" NO descarta "ventas";
+# si querés también esa, agregala aparte.
+descartar_si_dice:
+  - prospectar
+  - generar oportunidades comerciales
+  - venta
+  - community manager
+  - aparecer en camara
+  - salir en camara
+  - frente a camara
+  - frente a la camara
+  - delante de camara
+  - delante de la camara
+  - on camera
+  - vlog
+  - vlogs
+  - vlogger

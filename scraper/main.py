@@ -229,6 +229,23 @@ def main(argv: list[str] | None = None) -> None:
         print(f"LinkedIn: {li_log}")
     print(f"Apertura de avisos: {abre_log}")
 
+    evaluar_y_publicar(listos, corrida, ahora, prueba=args.prueba, pendientes=pendientes,
+                       historial=historial, perfil=perfil, reglas=reglas)
+
+
+def evaluar_y_publicar(listos: list[Aviso], corrida: dict, ahora: dt.datetime, prueba: bool = False,
+                       pendientes: list[Aviso] | None = None, historial: dict | None = None,
+                       perfil: dict | None = None, reglas: dict | None = None) -> dict:
+    """Evalúa los avisos ya abiertos (VA / NO VA + Gemini) y publica: hoja «Radar», web e historial.
+
+    La usa esta corrida y también la rutina final nueva (scraper.consolidar) para la persona
+    con `radar_legado: true`. Devuelve `corrida` con lo que pasó."""
+    if perfil is None:
+        perfil, _ = perfil_mod.cargar()
+    reglas = reglas or config.reglas()
+    ev = Evaluador(reglas, perfil)
+    historial = store.cargar_historial() if historial is None else historial
+
     # ── 4. evaluación ──
     pares = [(a, ev.evaluar(a)) for a in listos]
     alertas = Alertas(reglas, perfil)
@@ -251,9 +268,9 @@ def main(argv: list[str] | None = None) -> None:
     corrida.update({"evaluados": len(pares), "van": van, "no_van": len(pares) - van})
     print(f"\nEvaluados: {len(pares)} — VAN {van}, NO VAN {len(pares) - van}. Detalle en {csv_path}")
 
-    if args.prueba:
+    if prueba:
         print("Modo prueba: no se escribe data/, docs/ ni la planilla.")
-        return
+        return corrida
 
     # ── 5. planilla (privado) ──
     # Vía aplicación web de Apps Script (secrets SHEETS_WEBAPP_URL y SHEETS_WEBAPP_TOKEN).
@@ -277,9 +294,10 @@ def main(argv: list[str] | None = None) -> None:
         for a, _ in pares:
             historial[a.url] = {"fecha": ahora.isoformat(timespec="seconds"), "clave": clave_dedup(a), "portal": a.portal}
     store.guardar_historial(historial)
-    store.guardar_pendientes([
-        {k: v for k, v in a.to_dict().items() if k in Aviso.__dataclass_fields__} for a in pendientes
-    ])
+    if pendientes is not None:
+        store.guardar_pendientes([
+            {k: v for k, v in a.to_dict().items() if k in Aviso.__dataclass_fields__} for a in pendientes
+        ])
 
     corrida["fin"] = dt.datetime.now().astimezone().isoformat(timespec="seconds")  # con zona horaria: la web la pasa a hora local
     # Avisos que van y ya cerraron: salen de la web y en la planilla quedan «Cerrado dd/mm».
@@ -307,6 +325,7 @@ def main(argv: list[str] | None = None) -> None:
     for nombre, info in corrida["portales"].items():
         extra = " — BLOQUEADO" if info.get("bloqueado") else ""
         print(f"  {nombre}: {info.get('estado')} ({info.get('encontrados', 0)} traídos){extra}")
+    return corrida
 
 
 def _ts(iso: str | None) -> float:

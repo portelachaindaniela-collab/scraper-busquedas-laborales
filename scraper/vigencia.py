@@ -23,12 +23,26 @@ _CERRADO_TXT = re.compile(
     re.I)
 
 
+def parece_cerrado(html: str) -> bool:
+    """¿La página del aviso dice que ya no está disponible / venció?"""
+    return bool(_CERRADO_TXT.search(_visible(html)))
+
+
+_SCRIPTS = re.compile(r"<(script|style|template|noscript)\b[^>]*>.*?</\1\s*>", re.I | re.S)
+
+
+def _visible(html: str) -> str:
+    """El texto sin <script>/<style>: algunas páginas (WeRemoto, Next.js) traen escondido el cartel
+    de "ya no está disponible" en un script aunque el aviso esté abierto."""
+    return _SCRIPTS.sub(" ", html or "")
+
+
 def _por_texto(r) -> bool | None:
     if r.status_code in (404, 410):
         return False
     if r.status_code != 200:
         return None
-    return not _CERRADO_TXT.search(r.text or "")
+    return not parece_cerrado(r.text or "")
 
 
 def esta_abierto(link: str, portal: str, ctx: dict) -> bool | None:

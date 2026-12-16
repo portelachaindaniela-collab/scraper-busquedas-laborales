@@ -46,6 +46,7 @@ class Computrabajo:
     def __init__(self) -> None:
         self.s = crear_sesion()
         self.s.headers["Referer"] = BASE + "/"
+        self.vigencia: dict[str, bool] = {}   # url -> ¿abrió el aviso? (lo anota _detalle)
 
     def buscar(self, termino: str, desde: dt.datetime) -> list[Aviso]:
         ahora = dt.datetime.now()
@@ -81,6 +82,7 @@ class Computrabajo:
         avisos: list[Aviso] = []
         for card in candidatos:
             descripcion, fecha_detalle = self._detalle(card["url"])
+            vigente = self.vigencia.get(card["url"])
             fecha = card["fecha"] or fecha_detalle
             avisos.append(
                 Aviso(
@@ -94,6 +96,7 @@ class Computrabajo:
                     fecha_publicacion=fecha.replace(microsecond=0).isoformat() if fecha else None,
                     url=card["url"],
                     descripcion=descripcion,
+                    vigente=vigente,
                 )
             )
             time.sleep(PAUSA_DETALLE)
@@ -102,6 +105,8 @@ class Computrabajo:
     def _detalle(self, url: str) -> tuple[str | None, dt.datetime | None]:
         try:
             r = get(self.s, url)
+            if r.status_code in (404, 410) or (r.status_code == 200 and "oferta-de-trabajo" not in str(r.url)):
+                self.vigencia[url] = False          # no existe o redirigió al listado: vencido
             if r.status_code != 200:
                 return None, None
             soup = BeautifulSoup(r.text, "lxml")
@@ -140,6 +145,9 @@ class Computrabajo:
             faltan = [r for r in reqs if r not in (descripcion or "")]
             if faltan:
                 descripcion = (descripcion or "") + "\nRequerimientos del aviso:\n" + "\n".join(faltan)
+            if url not in self.vigencia and descripcion:
+                from ..vigencia import parece_cerrado
+                self.vigencia[url] = not parece_cerrado(r.text)
             return descripcion, fecha
         except Exception:  # noqa: BLE001 - el detalle es best-effort
             return None, None

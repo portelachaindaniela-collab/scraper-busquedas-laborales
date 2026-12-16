@@ -1,0 +1,16 @@
+name: portal-getonbrd
+
+on:
+  schedule:
+    - cron: "31 11 * * 1-5"     # lunes a viernes, 8:31 hora Argentina
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  rutina:
+    uses: ./.github/workflows/_rutina-portal.yml
+    with:
+      portal: getonbrd
+      navegador: false

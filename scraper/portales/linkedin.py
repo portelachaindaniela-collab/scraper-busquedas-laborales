@@ -57,6 +57,8 @@ class LinkedIn:
 
         Lanza PortalError si LinkedIn bloquea (y deja self.bloqueado = True)."""
         r = self._get(DETALLE.format(id=aviso.portal_id))
+        if r.status_code in (404, 410):
+            aviso.vigente = False
         if r.status_code != 200:
             return False
         soup = BeautifulSoup(r.text, "lxml")
@@ -64,6 +66,8 @@ class LinkedIn:
         if not cuerpo:
             return False
         aviso.descripcion = limpiar_html(cuerpo.decode_contents())
+        from ..vigencia import parece_cerrado
+        aviso.vigente = not parece_cerrado(r.text)
         if aviso.modalidad is None:
             txt = (soup.get_text(" ", strip=True) or "").lower()
             if "en remoto" in txt or "(remote)" in (aviso.ubicacion or "").lower() or "remoto" in (aviso.ubicacion or "").lower():
