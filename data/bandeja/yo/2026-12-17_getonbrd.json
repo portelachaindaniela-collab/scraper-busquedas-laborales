@@ -1,0 +1,18 @@
+{
+ "persona": "yo",
+ "portal": "getonbrd",
+ "fecha": "2026-12-17",
+ "inicio": "2026-12-17T14:18:13-03:00",
+ "estado": "ok",
+ "lectura": "directa",
+ "encontrados": 4,
+ "fuera_de_tema": 4,
+ "ya_mandados": 0,
+ "viejos": 0,
+ "link_vencido_o_404": 0,
+ "link_sin_verificar": 0,
+ "errores": [],
+ "entregados": 0,
+ "fin": "2026-12-17T14:18:16-03:00",
+ "avisos": []
+}
