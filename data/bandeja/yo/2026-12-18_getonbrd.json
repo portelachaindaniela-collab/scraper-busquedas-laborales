@@ -1,0 +1,36 @@
+{
+ "persona": "yo",
+ "portal": "getonbrd",
+ "fecha": "2026-12-18",
+ "inicio": "2026-12-18T13:52:59-03:00",
+ "estado": "ok",
+ "lectura": "directa",
+ "encontrados": 4,
+ "fuera_de_tema": 3,
+ "ya_mandados": 0,
+ "viejos": 0,
+ "link_vencido_o_404": 0,
+ "link_sin_verificar": 0,
+ "errores": [],
+ "entregados": 1,
+ "fin": "2026-12-18T13:53:01-03:00",
+ "avisos": [
+  {
+   "portal": "getonbrd",
+   "portal_id": "desarrollador-a-backend-integraciones-apis-y-eventos-witi-remote",
+   "titulo": "Desarrollador/a Back-end – Integraciones (APIs y Eventos)",
+   "empresa": "WiTi",
+   "ubicacion": "Remoto",
+   "modalidad": "remoto",
+   "salario": null,
+   "fecha_publicacion": "2026-12-18T15:28:41",
+   "url": "https://www.getonbrd.com/jobs/desarrollador-a-backend-integraciones-apis-y-eventos-witi-remote",
+   "descripcion": "Responsabilidades:\nDiseñar contratos de integración entre sistemas.\nConstruir y operar el middleware de integración (validar, transformar y registrar).\nExponer el dominio de campañas como servicios.\nResolver reintentos, duplicados y reconciliación.\nAsegurar que los datos calcen entre sistemas.\nHacer cambios menores en React.\nEncargarse de pruebas, observabilidad y documentación.\nRequisitos:\n3+ años de desarrollo backend profesional; tu rol actual o más reciente es mayoritariamente backend.\nNode.js + TypeScript en servicios productivos que escribes y mantienes.\nDiseño de APIs REST: validaciones, errores, versionado, autenticación entre servicios e idempotencia.\nColas o mensajería en producción (Kafka, RabbitMQ, SQS o BullMQ) y manejo de fallas.\nIntegración con sistemas de otros equipos o de terceros, con contrato acordado.\nSQL relacional: modelado, transacciones y migraciones propias (de preferencia PostgreSQL).\nPruebas automatizadas unitarias y de integración.\nCambios en React en un proyecto real.\nDeseable:\nNestJS.\nMonorepos (Nx o Turborepo).\nAWS.\nPatrones outbox, sagas y reconciliación.\nOrquestación de flujos o máquinas de estado.\nExperiencia en pagos, marketplace, e-commerce o publicidad digital.\nOpenTelemetry u observabilidad.\nInglés B1 para lectura técnica.\nEn WiTi conectamos talento tecnológico con proyectos de alto impacto en Latinoamérica. Somos partner estratégico de grandes organizaciones, con foco en calidad, escalabilidad y resultados, y desde 2017 operamos en Chile, Uruguay y Colombia.\nBuscamos un/a Desarrollador/a Backend para el equipo de la plataforma de campañas de retail media de una empresa líder del retail. Serás dueño/a de la integración entre un nuevo módulo de autoservicio del marketplace, donde los vendedores compran créditos y crean campañas, y la plataforma de campañas, fuente de verdad para facturación, finanzas y reportería. Es un rol transversal que coordina con varios equipos.",
+   "capturado": "2026-12-18T16:53:00",
+   "responsabilidades": "Diseñar contratos de integración entre sistemas.\nConstruir y operar el middleware de integración (validar, transformar y registrar).\nExponer el dominio de campañas como servicios.\nResolver reintentos, duplicados y reconciliación.\nAsegurar que los datos calcen entre sistemas.\nHacer cambios menores en React.\nEncargarse de pruebas, observabilidad y documentación.",
+   "requisitos": "3+ años de desarrollo backend profesional; tu rol actual o más reciente es mayoritariamente backend.\nNode.js + TypeScript en servicios productivos que escribes y mantienes.\nDiseño de APIs REST: validaciones, errores, versionado, autenticación entre servicios e idempotencia.\nColas o mensajería en producción (Kafka, RabbitMQ, SQS o BullMQ) y manejo de fallas.\nIntegración con sistemas de otros equipos o de terceros, con contrato acordado.\nSQL relacional: modelado, transacciones y migraciones propias (de preferencia PostgreSQL).\nPruebas automatizadas unitarias y de integración.\nCambios en React en un proyecto real.\nDeseable:\nNestJS.\nMonorepos (Nx o Turborepo).\nAWS.\nPatrones outbox, sagas y reconciliación.\nOrquestación de flujos o máquinas de estado.\nExperiencia en pagos, marketplace, e-commerce o publicidad digital.\nOpenTelemetry u observabilidad.\nInglés B1 para lectura técnica.",
+   "vigente": true,
+   "id": "getonbrd:desarrollador-a-backend-integraciones-apis-y-eventos-witi-remote"
+  }
+ ]
+}
