@@ -1,0 +1,66 @@
+Radar Laboral · 23/12 · 178 nuevas · 1 portal con problemas
+
+Radar Laboral — yo — 23/12/2026
+
+Ofertas nuevas: 178  (LinkedIn 91, Computrabajo 57, Bumeran 16, WeRemoto 11, Get on Board 2, ZonaJobs 1)
+Descartadas: 9  (dice «on camera»: 2, dice «generar oportunidades comerciales»: 2, dice «vendedores»: 2, dice «frente a camara»: 1, dice «vendedor»: 1, dice «community manager»: 1)
+Repetidas que no se volvieron a mandar: 193 entre portales, 0 ya mandadas antes
+
+TOP 5
+1. Responsable de Marketing — Grisel González Talento y Desarrollo Humano
+   Zona norte · Híbrido · no indica remuneración · Computrabajo
+   https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-responsable-de-marketing-en-pilar-028C0C59B608664A61373E686DCF3405
+2. Marketing Digital Moda — Cristobal Colon S.R.L.
+   Zona norte · no indica remuneración · LinkedIn
+   https://ar.linkedin.com/jobs/view/marketing-digital-moda-at-cristobal-colon-s-r-l-4503517050
+3. Responsable de Marketing y Contenido digital — DALAXO SA
+   Zona norte · Híbrido · no indica remuneración · Bumeran
+   https://www.bumeran.com.ar/empleos/responsable-de-marketing-y-contenido-digital-dalaxo-sa-1118702822.html
+4. Responsable de Marketing y Marca — SLC
+   CABA · Híbrido · no indica remuneración · ZonaJobs
+   https://www.zonajobs.com.ar/empleos/responsable-de-marketing-y-marca-slc-2195306.html
+5. Asistente de Marketing (Remoto) — Mate&Work
+   Remoto · no indica remuneración · WeRemoto
+   https://www.weremoto.com/job-posts/id-asistente-de-marketing-remoto-matework-1
+
+PORTALES
+- Computrabajo: 181 leídos, 33 para revisar, 57 nuevas
+- Bumeran: 15 leídos, 9 para revisar, 16 nuevas
+- ZonaJobs: FALLÓ
+    · marketing digital: HTTP 403
+    · marketing: HTTP 403
+    · analista de marketing: HTTP 403
+- LinkedIn: 78 leídos, 33 para revisar, 91 nuevas (con navegador)
+    · la lectura directa bloqueó (LinkedIn bloqueó (HTTP 429)): se leyó con navegador
+- Get on Board: 4 leídos, 2 para revisar, 2 nuevas
+- WeRemoto: 10 leídos, 7 para revisar, 11 nuevas
+- Computrabajo (llegó tarde, del 17/12): 179 leídos, 26 para revisar
+- Computrabajo (llegó tarde, del 18/12): 176 leídos, 25 para revisar
+- Computrabajo (llegó tarde, del 21/12): 150 leídos, 25 para revisar
+- Computrabajo (llegó tarde, del 22/12): 157 leídos, 24 para revisar
+- Bumeran (llegó tarde, del 17/12): 18 leídos, 6 para revisar
+- Bumeran (llegó tarde, del 18/12): 14 leídos, 9 para revisar
+- Bumeran (llegó tarde, del 21/12): 8 leídos, 2 para revisar
+- Bumeran (llegó tarde, del 22/12): 12 leídos, 6 para revisar
+- ZonaJobs (llegó tarde, del 17/12): 18 leídos, 7 para revisar
+- ZonaJobs (llegó tarde, del 18/12): 14 leídos, 9 para revisar
+- ZonaJobs (llegó tarde, del 21/12): 8 leídos, 2 para revisar
+- ZonaJobs (llegó tarde, del 22/12): 12 leídos, 6 para revisar
+- LinkedIn (llegó tarde, del 17/12): 97 leídos, 35 para revisar (con navegador)
+    · la lectura directa bloqueó (LinkedIn bloqueó (HTTP 429)): se leyó con navegador
+- LinkedIn (llegó tarde, del 18/12): 87 leídos, 37 para revisar (con navegador)
+    · la lectura directa bloqueó (LinkedIn bloqueó (HTTP 429)): se leyó con navegador
+- LinkedIn (llegó tarde, del 21/12): 70 leídos, 28 para revisar (con navegador)
+    · la lectura directa bloqueó (LinkedIn bloqueó (HTTP 429)): se leyó con navegador
+- LinkedIn (llegó tarde, del 22/12): 76 leídos, 31 para revisar (con navegador)
+    · la lectura directa bloqueó al abrir los avisos: se siguió con navegador
+- Get on Board (llegó tarde, del 17/12): 4 leídos, 0 para revisar
+- Get on Board (llegó tarde, del 18/12): 4 leídos, 1 para revisar
+- Get on Board (llegó tarde, del 21/12): 3 leídos, 1 para revisar
+- Get on Board (llegó tarde, del 22/12): 3 leídos, 1 para revisar
+- WeRemoto (llegó tarde, del 17/12): 6 leídos, 2 para revisar
+- WeRemoto (llegó tarde, del 18/12): 6 leídos, 3 para revisar
+- WeRemoto (llegó tarde, del 21/12): 5 leídos, 4 para revisar
+- WeRemoto (llegó tarde, del 22/12): 7 leídos, 6 para revisar
+
+Planilla: NO SE ESCRIBIÓ: la aplicación web respondió: acción desconocida. Se reintenta mañana.
