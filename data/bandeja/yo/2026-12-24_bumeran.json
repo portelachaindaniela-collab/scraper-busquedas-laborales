@@ -1,0 +1,33 @@
+{
+ "persona": "yo",
+ "portal": "bumeran",
+ "fecha": "2026-12-24",
+ "inicio": "2026-12-24T14:41:46-03:00",
+ "estado": "error",
+ "lectura": "directa",
+ "encontrados": 0,
+ "fuera_de_tema": 0,
+ "ya_mandados": 0,
+ "viejos": 0,
+ "link_vencido_o_404": 0,
+ "link_sin_verificar": 0,
+ "errores": [
+  "marketing digital: HTTP 403",
+  "marketing: HTTP 403",
+  "analista de marketing: HTTP 403",
+  "asistente de marketing: HTTP 403",
+  "contenidos: HTTP 403",
+  "operaciones de contenidos: HTTP 403",
+  "comunicación: HTTP 403",
+  "comunicación institucional: HTTP 403",
+  "deportes: HTTP 403",
+  "prensa: HTTP 403",
+  "eventos: HTTP 403",
+  "producción audiovisual: HTTP 403",
+  "producción de contenidos: HTTP 403",
+  "medios: HTTP 403"
+ ],
+ "entregados": 0,
+ "fin": "2026-12-24T14:45:39-03:00",
+ "avisos": []
+}
