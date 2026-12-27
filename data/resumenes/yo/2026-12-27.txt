@@ -84,4 +84,5 @@ PORTALES
 - WeRemoto (llegó tarde, del 24/12): 9 leídos, 6 para revisar
 - WeRemoto (llegó tarde, del 25/12): 8 leídos, 4 para revisar
 
-Planilla: NO SE ESCRIBIÓ: la aplicación web respondió: acción desconocida. Se reintenta mañana.
+Planilla: 224 filas agregadas en «Mis ofertas»
+Radar de siempre (hoja «Radar» y web): 212 evaluados, 78 van (ok)

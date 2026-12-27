@@ -1,117 +1,103 @@
 {
- "inicio": "2026-12-16T04:58:22+00:00",
- "ventana_horas": 48,
+ "inicio": "2026-12-27T15:04:19-03:00",
+ "ventana_horas": 72,
  "terminos": [
-  "marketing",
   "marketing digital",
-  "contenidos",
-  "comunicación",
-  "comunicación institucional",
-  "prensa",
+  "marketing",
   "analista de marketing",
   "asistente de marketing",
-  "analista de datos",
+  "contenidos",
   "operaciones de contenidos",
-  "coordinador de eventos",
-  "producción",
-  "deportes"
+  "comunicación",
+  "comunicación institucional",
+  "deportes",
+  "prensa",
+  "eventos",
+  "producción audiovisual",
+  "producción de contenidos",
+  "medios"
  ],
  "perfil": "secret",
  "portales": {
+  "computrabajo": {
+   "estado": "error",
+   "encontrados": 0,
+   "errores": []
+  },
   "bumeran": {
-   "estado": "ok",
-   "encontrados": 60,
-   "errores": [],
-   "apertura": {
-    "abiertos": 18,
-    "fallidos": 0
-   }
+   "estado": "error",
+   "encontrados": 0,
+   "errores": []
   },
   "zonajobs": {
-   "estado": "ok",
-   "encontrados": 60,
-   "errores": []
-  },
-  "computrabajo": {
-   "estado": "ok",
-   "encontrados": 269,
-   "errores": []
-  },
-  "getonbrd": {
-   "estado": "ok",
-   "encontrados": 9,
-   "errores": []
-  },
-  "weremoto": {
-   "estado": "ok",
-   "encontrados": 1027,
+   "estado": "error",
+   "encontrados": 0,
    "errores": []
   },
   "linkedin": {
-   "estado": "parcial",
-   "encontrados": 30,
-   "errores": [
-    "comunicación: LinkedIn bloqueó (HTTP 429)"
-   ],
-   "bloqueado": true,
-   "apertura": {
-    "para_abrir": 170,
-    "abiertos": 0,
-    "fallidos": 0,
-    "quedan_pendientes": 170
-   }
+   "estado": "error",
+   "encontrados": 0,
+   "errores": []
+  },
+  "getonbrd": {
+   "estado": "error",
+   "encontrados": 0,
+   "errores": []
+  },
+  "weremoto": {
+   "estado": "error",
+   "encontrados": 0,
+   "errores": []
   }
  },
- "duplicados": {
-  "ya_evaluados": 1274,
-  "repetidos_en_la_corrida": 106
- },
  "ia": {
-  "candidatos": 14,
-  "revisados": 7,
-  "va": 3,
-  "no_va": 4,
-  "sin_revision": 7,
-  "limites_429": 5,
-  "tokens_entrada": 11208,
-  "tokens_salida": 6289,
+  "candidatos": 154,
+  "revisados": 90,
+  "va": 14,
+  "no_va": 76,
+  "sin_revision": 64,
+  "limites_429": 11,
+  "tokens_entrada": 163845,
+  "tokens_salida": 7419,
   "costo_usd": 0,
   "por_modelo": {
-   "gemini-3.8-flash": 2,
-   "gemini-3.6-flash": 5
+   "gemini-3.8-flash": 1,
+   "gemini-3.6-flash": 2,
+   "gemini-3.5-flash-lite": 87
   },
   "errores": [
-   "gemini-3.8-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
    "gemini-3.8-flash: error 504 DEADLINE_EXCEEDED: Deadline expired before operation could complete.",
+   "gemini-3.8-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
    "gemini-3.6-flash: error 504 DEADLINE_EXCEEDED: Deadline expired before operation could complete.",
    "gemini-3.6-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   ],
   "cambios_de_modelo": [
-   "gemini-3.8-flash -> gemini-3.6-flash"
+   "gemini-3.8-flash -> gemini-3.6-flash",
+   "gemini-3.6-flash -> gemini-3.5-flash-lite"
   ],
   "modelo": "gemini-3.8-flash",
   "modelo_lite": "gemini-3.5-flash-lite"
  },
- "evaluados": 30,
- "van": 10,
- "no_van": 20,
+ "evaluados": 212,
+ "van": 78,
+ "no_van": 134,
  "planilla": {
   "estado": "ok",
-  "filas_agregadas": 30
+  "filas_agregadas": 212
  },
- "fin": "2026-12-16T05:26:10+00:00",
+ "fin": "2026-12-27T18:39:15+00:00",
  "vigencia": {
-  "cerrados": 3,
-  "abiertos": 43,
-  "sin_dato": 12,
+  "cerrados": 9,
+  "abiertos": 41,
+  "sin_dato": 15,
   "planilla": {
    "ok": true,
-   "actualizadas": 3,
-   "estados_cambiados": 2
+   "actualizadas": 9,
+   "estados_cambiados": 8
   }
  },
- "detalle_web": "ok (709 avisos, con conexión a la planilla)",
- "textos_web": "ok (65 avisos)",
+ "detalle_web": "ok (273 avisos, con conexión a la planilla)",
+ "textos_web": "ok (91 avisos)",
  "textos_rellenados": {
   "faltaban": 0,
   "completados": 0,
