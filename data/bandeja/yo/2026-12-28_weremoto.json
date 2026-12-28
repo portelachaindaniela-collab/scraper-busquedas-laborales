@@ -1,0 +1,36 @@
+{
+ "persona": "yo",
+ "portal": "weremoto",
+ "fecha": "2026-12-28",
+ "inicio": "2026-12-28T18:40:53-03:00",
+ "estado": "ok",
+ "lectura": "directa",
+ "encontrados": 1,
+ "fuera_de_tema": 0,
+ "ya_mandados": 0,
+ "viejos": 0,
+ "link_vencido_o_404": 0,
+ "link_sin_verificar": 0,
+ "errores": [],
+ "entregados": 1,
+ "fin": "2026-12-28T18:40:55-03:00",
+ "avisos": [
+  {
+   "portal": "weremoto",
+   "portal_id": "id-content-and-seo-writer-cold-email-and-deliverability-outreach2day",
+   "titulo": "Content and SEO Writer, Cold Email and Deliverability",
+   "empresa": "Outreach2day",
+   "ubicacion": "Remoto",
+   "modalidad": "remoto",
+   "salario": null,
+   "fecha_publicacion": "2026-12-27T15:00:08",
+   "url": "https://www.weremoto.com/job-posts/id-content-and-seo-writer-cold-email-and-deliverability-outreach2day",
+   "descripcion": "Write the pages people read before they buy mailboxes: comparisons, migration guides, deliverability explainers.\nWhat you will do\nWrite from briefs with keyword targets and our fact sheet\nInterview our deliverability team and turn data into articles\nUpdate pages when competitor prices change\nWrite for people and AI assistants alike: clear facts, sources, dates\nWhat you bring\nPublished work on cold email, sales tech or email deliverability\nStrict habits with facts and sources; native-level English\nTest task\nA 300-word intro for \"how many cold emails per mailbox per day\" using our public numbers (up to 1 hour)\nShortlisted candidates do it in a free Outreach2day workspace; test work is never used in production\nHow we hire: a yes or no from the team within 5 business days, then the test task, then a call with the team and founder Max Korolev.\nAbout the company\nOutreach2day is cold email infrastructure with a built-in sequencer. We run standard SMTP/IMAP mailboxes on our own servers, on our customers' domains, with warmup, sending and per-mailbox inbox analytics included at $2.50 per mailbox a month. Campaigns mix email and LinkedIn steps, at $29 a month per connected LinkedIn account. Since 2024, 3,600+ teams, many of them agencies, have used Outreach2day, and 40M+ emails a day (cold email and warmup) go through our infrastructure. Teams and AI agents run mailboxes and campaigns over our REST API and MCP server. Outreach2day is run by GROCK FOUNDATION PTE. LTD. (Singapore) and led by founder and CEO Max Korolev.",
+   "capturado": "2026-12-28T21:40:54",
+   "responsabilidades": null,
+   "requisitos": null,
+   "vigente": true,
+   "id": "weremoto:id-content-and-seo-writer-cold-email-and-deliverability-outreach2day"
+  }
+ ]
+}
