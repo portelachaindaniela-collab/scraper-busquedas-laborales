@@ -1,5 +1,5 @@
 {
- "inicio": "2026-12-27T15:04:19-03:00",
+ "inicio": "2026-12-28T20:01:48-03:00",
  "ventana_horas": 72,
  "terminos": [
   "marketing digital",
@@ -20,55 +20,52 @@
  "perfil": "secret",
  "portales": {
   "computrabajo": {
-   "estado": "error",
-   "encontrados": 0,
+   "estado": "ok",
+   "encontrados": 147,
    "errores": []
   },
   "bumeran": {
-   "estado": "error",
-   "encontrados": 0,
+   "estado": "ok",
+   "encontrados": 8,
    "errores": []
   },
   "zonajobs": {
-   "estado": "error",
-   "encontrados": 0,
+   "estado": "ok",
+   "encontrados": 8,
    "errores": []
   },
   "linkedin": {
-   "estado": "error",
-   "encontrados": 0,
+   "estado": "ok",
+   "encontrados": 65,
    "errores": []
   },
   "getonbrd": {
-   "estado": "error",
-   "encontrados": 0,
+   "estado": "ok",
+   "encontrados": 2,
    "errores": []
   },
   "weremoto": {
-   "estado": "error",
-   "encontrados": 0,
+   "estado": "ok",
+   "encontrados": 1,
    "errores": []
   }
  },
  "ia": {
-  "candidatos": 154,
-  "revisados": 90,
-  "va": 14,
-  "no_va": 76,
-  "sin_revision": 64,
-  "limites_429": 11,
-  "tokens_entrada": 163845,
-  "tokens_salida": 7419,
+  "candidatos": 23,
+  "revisados": 23,
+  "va": 2,
+  "no_va": 21,
+  "sin_revision": 0,
+  "limites_429": 4,
+  "tokens_entrada": 38624,
+  "tokens_salida": 2566,
   "costo_usd": 0,
   "por_modelo": {
-   "gemini-3.8-flash": 1,
-   "gemini-3.6-flash": 2,
-   "gemini-3.5-flash-lite": 87
+   "gemini-3.6-flash": 1,
+   "gemini-3.5-flash-lite": 22
   },
   "errores": [
-   "gemini-3.8-flash: error 504 DEADLINE_EXCEEDED: Deadline expired before operation could complete.",
    "gemini-3.8-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-   "gemini-3.6-flash: error 504 DEADLINE_EXCEEDED: Deadline expired before operation could complete.",
    "gemini-3.6-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   ],
   "cambios_de_modelo": [
@@ -78,26 +75,26 @@
   "modelo": "gemini-3.8-flash",
   "modelo_lite": "gemini-3.5-flash-lite"
  },
- "evaluados": 212,
- "van": 78,
- "no_van": 134,
+ "evaluados": 26,
+ "van": 2,
+ "no_van": 24,
  "planilla": {
   "estado": "ok",
-  "filas_agregadas": 212
+  "filas_agregadas": 26
  },
- "fin": "2026-12-27T18:39:15+00:00",
+ "fin": "2026-12-28T23:06:29+00:00",
  "vigencia": {
   "cerrados": 9,
-  "abiertos": 41,
-  "sin_dato": 15,
+  "abiertos": 60,
+  "sin_dato": 22,
   "planilla": {
    "ok": true,
    "actualizadas": 9,
-   "estados_cambiados": 8
+   "estados_cambiados": 9
   }
  },
- "detalle_web": "ok (273 avisos, con conexión a la planilla)",
- "textos_web": "ok (91 avisos)",
+ "detalle_web": "ok (287 avisos, con conexión a la planilla)",
+ "textos_web": "ok (83 avisos)",
  "textos_rellenados": {
   "faltaban": 0,
   "completados": 0,
