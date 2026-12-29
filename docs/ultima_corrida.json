@@ -1,5 +1,5 @@
 {
- "inicio": "2026-12-28T20:01:48-03:00",
+ "inicio": "2026-12-29T17:29:45-03:00",
  "ventana_horas": 72,
  "terminos": [
   "marketing digital",
@@ -21,27 +21,27 @@
  "portales": {
   "computrabajo": {
    "estado": "ok",
-   "encontrados": 147,
+   "encontrados": 162,
    "errores": []
   },
   "bumeran": {
    "estado": "ok",
-   "encontrados": 8,
+   "encontrados": 10,
    "errores": []
   },
   "zonajobs": {
    "estado": "ok",
-   "encontrados": 8,
+   "encontrados": 10,
    "errores": []
   },
   "linkedin": {
    "estado": "ok",
-   "encontrados": 65,
+   "encontrados": 75,
    "errores": []
   },
   "getonbrd": {
    "estado": "ok",
-   "encontrados": 2,
+   "encontrados": 5,
    "errores": []
   },
   "weremoto": {
@@ -51,50 +51,50 @@
   }
  },
  "ia": {
-  "candidatos": 23,
-  "revisados": 23,
-  "va": 2,
-  "no_va": 21,
-  "sin_revision": 0,
-  "limites_429": 4,
-  "tokens_entrada": 38624,
-  "tokens_salida": 2566,
+  "candidatos": 14,
+  "revisados": 11,
+  "va": 8,
+  "no_va": 3,
+  "sin_revision": 3,
+  "limites_429": 7,
+  "tokens_entrada": 19224,
+  "tokens_salida": 9649,
   "costo_usd": 0,
   "por_modelo": {
-   "gemini-3.6-flash": 1,
-   "gemini-3.5-flash-lite": 22
+   "gemini-3.8-flash": 7,
+   "gemini-3.6-flash": 4
   },
   "errores": [
    "gemini-3.8-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-   "gemini-3.6-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+   "gemini-3.8-flash: error 504 DEADLINE_EXCEEDED: Deadline expired before operation could complete.",
+   "gemini-3.8-flash: 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
   ],
   "cambios_de_modelo": [
-   "gemini-3.8-flash -> gemini-3.6-flash",
-   "gemini-3.6-flash -> gemini-3.5-flash-lite"
+   "gemini-3.8-flash -> gemini-3.6-flash"
   ],
   "modelo": "gemini-3.8-flash",
   "modelo_lite": "gemini-3.5-flash-lite"
  },
- "evaluados": 26,
- "van": 2,
- "no_van": 24,
+ "evaluados": 16,
+ "van": 11,
+ "no_van": 5,
  "planilla": {
   "estado": "ok",
-  "filas_agregadas": 26
+  "filas_agregadas": 16
  },
- "fin": "2026-12-28T23:06:29+00:00",
+ "fin": "2026-12-29T20:47:23+00:00",
  "vigencia": {
-  "cerrados": 9,
-  "abiertos": 60,
-  "sin_dato": 22,
+  "cerrados": 1,
+  "abiertos": 37,
+  "sin_dato": 45,
   "planilla": {
    "ok": true,
-   "actualizadas": 9,
-   "estados_cambiados": 9
+   "actualizadas": 1,
+   "estados_cambiados": 1
   }
  },
- "detalle_web": "ok (287 avisos, con conexión a la planilla)",
- "textos_web": "ok (83 avisos)",
+ "detalle_web": "ok (273 avisos, con conexión a la planilla)",
+ "textos_web": "ok (90 avisos)",
  "textos_rellenados": {
   "faltaban": 0,
   "completados": 0,

@@ -1,5 +1,19 @@
 [
  {
+  "puesto": "Líder de Comunicación",
+  "empresa": "Importante empresa del sector",
+  "zona": "Belgrano, Capital Federal",
+  "modalidad": "Híbrido",
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-lider-de-comunicacion-en-belgrano-9F88B747326C52F161373E686DCF3405",
+  "veredicto": "VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 0,
+  "fecha": "2026-12-29T18:07:13",
+  "evaluado": "2026-12-29T20:29:45"
+ },
+ {
   "puesto": "Responsable de marketing, Empresa de Autopartes",
   "empresa": "Supply parts SA",
   "zona": "Villa Crespo, Capital Federal",
@@ -196,6 +210,20 @@
   "evaluado": "2026-12-16T04:58:22"
  },
  {
+  "puesto": "Analista de Marketing",
+  "empresa": "Capital Humano",
+  "zona": "Capital Federal, Buenos Aires",
+  "modalidad": "Híbrido",
+  "portal": "Bumeran",
+  "link": "https://www.bumeran.com.ar/empleos/analista-de-marketing-capital-humano-2193616.html",
+  "veredicto": "VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 2,
+  "fecha": "2026-12-29T13:40:24",
+  "evaluado": "2026-12-29T20:29:45"
+ },
+ {
   "puesto": "Analista de marketing",
   "empresa": "Adecco Argentina S.A.",
   "zona": "Garín, Buenos Aires",
@@ -222,20 +250,6 @@
   "orden_area": 2,
   "fecha": "2026-12-14T16:29:07",
   "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "Analista de Marketing de Producto - Garín",
-  "empresa": "de Elizalde - Desarrollo del Talento",
-  "zona": "Garin, Buenos Aires",
-  "modalidad": "Híbrido",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/analista-de-marketing-de-producto-garin-de-elizalde-desarrollo-del-talento-1118698894.html",
-  "veredicto": "VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 2,
-  "fecha": "2026-12-14T16:29:07",
-  "evaluado": "2026-12-15T08:23:25"
  },
  {
   "puesto": "Redactor publicitario creativo",
@@ -320,6 +334,118 @@
   "orden_area": 0,
   "fecha": "2026-12-16T16:37:26",
   "evaluado": "2026-12-27T18:04:19"
+ },
+ {
+  "puesto": "Marketing Technical Operations Specialist",
+  "empresa": "Equity Medical",
+  "zona": "Remoto",
+  "modalidad": "Remoto",
+  "portal": "Get on Board",
+  "link": "https://www.getonbrd.com/jobs/marketing-technical-operations-specialist-t-equity-medical-remote",
+  "veredicto": "VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 2,
+  "fecha": "2026-12-29T13:17:49",
+  "evaluado": "2026-12-29T20:29:45"
+ },
+ {
+  "puesto": "Responsable de Planificación de Contenidos para RRSS",
+  "empresa": "Desarrolladora inmobiliaria Spazios",
+  "zona": "Caseros, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-responsable-de-planificacion-de-contenidos-para-rrss-en-caseros-C5B30969E49F2E3A61373E686DCF3405",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-29T13:35:47",
+  "evaluado": "2026-12-29T20:29:45"
+ },
+ {
+  "puesto": "Marketing Digital y Redes Sociales",
+  "empresa": "FOXBOX GROUP",
+  "zona": "Córdoba, Córdoba",
+  "modalidad": "Híbrido",
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-marketing-digital-y-redes-sociales-zona-intercountry-en-cordoba-EB66375DC5B6315D61373E686DCF3405",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-29T00:33:27",
+  "evaluado": "2026-12-29T20:29:45"
+ },
+ {
+  "puesto": "Content Strategist",
+  "empresa": "VML",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": "Híbrido",
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/content-strategist-at-vml-4507051740",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-29T00:00:00",
+  "evaluado": "2026-12-29T20:29:45"
+ },
+ {
+  "puesto": "Jefe de marketing",
+  "empresa": "Grupo Corven",
+  "zona": "La Reja, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/jefe-de-marketing-at-grupo-corven-4505306190",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-29T00:00:00",
+  "evaluado": "2026-12-29T20:29:45"
+ },
+ {
+  "puesto": "Asistente de Marketing Jr",
+  "empresa": "Adecco",
+  "zona": "Buenos Aires y alrededores",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/asistente-de-marketing-jr-at-adecco-4505301088",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-29T00:00:00",
+  "evaluado": "2026-12-29T20:29:45"
+ },
+ {
+  "puesto": "Content Writer (SEO & AEO) | U.S. Immigration.",
+  "empresa": "Beyond Border",
+  "zona": "Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/content-writer-seo-aeo-u-s-immigration-at-beyond-border-4505873425",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-29T00:00:00",
+  "evaluado": "2026-12-29T20:29:45"
+ },
+ {
+  "puesto": "Responsable de Comunicaciones",
+  "empresa": "Russell Bedford Argentina",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/responsable-de-comunicaciones-at-russell-bedford-argentina-4505032933",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-28T00:00:00",
+  "evaluado": "2026-12-29T20:29:45"
  },
  {
   "puesto": "Content Strategist",
@@ -910,20 +1036,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Responsable marketing Desarrollo Marca",
-  "empresa": "Asorum",
-  "zona": "Rosario, Santa Fe",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-responsable-marketing-desarrollo-marca-roldan-en-roldan-8E7FAA9B3534806761373E686DCF3405",
-  "veredicto": "VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 0,
-  "fecha": "2026-12-14T14:23:33",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
   "puesto": "Marketing Specialist",
   "empresa": "Omoda & Jaecoo Argentina",
   "zona": "Provincia de Buenos Aires, Argentina",
@@ -994,20 +1106,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Analista de Desarrollo y Automatización de Procesos",
-  "empresa": "Grupo Rocio",
-  "zona": "Chile",
-  "modalidad": "Presencial",
-  "portal": "Get on Board",
-  "link": "https://www.getonbrd.com/jobs/analista-de-desarrollo-y-automatizacion-de-procesos-grupo-rocio-santiago",
-  "veredicto": "VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 1,
-  "fecha": "2026-12-14T19:12:38",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
   "puesto": "ANALISTA DE COMUNICACIONES Y EVENTOS SSR",
   "empresa": "Aeropuertos Argentina",
   "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
@@ -1065,6 +1163,20 @@
  },
  {
   "puesto": "Responsable de Producción Audiovisual para RRSS",
+  "empresa": "Spazios",
+  "zona": "Caseros, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/responsable-de-producci%C3%B3n-audiovisual-para-rrss-at-spazios-4507046353",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-12-29T00:00:00",
+  "evaluado": "2026-12-29T20:29:45"
+ },
+ {
+  "puesto": "Responsable de Producción Audiovisual para RRSS",
   "empresa": "Desarrolladora inmobiliaria Spazios",
   "zona": "Caseros, Buenos Aires-GBA",
   "modalidad": null,
@@ -1117,20 +1229,6 @@
   "zona_tipo": "Resto",
   "orden_area": 4,
   "fecha": "2026-12-18T00:00:00",
-  "evaluado": "2026-12-27T18:04:19"
- },
- {
-  "puesto": "Coordinador/a de Producción Audiovisual",
-  "empresa": "Desarrolladora inmobiliaria Spazios",
-  "zona": "Caseros, Buenos Aires-GBA",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-coordinadora-de-produccion-audiovisual-en-caseros-161A655183878B0D61373E686DCF3405",
-  "veredicto": "VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-12-17T14:12:24",
   "evaluado": "2026-12-27T18:04:19"
  },
  {
@@ -1540,48 +1638,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Community manager",
-  "empresa": "Panamer SA",
-  "zona": "San Fernando, Buenos Aires-GBA",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-community-manager-rubro-automotriz-en-san-fernando-644A2415E78743DE61373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 0,
-  "fecha": "2026-12-14T20:27:27",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
-  "puesto": "LIC. EN MARKETING DIGITAL SEMI SENIOR",
-  "empresa": null,
-  "zona": "San Isidro, Buenos Aires",
-  "modalidad": "Híbrido",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/lic-en-marketing-digital-semi-senior-1118698682.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 0,
-  "fecha": "2026-12-14T15:13:06",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
-  "puesto": "Analista de Marketing de Producto",
-  "empresa": "Select MB",
-  "zona": "Munro, Buenos Aires",
-  "modalidad": "Híbrido",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/analista-de-marketing-de-producto-select-mb-2195230.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 0,
-  "fecha": "2026-12-14T12:15:15",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
   "puesto": "Encargada gastronomia restaurante y salones de eventos",
   "empresa": "HGV SA",
   "zona": "Balvanera, Capital Federal",
@@ -1708,20 +1764,6 @@
   "evaluado": "2026-12-16T04:58:22"
  },
  {
-  "puesto": "Chef cocinerom para evento 19 Dic",
-  "empresa": "BRANDIVIN S.A.",
-  "zona": "Saavedra, Capital Federal",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-chef-cocinerom-para-evento-19-dic-pinamar-en-saavedra-16EB7154ABA9AE5061373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 1,
-  "fecha": "2026-12-14T17:27:27",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
   "puesto": "Promotora para Evento",
   "empresa": "EstrategiaRRHH",
   "zona": "Caballito, Capital Federal",
@@ -1820,20 +1862,6 @@
   "evaluado": "2026-12-16T04:58:22"
  },
  {
-  "puesto": "Analista Semi Senior de Gobierno de Datos",
-  "empresa": "Talent Givers ",
-  "zona": "Capital Federal, Buenos Aires",
-  "modalidad": "Híbrido",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/analista-semi-senior-de-gobierno-de-datos-talent-givers-2193801.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 2,
-  "fecha": "2026-12-14T11:28:30",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
   "puesto": "Operador Telefónico - Atención al Cliente",
   "empresa": "Mec  Marketing",
   "zona": "Munro, Buenos Aires",
@@ -1846,20 +1874,6 @@
   "orden_area": 3,
   "fecha": "2026-12-15T11:34:09",
   "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "Secretaria asistente",
-  "empresa": "FF GROUP S.A",
-  "zona": "Barracas, Capital Federal",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-secretaria-asistente-en-barracas-D0ED2DEB08AF1B4F61373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 3,
-  "fecha": "2026-12-14T20:26:48",
-  "evaluado": "2026-12-15T08:23:25"
  },
  {
   "puesto": "Operario de Logística y Eventos",
@@ -2044,20 +2058,6 @@
   "evaluado": "2026-12-16T04:58:22"
  },
  {
-  "puesto": "Ayudante Panadero para central de producción de MÖOI",
-  "empresa": "MOOI",
-  "zona": "Villa Crespo, Capital Federal",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ayudante-panadero-para-central-de-produccion-de-mooi-en-villa-crespo-5BCF36CFF44ED6BD61373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 4,
-  "fecha": "2026-12-14T19:28:22",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
   "puesto": "Operario/a de Medios de Cultivo (Pilar)",
   "empresa": "Importante empresa del sector",
   "zona": "Pilar, Buenos Aires",
@@ -2070,48 +2070,6 @@
   "orden_area": 4,
   "fecha": "2026-12-14T17:12:36",
   "evaluado": "2026-12-27T18:04:19"
- },
- {
-  "puesto": "Encargado/a de Producción",
-  "empresa": null,
-  "zona": "San Fernando, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/encargado-a-de-produccion-1118698996.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 4,
-  "fecha": "2026-12-14T17:07:20",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
-  "puesto": "Operario de Producción y Depósito (Eventual) San Fernando",
-  "empresa": "ManpowerGroup",
-  "zona": "Retiro, Capital Federal",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-y-deposito-eventual-san-fernando-req202610137-en-retiro-74EC705851EAA75861373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 4,
-  "fecha": "2026-12-14T15:28:22",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
-  "puesto": "Supervisor/a de producción CABA",
-  "empresa": "ADECCO RECURSOS HUMANOS ARGENTINA SA",
-  "zona": "Capital Federal, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/supervisor-a-de-produccion-caba-adecco-recursos-humanos-argentina-sa-1118510823.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 4,
-  "fecha": "2026-12-14T11:13:24",
-  "evaluado": "2026-12-15T08:23:25"
  },
  {
   "puesto": "Content Strategist and Writer",
@@ -2478,34 +2436,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Community Manager",
-  "empresa": "Promarketing",
-  "zona": "Remoto",
-  "modalidad": "Remoto",
-  "portal": "Get on Board",
-  "link": "https://www.getonbrd.com/jobs/community-manager-promarketing-remote-f8fd",
-  "veredicto": "NO VA",
-  "prioridad": 2,
-  "zona_tipo": "Remoto",
-  "orden_area": 0,
-  "fecha": "2026-12-14T19:51:42",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
-  "puesto": "Performance Marketing Specialist – E-commerce (remoto)",
-  "empresa": "Assector SA",
-  "zona": "Capital Federal, Buenos Aires",
-  "modalidad": "Remoto",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/performance-marketing-specialist-e-commerce-remoto-assector-sa-2195244.html",
-  "veredicto": "NO VA",
-  "prioridad": 2,
-  "zona_tipo": "Remoto",
-  "orden_area": 0,
-  "fecha": "2026-12-14T14:22:45",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
   "puesto": "Content and SEO Writer, Cold Email and Deliverability",
   "empresa": "Outreach2day",
   "zona": "Remoto",
@@ -2532,6 +2462,34 @@
   "orden_area": 1,
   "fecha": "2026-12-21T00:00:00",
   "evaluado": "2026-12-27T18:04:19"
+ },
+ {
+  "puesto": "Analista Email Marketing SSR",
+  "empresa": "Empresa confidencial",
+  "zona": "Buenos Aires y alrededores",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/analista-email-marketing-ssr-at-empresa-confidencial-4505318091",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-29T00:00:00",
+  "evaluado": "2026-12-29T20:29:45"
+ },
+ {
+  "puesto": "Brand Content Creator",
+  "empresa": "BYD Argentina",
+  "zona": "Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/brand-content-creator-at-byd-argentina-4506245014",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-29T00:00:00",
+  "evaluado": "2026-12-29T20:29:45"
  },
  {
   "puesto": "Content Creator and Diseñador Digital",
@@ -3514,6 +3472,20 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
+  "puesto": "Email & SMS Marketing Specialist, Executive & Personal Assistant to the Founder",
+  "empresa": "AGS Youth Soccer Club",
+  "zona": "Córdoba, Córdoba, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/email-sms-marketing-specialist-executive-personal-assistant-to-the-founder-at-ags-youth-soccer-club-4506871593",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 1,
+  "fecha": "2026-12-28T00:00:00",
+  "evaluado": "2026-12-29T20:29:45"
+ },
+ {
   "puesto": "DISEÑADORA (PRODUCTO / ESTAMPAS) - RECONOCIDA MARCA DE MEDIAS.",
   "empresa": "CONSULTORA FASHION RH",
   "zona": "Buenos Aires y alrededores",
@@ -3570,34 +3542,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Operario de Producción – Pailero Rubro Farmacéutico",
-  "empresa": "GI Group",
-  "zona": "Avellaneda, Buenos Aires-GBA",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-pailero-rubro-farmaceutico-avellaneda-zona-sur-en-avellaneda-54DFCC264C14970F61373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 1,
-  "fecha": "2026-12-14T21:28:22",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
-  "puesto": "Operario de Producción – Pailero Rubro Farmacéutico",
-  "empresa": "GI GROUP Argentina",
-  "zona": "Avellaneda, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/operario-de-produccion-pailero-rubro-farmaceutico-gi-group-argentina-1118699095.html",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 1,
-  "fecha": "2026-12-14T17:39:47",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
   "puesto": "Cajero/a Repositor/a Eventual p/ Evento (La Tablada) GBA",
   "empresa": "ManpowerGroup",
   "zona": "La Tablada, Buenos Aires-GBA",
@@ -3612,34 +3556,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Técnico/a de Producción – Especialista en Armado de Bandejas",
-  "empresa": "Pullmen RRHH",
-  "zona": "Valentín Alsina, Buenos Aires-GBA",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-tecnicoa-de-produccion-especialista-en-armado-de-bandejas-zvalentin-alsina-en-valentin-alsina-EB3C02647D1836F461373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 1,
-  "fecha": "2026-12-14T15:28:22",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
-  "puesto": "Supervisor/a de Producción - Industria (Rosario)",
-  "empresa": "PILARES RRHH",
-  "zona": "Rosario, Santa Fe",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/supervisor-a-de-produccion-industria-rosario-pilares-rrhh-1118447210.html",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 1,
-  "fecha": "2026-12-14T13:35:51",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
   "puesto": "AI Marketing Specialist",
   "empresa": "LatamCent",
   "zona": "Argentina",
@@ -3652,6 +3568,20 @@
   "orden_area": 1,
   "fecha": "2026-12-14T00:00:00",
   "evaluado": "2026-12-27T18:04:19"
+ },
+ {
+  "puesto": "Communications Principal",
+  "empresa": "PedidosYa",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/communications-principal-at-pedidosya-4506239229",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 2,
+  "fecha": "2026-12-29T00:00:00",
+  "evaluado": "2026-12-29T20:29:45"
  },
  {
   "puesto": "Business and Technical Communications Analyst - EY GDS",
@@ -3696,62 +3626,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Analista Funcional QA",
-  "empresa": "Gatblac",
-  "zona": "Chile, Peru, Colombia",
-  "modalidad": "Híbrido",
-  "portal": "Get on Board",
-  "link": "https://www.getonbrd.com/jobs/analista-funcional-qa-gatblac-remote-67ce",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 2,
-  "fecha": "2026-12-14T20:33:10",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
-  "puesto": "Desarrollador/a Mobile (React Native) Android & iOS",
-  "empresa": "TCIT",
-  "zona": "Chile",
-  "modalidad": "Híbrido",
-  "portal": "Get on Board",
-  "link": "https://www.getonbrd.com/jobs/desarrollador-a-mobile-react-native-android-ios-tcit-remote",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 2,
-  "fecha": "2026-12-14T20:18:12",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
-  "puesto": "Analista de Producción Sr",
-  "empresa": "GIROLIMINI MANUELA MARIA",
-  "zona": "Ituzaingó, Buenos Aires-GBA",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-produccion-sr-en-ituzaingo-C4FE93F2230F498161373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 2,
-  "fecha": "2026-12-14T17:28:22",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
-  "puesto": "Analista de Producción Sr.",
-  "empresa": "Manuela Girolimini",
-  "zona": "Ituzaingó, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/analista-de-produccion-sr-manuela-girolimini-1118698367.html",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 2,
-  "fecha": "2026-12-14T13:15:51",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
   "puesto": "Responsable de Atención al Cliente y Experiencias, Lic. en Relaciones Públicas / Comunicación",
   "empresa": "In.Corporate",
   "zona": "Córdoba, Córdoba",
@@ -3778,6 +3652,20 @@
   "orden_area": 3,
   "fecha": "2026-12-20T14:09:48",
   "evaluado": "2026-12-27T18:04:19"
+ },
+ {
+  "puesto": "Operario para Sector Prensa Z/ Burzaco",
+  "empresa": "EstrategiaRRHH",
+  "zona": "Burzaco, Buenos Aires-GBA",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-para-sector-prensa-z-burzaco-en-burzaco-BACB0EB5884C27E561373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 4,
+  "fecha": "2026-12-29T14:36:44",
+  "evaluado": "2026-12-29T20:29:45"
  },
  {
   "puesto": "Responsable de eventos",
@@ -3932,89 +3820,5 @@
   "orden_area": 4,
   "fecha": "2026-12-15T14:03:34",
   "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "Supervisor/a de Producción",
-  "empresa": "LARDONE QUINODOZ SANTIAGO",
-  "zona": "Córdoba, Córdoba",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-supervisora-de-produccion-lean-manufacturing-y-mejora-continua-en-cordoba-F699D70EA02C557F61373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-12-14T21:28:22",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
-  "puesto": "Operario de Producción Eventual (General Rodriguez)",
-  "empresa": "ManpowerGroup",
-  "zona": "Gral. Rodríguez, Buenos Aires",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-eventual-general-rodriguez-en-gral-rodriguez-CEB2FD405ACA59D961373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-12-14T20:28:22",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
-  "puesto": "operario/a de producción",
-  "empresa": "Master Embragues",
-  "zona": "Rosario, Santa Fe",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operarioa-de-produccion-reparacion-de-placas-y-discos-de-embrague-en-rosario-852B62DE96F9EC4161373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-12-14T17:28:22",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
-  "puesto": "Operario de Producción Eventual req10489",
-  "empresa": "ManpowerGroup",
-  "zona": "Cipolletti, Río Negro",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-eventual-req10489-en-cipolletti-788869BAB24F361461373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-12-14T16:28:22",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
-  "puesto": "Operario de producción, General Rodriguez",
-  "empresa": "Consultores de Empresas",
-  "zona": "Gral. Rodríguez, Buenos Aires",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-general-rodriguez-en-gral-rodriguez-1F3D99D4EB57C4C161373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-12-14T13:28:22",
-  "evaluado": "2026-12-15T08:23:25"
- },
- {
-  "puesto": "Supervisor/a de producción rubro metalúrgico. Zona Sarandí",
-  "empresa": "Grupo Gestión",
-  "zona": "Sarandí, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/supervisor-a-de-produccion-rubro-metalurgico-zona-sarandi-grupo-gestion-1118698066.html",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-12-14T11:14:54",
-  "evaluado": "2026-12-15T08:23:25"
  }
 ]
