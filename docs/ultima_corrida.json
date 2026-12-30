@@ -1,5 +1,5 @@
 {
- "inicio": "2026-12-29T17:29:45-03:00",
+ "inicio": "2026-12-30T16:56:04-03:00",
  "ventana_horas": 72,
  "terminos": [
   "marketing digital",
@@ -21,22 +21,22 @@
  "portales": {
   "computrabajo": {
    "estado": "ok",
-   "encontrados": 162,
+   "encontrados": 170,
    "errores": []
   },
   "bumeran": {
    "estado": "ok",
-   "encontrados": 10,
+   "encontrados": 14,
    "errores": []
   },
   "zonajobs": {
    "estado": "ok",
-   "encontrados": 10,
+   "encontrados": 14,
    "errores": []
   },
   "linkedin": {
    "estado": "ok",
-   "encontrados": 75,
+   "encontrados": 77,
    "errores": []
   },
   "getonbrd": {
@@ -46,28 +46,27 @@
   },
   "weremoto": {
    "estado": "ok",
-   "encontrados": 1,
+   "encontrados": 2,
    "errores": []
   }
  },
  "ia": {
-  "candidatos": 14,
-  "revisados": 11,
+  "candidatos": 11,
+  "revisados": 10,
   "va": 8,
-  "no_va": 3,
-  "sin_revision": 3,
-  "limites_429": 7,
-  "tokens_entrada": 19224,
-  "tokens_salida": 9649,
+  "no_va": 2,
+  "sin_revision": 1,
+  "limites_429": 2,
+  "tokens_entrada": 17211,
+  "tokens_salida": 9611,
   "costo_usd": 0,
   "por_modelo": {
-   "gemini-3.8-flash": 7,
-   "gemini-3.6-flash": 4
+   "gemini-3.8-flash": 4,
+   "gemini-3.6-flash": 6
   },
   "errores": [
-   "gemini-3.8-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
    "gemini-3.8-flash: error 504 DEADLINE_EXCEEDED: Deadline expired before operation could complete.",
-   "gemini-3.8-flash: 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+   "gemini-3.8-flash: 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   ],
   "cambios_de_modelo": [
    "gemini-3.8-flash -> gemini-3.6-flash"
@@ -75,26 +74,26 @@
   "modelo": "gemini-3.8-flash",
   "modelo_lite": "gemini-3.5-flash-lite"
  },
- "evaluados": 16,
- "van": 11,
- "no_van": 5,
+ "evaluados": 19,
+ "van": 9,
+ "no_van": 10,
  "planilla": {
   "estado": "ok",
-  "filas_agregadas": 16
+  "filas_agregadas": 19
  },
- "fin": "2026-12-29T20:47:23+00:00",
+ "fin": "2026-12-30T20:07:13+00:00",
  "vigencia": {
   "cerrados": 1,
-  "abiertos": 37,
-  "sin_dato": 45,
+  "abiertos": 27,
+  "sin_dato": 62,
   "planilla": {
    "ok": true,
    "actualizadas": 1,
    "estados_cambiados": 1
   }
  },
- "detalle_web": "ok (273 avisos, con conexión a la planilla)",
- "textos_web": "ok (90 avisos)",
+ "detalle_web": "ok (262 avisos, con conexión a la planilla)",
+ "textos_web": "ok (89 avisos)",
  "textos_rellenados": {
   "faltaban": 0,
   "completados": 0,

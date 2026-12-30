@@ -1,5 +1,33 @@
 [
  {
+  "puesto": "Analista Jr de Marketing",
+  "empresa": "Importante empresa del sector",
+  "zona": "Villa del Parque, Capital Federal",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-analista-jr-de-marketing-part-time-en-villa-del-parque-B922299A77D71EFB61373E686DCF3405",
+  "veredicto": "VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 0,
+  "fecha": "2026-12-30T17:59:55",
+  "evaluado": "2026-12-30T19:56:04"
+ },
+ {
+  "puesto": "Analista Sr. de Marketing",
+  "empresa": null,
+  "zona": "Vicente López, Buenos Aires",
+  "modalidad": "Híbrido",
+  "portal": "Bumeran",
+  "link": "https://www.bumeran.com.ar/empleos/analista-sr-de-marketing-2196053.html",
+  "veredicto": "VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 0,
+  "fecha": "2026-12-30T13:54:45",
+  "evaluado": "2026-12-30T19:56:04"
+ },
+ {
   "puesto": "Líder de Comunicación",
   "empresa": "Importante empresa del sector",
   "zona": "Belgrano, Capital Federal",
@@ -84,48 +112,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Marketing y Contenidos",
-  "empresa": "MMEDD",
-  "zona": "Capital Federal, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/marketing-y-contenidos-mmedd-2195326.html",
-  "veredicto": "VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 0,
-  "fecha": "2026-12-15T17:19:37",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "Marketing y Contenidos",
-  "empresa": "MMEDD SRL",
-  "zona": "Capital Federal, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/marketing-y-contenidos-mmedd-srl-1118700057.html",
-  "veredicto": "VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 0,
-  "fecha": "2026-12-15T17:08:21",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "analista de marketing",
-  "empresa": "MMEDD S.R.L",
-  "zona": "Caballito, Capital Federal",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-marketing-contenidos-y-redes-en-caballito-36B9103ED6AD690161373E686DCF3405",
-  "veredicto": "VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 0,
-  "fecha": "2026-12-15T16:58:26",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
   "puesto": "Responsable de Marketing y Marca",
   "empresa": "SLC",
   "zona": "Capital Federal, Buenos Aires",
@@ -138,34 +124,6 @@
   "orden_area": 0,
   "fecha": "2026-12-15T11:05:03",
   "evaluado": "2026-12-27T18:04:19"
- },
- {
-  "puesto": "Responsable de Marketing y Marca",
-  "empresa": "SLC ",
-  "zona": "Capital Federal, Buenos Aires",
-  "modalidad": "Híbrido",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/responsable-de-marketing-y-marca-slc-1118699752.html",
-  "veredicto": "VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 0,
-  "fecha": "2026-12-15T11:05:01",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "Búsqueda Asistente de Marketing – APM",
-  "empresa": "ALFAPARF GROUP",
-  "zona": "Garin, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/busqueda-asistente-de-marketing-apm-alfaparf-group-2195287.html",
-  "veredicto": "VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 0,
-  "fecha": "2026-12-15T08:26:07",
-  "evaluado": "2026-12-16T04:58:22"
  },
  {
   "puesto": "Analista Funcional SR (IT) Fintech y Medios de Pago  Adquirencia",
@@ -196,20 +154,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Asistente de Gerencia",
-  "empresa": "Importante empresa del sector",
-  "zona": "San Nicolás, Capital Federal",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-asistente-de-gerencia-en-san-nicolas-036CEA1ADC07D90261373E686DCF3405",
-  "veredicto": "VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 1,
-  "fecha": "2026-12-15T14:01:48",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
   "puesto": "Analista de Marketing",
   "empresa": "Capital Humano",
   "zona": "Capital Federal, Buenos Aires",
@@ -238,18 +182,18 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Analista de Marketing de Producto",
-  "empresa": "de Elizalde - Desarrollo del Talento",
-  "zona": "Benavídez, Buenos Aires",
+  "puesto": "Administrativo/a de Marketing",
+  "empresa": "Importante empresa del sector",
+  "zona": "Villa Urquiza, Capital Federal",
   "modalidad": "Híbrido",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/analista-de-marketing-de-producto-de-elizalde-desarrollo-del-talento-1118698894.html",
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-administrativoa-de-marketing-en-villa-urquiza-CFDF9BDA386AE48161373E686DCF3405",
   "veredicto": "VA",
   "prioridad": 1,
   "zona_tipo": "CABA / zona norte",
-  "orden_area": 2,
-  "fecha": "2026-12-14T16:29:07",
-  "evaluado": "2026-12-16T04:58:22"
+  "orden_area": 3,
+  "fecha": "2026-12-30T15:21:55",
+  "evaluado": "2026-12-30T19:56:04"
  },
  {
   "puesto": "Redactor publicitario creativo",
@@ -350,6 +294,48 @@
   "evaluado": "2026-12-29T20:29:45"
  },
  {
+  "puesto": "Technical Marketing Analyst",
+  "empresa": "Scale Up Recruiting Partners",
+  "zona": "Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/technical-marketing-analyst-at-scale-up-recruiting-partners-4506213906",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-30T00:00:00",
+  "evaluado": "2026-12-30T19:56:04"
+ },
+ {
+  "puesto": "Responsable de Planificación de Contenidos para RRSS",
+  "empresa": "Spazios",
+  "zona": "Caseros, Buenos Aires Province, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/responsable-de-planificaci%C3%B3n-de-contenidos-para-rrss-at-spazios-4507320743",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-30T00:00:00",
+  "evaluado": "2026-12-30T19:56:04"
+ },
+ {
+  "puesto": "Content creator | $6/hr Remote",
+  "empresa": "Crossing Hurdles",
+  "zona": "Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/content-creator-%246-hr-remote-at-crossing-hurdles-4506522638",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-30T00:00:00",
+  "evaluado": "2026-12-30T19:56:04"
+ },
+ {
   "puesto": "Responsable de Planificación de Contenidos para RRSS",
   "empresa": "Desarrolladora inmobiliaria Spazios",
   "zona": "Caseros, Buenos Aires-GBA",
@@ -376,6 +362,20 @@
   "orden_area": 0,
   "fecha": "2026-12-29T00:33:27",
   "evaluado": "2026-12-29T20:29:45"
+ },
+ {
+  "puesto": "Digital Marketing Specialist",
+  "empresa": "Assurant",
+  "zona": "Argentina",
+  "modalidad": "Híbrido",
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/digital-marketing-specialist-at-assurant-4507081894",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-29T00:00:00",
+  "evaluado": "2026-12-30T19:56:04"
  },
  {
   "puesto": "Content Strategist",
@@ -432,6 +432,20 @@
   "orden_area": 0,
   "fecha": "2026-12-29T00:00:00",
   "evaluado": "2026-12-29T20:29:45"
+ },
+ {
+  "puesto": "Responsable de Marketing",
+  "empresa": "Adecco Argentina S.A.",
+  "zona": "Mar del Plata, Buenos Aires",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-responsable-de-marketing-mar-del-plata-en-mar-del-plata-9DB9D3F66CBA355961373E686DCF3405",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-28T18:22:41",
+  "evaluado": "2026-12-30T19:56:04"
  },
  {
   "puesto": "Responsable de Comunicaciones",
@@ -938,20 +952,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Ejecutivo/a de Cuentas Corporativas",
-  "empresa": "Cecilia Menta",
-  "zona": "Córdoba, Córdoba",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ejecutivoa-de-cuentas-corporativas-segmento-eventos-corporativos-y-sociales-en-cordoba-9940EBF6A8ABE2D361373E686DCF3405",
-  "veredicto": "VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 0,
-  "fecha": "2026-12-15T18:02:30",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
   "puesto": "Responsable de Marketing",
   "empresa": "Importante empresa del sector financiero",
   "zona": "San Miguel de Tucumán, Tucumán",
@@ -964,20 +964,6 @@
   "orden_area": 0,
   "fecha": "2026-12-15T17:07:14",
   "evaluado": "2026-12-27T18:04:19"
- },
- {
-  "puesto": "Creador/a de Contenido Multimedia Jr. (B2B / Industrial)",
-  "empresa": "Suessa",
-  "zona": "Berazategui, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/creador-a-de-contenido-multimedia-jr-b2b-industrial-suessa-1118699729.html",
-  "veredicto": "VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 0,
-  "fecha": "2026-12-15T10:53:43",
-  "evaluado": "2026-12-16T04:58:22"
  },
  {
   "puesto": "Performance Marketing Manager",
@@ -1106,6 +1092,20 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
+  "puesto": "Analista Trade MKT Jr",
+  "empresa": "Cristobal Colon S.R.L.",
+  "zona": "Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/analista-trade-mkt-jr-at-cristobal-colon-s-r-l-4506527994",
+  "veredicto": "VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 2,
+  "fecha": "2026-12-30T00:00:00",
+  "evaluado": "2026-12-30T19:56:04"
+ },
+ {
   "puesto": "ANALISTA DE COMUNICACIONES Y EVENTOS SSR",
   "empresa": "Aeropuertos Argentina",
   "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
@@ -1232,20 +1232,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "CREATIVA/O PARA PRODUCTORA DE EVENTOS",
-  "empresa": "Travel Services",
-  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
-  "modalidad": null,
-  "portal": "LinkedIn",
-  "link": "https://ar.linkedin.com/jobs/view/creativa-o-para-productora-de-eventos-at-travel-services-4502043437",
-  "veredicto": "VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-12-17T00:00:00",
-  "evaluado": "2026-12-27T18:04:19"
- },
- {
   "puesto": "PROJECT LEADER (EVENTOS)",
   "empresa": "Travel Services",
   "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
@@ -1258,6 +1244,48 @@
   "orden_area": 4,
   "fecha": "2026-12-16T00:00:00",
   "evaluado": "2026-12-27T18:04:19"
+ },
+ {
+  "puesto": "Operario de Telecomunicaciones",
+  "empresa": "Importante empresa del sector",
+  "zona": "Saavedra, Capital Federal",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-telecomunicaciones-presencial-en-saavedra-26D7E57C435CA45361373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 0,
+  "fecha": "2026-12-30T16:25:12",
+  "evaluado": "2026-12-30T19:56:04"
+ },
+ {
+  "puesto": "Buenos Aires, ARG - Store Manager, para marca premium en retail",
+  "empresa": "Marco Marketing",
+  "zona": "Capital Federal, Buenos Aires",
+  "modalidad": "Híbrido",
+  "portal": "Bumeran",
+  "link": "https://www.bumeran.com.ar/empleos/buenos-aires-arg-store-manager-para-marca-premium-en-retail-marco-marketing-2196035.html",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 0,
+  "fecha": "2026-12-30T11:26:15",
+  "evaluado": "2026-12-30T19:56:04"
+ },
+ {
+  "puesto": "Gerente de Marketing",
+  "empresa": "Bitali",
+  "zona": "El Talar, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/gerente-de-marketing-at-bitali-4505393445",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 0,
+  "fecha": "2026-12-30T00:00:00",
+  "evaluado": "2026-12-30T19:56:04"
  },
  {
   "puesto": "Analista de Marketing",
@@ -1582,48 +1610,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Analista de Marketing",
-  "empresa": "Flecha Bus",
-  "zona": "Barracas, Capital Federal",
-  "modalidad": "Híbrido",
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-marketing-eventos-corporativos-y-negocioscomunicacion-b2b-en-barracas-5E9E84A68E2A457B61373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 0,
-  "fecha": "2026-12-15T13:58:26",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "Creador/a de contenido para redes · Centro de medicina estética",
-  "empresa": "ESTETICA MARTINEZ",
-  "zona": "Martínez, Buenos Aires",
-  "modalidad": "Híbrido",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/creador-a-de-contenido-para-redes-centro-de-medicina-estetica-estetica-martinez-2195310.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 0,
-  "fecha": "2026-12-15T11:32:08",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "Responsable de Marketing y Paid Media (Generación de Leads)",
-  "empresa": "MB & Asociados",
-  "zona": "Capital Federal, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/responsable-de-marketing-y-paid-media-generacion-de-leads-mb-asociados-1118699611.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 0,
-  "fecha": "2026-12-15T08:34:00",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
   "puesto": "Jefa/e de marca senior",
   "empresa": "Carrefour Argentina",
   "zona": "Martínez, Provincia de Buenos Aires, Argentina",
@@ -1722,48 +1708,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "JEFE/A DE PRODUCCION (Industria Alimenticia) CABA.",
-  "empresa": "Mauro & Hulten",
-  "zona": "Capital Federal, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/jefe-a-de-produccion-industria-alimenticia-caba-mauro-hulten-1118700476.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 1,
-  "fecha": "2026-12-15T16:33:09",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "REPOSITOR EXTERNO CANAL FARMACIAS CABA CON MOTO",
-  "empresa": "Marketing Trade Services S.A.",
-  "zona": "Capital Federal, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/repositor-externo-canal-farmacias-caba-con-moto-marketing-trade-services-s-a-1118700067.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 1,
-  "fecha": "2026-12-15T13:21:52",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "OPERARIO PRODUCCION PARA EMPRESA ALIMENTICIA UBICADA EN GARIN Y MASCHWITZ",
-  "empresa": "CELIENERGY",
-  "zona": "Garin, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/operario-produccion-para-empresa-alimenticia-ubicada-en-garin-y-maschwitz-celienergy-1118447967.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 1,
-  "fecha": "2026-12-15T10:03:21",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
   "puesto": "Promotora para Evento",
   "empresa": "EstrategiaRRHH",
   "zona": "Caballito, Capital Federal",
@@ -1776,6 +1720,34 @@
   "orden_area": 1,
   "fecha": "2026-12-14T17:10:52",
   "evaluado": "2026-12-27T18:04:19"
+ },
+ {
+  "puesto": "Analista de Marketing comercial",
+  "empresa": "Importante empresa del sector",
+  "zona": "Villa Ortúzar, Capital Federal",
+  "modalidad": null,
+  "portal": "Computrabajo",
+  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-marketing-comercial-en-villa-ortuzar-3B71D39A3AD3F49961373E686DCF3405",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 2,
+  "fecha": "2026-12-30T14:22:41",
+  "evaluado": "2026-12-30T19:56:04"
+ },
+ {
+  "puesto": "Buenos Aires, ARG - Analista BI, gran marca de consumo masivo",
+  "empresa": "Marco Marketing",
+  "zona": "Capital Federal, Buenos Aires",
+  "modalidad": "Híbrido",
+  "portal": "Bumeran",
+  "link": "https://www.bumeran.com.ar/empleos/buenos-aires-arg-analista-bi-gran-marca-de-consumo-masivo-marco-marketing-2196017.html",
+  "veredicto": "NO VA",
+  "prioridad": 1,
+  "zona_tipo": "CABA / zona norte",
+  "orden_area": 2,
+  "fecha": "2026-12-29T23:35:32",
+  "evaluado": "2026-12-30T19:56:04"
  },
  {
   "puesto": "Analista de Trade Marketing",
@@ -1806,20 +1778,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Gerente de Operaciones",
-  "empresa": "Niño Gordo",
-  "zona": "Palermo, Capital Federal",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-gerente-de-operaciones-grupo-gastronomico-thamesis-en-palermo-092E0DFD9B198E1061373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 2,
-  "fecha": "2026-12-15T21:02:25",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
   "puesto": "Analista Senior de CRM, Retención y Marketing Automation",
   "empresa": "Farmaplus",
   "zona": "San Nicolás, Capital Federal",
@@ -1832,48 +1790,6 @@
   "orden_area": 2,
   "fecha": "2026-12-15T17:07:14",
   "evaluado": "2026-12-27T18:04:19"
- },
- {
-  "puesto": "Analista de Planeamiento de Producción | Pilar",
-  "empresa": "ADECCO RECURSOS HUMANOS ARGENTINA SA",
-  "zona": "Pilar, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/analista-de-planeamiento-de-produccion-pilar-adecco-recursos-humanos-argentina-sa-1118511716.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 2,
-  "fecha": "2026-12-15T11:08:46",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "Analista de Inteligencia de Datos Senior",
-  "empresa": "de Elizalde - Desarrollo del Talento",
-  "zona": "Benavídez, Buenos Aires",
-  "modalidad": "Híbrido",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/analista-de-inteligencia-de-datos-senior-de-elizalde-desarrollo-del-talento-1118699740.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 2,
-  "fecha": "2026-12-15T10:59:26",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "Operador Telefónico - Atención al Cliente",
-  "empresa": "Mec  Marketing",
-  "zona": "Munro, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/operador-telefonico-atencion-al-cliente-mec-marketing-2195311.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 3,
-  "fecha": "2026-12-15T11:34:09",
-  "evaluado": "2026-12-16T04:58:22"
  },
  {
   "puesto": "Operario de Logística y Eventos",
@@ -2016,48 +1932,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Operario de producción (masculinos) Zona Garín",
-  "empresa": "EPG INDUSTRIES",
-  "zona": "Garin, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/operario-de-produccion-masculinos-zona-garin-epg-industries-1118102601.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 4,
-  "fecha": "2026-12-15T14:51:03",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "Operador de balancines y prensas",
-  "empresa": "ARRIVE RRHH",
-  "zona": "San Martin, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/operador-de-balancines-y-prensas-arrive-rrhh-1118699821.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 4,
-  "fecha": "2026-12-15T11:33:36",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "Supervisor de Producción de Laboratorio",
-  "empresa": "Baliarda S.A.",
-  "zona": "Capital Federal, Buenos Aires",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/supervisor-de-produccion-de-laboratorio-baliarda-s-a-1118699714.html",
-  "veredicto": "NO VA",
-  "prioridad": 1,
-  "zona_tipo": "CABA / zona norte",
-  "orden_area": 4,
-  "fecha": "2026-12-15T10:46:39",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
   "puesto": "Operario/a de Medios de Cultivo (Pilar)",
   "empresa": "Importante empresa del sector",
   "zona": "Pilar, Buenos Aires",
@@ -2070,6 +1944,34 @@
   "orden_area": 4,
   "fecha": "2026-12-14T17:12:36",
   "evaluado": "2026-12-27T18:04:19"
+ },
+ {
+  "puesto": "Lifecycle Marketing Account Director",
+  "empresa": "Power",
+  "zona": "Remoto",
+  "modalidad": "Remoto",
+  "portal": "WeRemoto",
+  "link": "https://www.weremoto.com/job-posts/id-lifecycle-marketing-account-director-power",
+  "veredicto": "NO VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 0,
+  "fecha": "2026-12-30T16:22:36",
+  "evaluado": "2026-12-30T19:56:04"
+ },
+ {
+  "puesto": "Creador/a de contenido UGC para TikTok e Instagram",
+  "empresa": null,
+  "zona": "Capital Federal, Buenos Aires",
+  "modalidad": "Remoto",
+  "portal": "Bumeran",
+  "link": "https://www.bumeran.com.ar/empleos/creador-a-de-contenido-ugc-para-tiktok-e-instagram-2196034.html",
+  "veredicto": "NO VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 0,
+  "fecha": "2026-12-30T10:42:36",
+  "evaluado": "2026-12-30T19:56:04"
  },
  {
   "puesto": "Content Strategist and Writer",
@@ -2394,20 +2296,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Community & Social Media Strategist | 100% Remoto",
-  "empresa": "Empresa confidencial",
-  "zona": "🇨🇱 Chile",
-  "modalidad": "Remoto",
-  "portal": "WeRemoto",
-  "link": "https://www.weremoto.com/job-posts/id-community-social-media-strategist-100-remoto-empresa-confidencial",
-  "veredicto": "NO VA",
-  "prioridad": 2,
-  "zona_tipo": "Remoto",
-  "orden_area": 0,
-  "fecha": null,
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
   "puesto": "EY - Web and Content Specialist Senior",
   "empresa": "EY",
   "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
@@ -2462,6 +2350,48 @@
   "orden_area": 1,
   "fecha": "2026-12-21T00:00:00",
   "evaluado": "2026-12-27T18:04:19"
+ },
+ {
+  "puesto": "Gestor Estrategia Marca",
+  "empresa": "YPF",
+  "zona": "Buenos Aires Province, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/gestor-estrategia-marca-at-ypf-4505372605",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-30T00:00:00",
+  "evaluado": "2026-12-30T19:56:04"
+ },
+ {
+  "puesto": "Especialista Yacimiento Digital (Ignition - Neuquén)",
+  "empresa": "AESA (A-Evangelista SA)",
+  "zona": "Neuquén, Neuquén Province, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/especialista-yacimiento-digital-ignition-neuqu%C3%A9n-at-aesa-a-evangelista-sa-4505386127",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-30T00:00:00",
+  "evaluado": "2026-12-30T19:56:04"
+ },
+ {
+  "puesto": "Responsable de Marketing",
+  "empresa": "TC ",
+  "zona": "Venado Tuerto, Santa Fe",
+  "modalidad": "Presencial",
+  "portal": "Bumeran",
+  "link": "https://www.bumeran.com.ar/empleos/responsable-de-marketing-tc-1118714071.html",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-29T16:08:05",
+  "evaluado": "2026-12-30T19:56:04"
  },
  {
   "puesto": "Analista Email Marketing SSR",
@@ -3402,20 +3332,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Supervisor/a de Ciberseguridad",
-  "empresa": "Secco",
-  "zona": "Rosario, Santa Fe",
-  "modalidad": "Híbrido",
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-supervisora-de-ciberseguridad-rosario-en-rosario-5C59A6F22F60C61461373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 0,
-  "fecha": "2026-12-15T14:02:30",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
   "puesto": "Analista de marketing",
   "empresa": "Empresa confidencial",
   "zona": "Buenos Aires y alrededores",
@@ -3512,20 +3428,6 @@
   "orden_area": 1,
   "fecha": "2026-12-19T20:09:48",
   "evaluado": "2026-12-27T18:04:19"
- },
- {
-  "puesto": "Operario de Producción, importante industria en Córdoba / Eventual",
-  "empresa": "ManpowerGroup",
-  "zona": "Córdoba, Córdoba",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-importante-industria-en-cordoba-eventual-en-cordoba-191149CD42C9FF6961373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 1,
-  "fecha": "2026-12-15T19:03:34",
-  "evaluado": "2026-12-16T04:58:22"
  },
  {
   "puesto": "Ejecutivo Comercial para medios de pagos",
@@ -3752,20 +3654,6 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
-  "puesto": "Operarios/as de Producción – Villa Mercedes, San Luis",
-  "empresa": "Grupo Gestión",
-  "zona": "Villa Mercedes, San Luis",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operariosas-de-produccion-villa-mercedes-san-luis-en-villa-mercedes-329DCA5AB0A97AA761373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-12-16T02:03:34",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
   "puesto": "Operarios/as de limpieza para eventos (por convocatoria)",
   "empresa": "Consultores de Empresas",
   "zona": "Avellaneda, Buenos Aires-GBA",
@@ -3778,47 +3666,5 @@
   "orden_area": 4,
   "fecha": "2026-12-15T17:10:52",
   "evaluado": "2026-12-27T18:04:19"
- },
- {
-  "puesto": "Operario de produccion",
-  "empresa": "PANIFICACION DE LA VILLA S.R.L.",
-  "zona": "Calamuchita, Córdoba",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-operario-de-produccion-en-calamuchita-773D2005DB7D0BBD61373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-12-15T17:03:34",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "Operario de Producción",
-  "empresa": "ARO PLASTYC SAS",
-  "zona": "Córdoba, Córdoba",
-  "modalidad": "Presencial",
-  "portal": "Bumeran",
-  "link": "https://www.bumeran.com.ar/empleos/operario-de-produccion-aro-plastyc-sas-2195337.html",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-12-15T14:44:33",
-  "evaluado": "2026-12-16T04:58:22"
- },
- {
-  "puesto": "Jefe de Produccion y Logistica",
-  "empresa": "Serial de la Torre",
-  "zona": "Cipolletti, Río Negro",
-  "modalidad": null,
-  "portal": "Computrabajo",
-  "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-jefe-de-produccion-y-logistica-parque-industrial-cipolletti-pic-en-cipolletti-A1EA01024AF44DF361373E686DCF3405",
-  "veredicto": "NO VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 4,
-  "fecha": "2026-12-15T14:03:34",
-  "evaluado": "2026-12-16T04:58:22"
  }
 ]
