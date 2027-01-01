@@ -1,0 +1,36 @@
+{
+ "persona": "yo",
+ "portal": "getonbrd",
+ "fecha": "2027-01-01",
+ "inicio": "2027-01-01T15:58:31-03:00",
+ "estado": "ok",
+ "lectura": "directa",
+ "encontrados": 3,
+ "fuera_de_tema": 2,
+ "ya_mandados": 0,
+ "viejos": 0,
+ "link_vencido_o_404": 0,
+ "link_sin_verificar": 0,
+ "errores": [],
+ "entregados": 1,
+ "fin": "2027-01-01T15:58:35-03:00",
+ "avisos": [
+  {
+   "portal": "getonbrd",
+   "portal_id": "senior-performance-marketing-analyst-paid-ads-ml-real-men-apparel-company-llc-remote",
+   "titulo": "Senior Performance Marketing Analyst (Paid Ads + ML)",
+   "empresa": "Real Men Apparel Company LLC",
+   "ubicacion": "Remoto",
+   "modalidad": "remoto",
+   "salario": null,
+   "fecha_publicacion": "2026-12-31T23:46:19",
+   "url": "https://www.getonbrd.com/jobs/senior-performance-marketing-analyst-paid-ads-ml-real-men-apparel-company-llc-remote",
+   "descripcion": "Responsabilidades:\nMeta performance at scale. Plan, launch and manage thousands of ads across multiple ad accounts, each built around specific customer profiles. Use a deep understanding of how Meta and its ad auctions work to grow profitable sales, measured by contribution margin.\nAutomation. Help automate the repetitive work of launching, managing, monitoring and analyzing ads, so we can scale without adding busywork.\nData analysis and experiments. Understand and synthesize large amounts of ad data, run rigorous experiments, and separate real signal from noise.\nCreative feedback loop. Turn what the ads tell us into clear direction for our content creation team, covering hooks, messages, formats and customer angles, so they produce higher-performing content.\nLanding pages and conversion. Work closely on developing and managing landing pages, and test changes to improve how well Meta traffic converts on our Shopify site.\nOur machine learning ads system. Use our internal system every day and help shape it. Evaluate what its machine learning and reinforcement learning models recommend, and work with the people building it to make it better.\nRequisitos:\nThe three things that matter most to us are:\nMeta ads experience. Hands-on management of Meta campaigns, ideally for ecommerce brands managing $20,000 USD or more per month, with a strong grasp of delivery, bidding and auctions.\nQuantitative background (highly desired). Strong analysis, statistics and modeling skills. A master's or PhD in math, computer science, physics, engineering, statistics or a similar field is a plus.\nCreative strategy experience. Turning customer insights and performance data into ad concepts, briefs and tests that improve results.\nThese strengths can make up for one another. If you have deep Meta experience and less of a quantitative background, our quantitative AI team will support you. If you are highly quantitative with less Meta experience, we are excited to train you and build a long-term career together. If creative strategy is your standout strength, that counts too. The ideal person brings a mix of all three. We know that combination is rare, so we are just as happy to meet people who are outstanding in one or two of these areas.\nPaid ads experience on other platforms, such as Google, TikTok, Mercado Libre Ads or Amazon Ads, also counts as relevant experience. Experience with Shopify, landing page conversion and automation is a plus. Strong written and spoken English is required. You will work directly with our US team every day, so clear, effective communication in English is a must.\nReal Men Apparel Company (RMAC) is a founder-led, size-inclusive men's underwear brand based in Wichita, Kansas. We sell mainly on Amazon, TikTok Shop and Shopify, and we are building a proprietary ads management system using advanced machine learning and reinforcement learning.\nWe are looking for someone exceptional to become the primary user of this system. You will manage thousands of ads at a time across multiple ad accounts, each targeting specific customer profiles, and own performance on a substantial Meta budget that we plan to scale significantly. You will report directly to Jared Mortensen, our founder and CEO, and work closely with our Meta lead, our ads team and our quantitative AI team.\nThis is a senior individual contributor role for someone who still loves getting into the data and running campaigns hands-on.",
+   "capturado": "2027-01-01T18:58:34",
+   "responsabilidades": "Meta performance at scale. Plan, launch and manage thousands of ads across multiple ad accounts, each built around specific customer profiles. Use a deep understanding of how Meta and its ad auctions work to grow profitable sales, measured by contribution margin.\nAutomation. Help automate the repetitive work of launching, managing, monitoring and analyzing ads, so we can scale without adding busywork.\nData analysis and experiments. Understand and synthesize large amounts of ad data, run rigorous experiments, and separate real signal from noise.\nCreative feedback loop. Turn what the ads tell us into clear direction for our content creation team, covering hooks, messages, formats and customer angles, so they produce higher-performing content.\nLanding pages and conversion. Work closely on developing and managing landing pages, and test changes to improve how well Meta traffic converts on our Shopify site.\nOur machine learning ads system. Use our internal system every day and help shape it. Evaluate what its machine learning and reinforcement learning models recommend, and work with the people building it to make it better.",
+   "requisitos": "The three things that matter most to us are:\nMeta ads experience. Hands-on management of Meta campaigns, ideally for ecommerce brands managing $20,000 USD or more per month, with a strong grasp of delivery, bidding and auctions.\nQuantitative background (highly desired). Strong analysis, statistics and modeling skills. A master's or PhD in math, computer science, physics, engineering, statistics or a similar field is a plus.\nCreative strategy experience. Turning customer insights and performance data into ad concepts, briefs and tests that improve results.\nThese strengths can make up for one another. If you have deep Meta experience and less of a quantitative background, our quantitative AI team will support you. If you are highly quantitative with less Meta experience, we are excited to train you and build a long-term career together. If creative strategy is your standout strength, that counts too. The ideal person brings a mix of all three. We know that combination is rare, so we are just as happy to meet people who are outstanding in one or two of these areas.\nPaid ads experience on other platforms, such as Google, TikTok, Mercado Libre Ads or Amazon Ads, also counts as relevant experience. Experience with Shopify, landing page conversion and automation is a plus. Strong written and spoken English is required. You will work directly with our US team every day, so clear, effective communication in English is a must.",
+   "vigente": true,
+   "id": "getonbrd:senior-performance-marketing-analyst-paid-ads-ml-real-men-apparel-company-llc-remote"
+  }
+ ]
+}
