@@ -1,0 +1,18 @@
+{
+ "persona": "yo",
+ "portal": "zonajobs",
+ "fecha": "2027-01-01",
+ "inicio": "2027-01-01T15:54:12-03:00",
+ "estado": "ok",
+ "lectura": "directa",
+ "encontrados": 15,
+ "fuera_de_tema": 0,
+ "ya_mandados": 14,
+ "viejos": 0,
+ "link_vencido_o_404": 0,
+ "link_sin_verificar": 0,
+ "errores": [],
+ "entregados": 0,
+ "fin": "2027-01-01T15:54:16-03:00",
+ "avisos": []
+}
