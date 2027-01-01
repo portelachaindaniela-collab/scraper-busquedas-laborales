@@ -1,0 +1,18 @@
+{
+ "persona": "yo",
+ "portal": "computrabajo",
+ "fecha": "2027-01-01",
+ "inicio": "2027-01-01T15:45:34-03:00",
+ "estado": "ok",
+ "lectura": "directa",
+ "encontrados": 180,
+ "fuera_de_tema": 62,
+ "ya_mandados": 92,
+ "viejos": 22,
+ "link_vencido_o_404": 0,
+ "link_sin_verificar": 0,
+ "errores": [],
+ "entregados": 0,
+ "fin": "2027-01-01T15:52:33-03:00",
+ "avisos": []
+}
