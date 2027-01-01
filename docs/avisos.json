@@ -266,6 +266,20 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
+  "puesto": "Senior Performance Marketing Analyst (Paid Ads + ML)",
+  "empresa": "Real Men Apparel Company LLC",
+  "zona": "Remoto",
+  "modalidad": "Remoto",
+  "portal": "Get on Board",
+  "link": "https://www.getonbrd.com/jobs/senior-performance-marketing-analyst-paid-ads-ml-real-men-apparel-company-llc-remote",
+  "veredicto": "VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 0,
+  "fecha": "2026-12-31T23:46:19",
+  "evaluado": "2027-01-01T20:32:55"
+ },
+ {
   "puesto": "Marketing & Brand Manager",
   "empresa": "Bionic Talent",
   "zona": "Buenos Aires, Argentina",
@@ -739,20 +753,6 @@
   "zona_tipo": "Resto",
   "orden_area": 0,
   "fecha": "2026-12-22T15:22:00",
-  "evaluado": "2026-12-27T18:04:19"
- },
- {
-  "puesto": "EJECUTIVO/A DE INFLUENCER MARKETING",
-  "empresa": "Socialité",
-  "zona": "Provincia de Buenos Aires, Argentina",
-  "modalidad": null,
-  "portal": "LinkedIn",
-  "link": "https://ar.linkedin.com/jobs/view/ejecutivo-a-de-influencer-marketing-at-socialit%C3%A9-4503188883",
-  "veredicto": "VA",
-  "prioridad": 3,
-  "zona_tipo": "Resto",
-  "orden_area": 0,
-  "fecha": "2026-12-22T00:00:00",
   "evaluado": "2026-12-27T18:04:19"
  },
  {
@@ -2086,6 +2086,20 @@
   "evaluado": "2026-12-27T18:04:19"
  },
  {
+  "puesto": "Marketing & Brand Manager - 1612 - Buenos Aires, Argentina",
+  "empresa": "Bionic Talent",
+  "zona": "Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/marketing-brand-manager-1612-buenos-aires-argentina-at-bionic-talent-4506744801",
+  "veredicto": "NO VA",
+  "prioridad": 2,
+  "zona_tipo": "Remoto",
+  "orden_area": 0,
+  "fecha": "2026-12-31T00:00:00",
+  "evaluado": "2027-01-01T20:32:55"
+ },
+ {
   "puesto": "Lifecycle Marketing Account Director",
   "empresa": "Power",
   "zona": "Remoto",
@@ -2490,6 +2504,76 @@
   "orden_area": 1,
   "fecha": "2026-12-21T00:00:00",
   "evaluado": "2026-12-27T18:04:19"
+ },
+ {
+  "puesto": "Brand and Growth Marketing Specialist",
+  "empresa": "Remitee",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/brand-and-growth-marketing-specialist-at-remitee-4506006241",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2027-01-01T00:00:00",
+  "evaluado": "2027-01-01T20:32:55"
+ },
+ {
+  "puesto": "Manager, Marketing",
+  "empresa": "Western Union",
+  "zona": "Buenos Aires y alrededores",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/manager-marketing-at-western-union-4507865529",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2027-01-01T00:00:00",
+  "evaluado": "2027-01-01T20:32:55"
+ },
+ {
+  "puesto": "Creador/a de contenido con IA + Social Media (Claude, Photoshop, Higgsfield)",
+  "empresa": "Sufa Muebles",
+  "zona": "Tapiales, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/creador-a-de-contenido-con-ia-%2B-social-media-claude-photoshop-higgsfield-at-sufa-muebles-4506004569",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2027-01-01T00:00:00",
+  "evaluado": "2027-01-01T20:32:55"
+ },
+ {
+  "puesto": "Growth Marketing Manager",
+  "empresa": "The Flex",
+  "zona": "Buenos Aires, Provincia de Buenos Aires, Argentina",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/growth-marketing-manager-at-the-flex-4507832163",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-31T00:00:00",
+  "evaluado": "2027-01-01T20:32:55"
+ },
+ {
+  "puesto": "Asistente de Marketing Digital y Ventas",
+  "empresa": "Lupo Argentina",
+  "zona": "Buenos Aires y alrededores",
+  "modalidad": null,
+  "portal": "LinkedIn",
+  "link": "https://ar.linkedin.com/jobs/view/asistente-de-marketing-digital-y-ventas-at-lupo-argentina-4505770065",
+  "veredicto": "NO VA",
+  "prioridad": 3,
+  "zona_tipo": "Resto",
+  "orden_area": 0,
+  "fecha": "2026-12-31T00:00:00",
+  "evaluado": "2027-01-01T20:32:55"
  },
  {
   "puesto": "Digital Marketing Manager",
